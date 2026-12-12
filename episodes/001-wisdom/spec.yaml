@@ -21,30 +21,82 @@ card:
   aramaic_translit: chokmeta
   greek: "σοφία"
   greek_translit: sophia
+  hebrew_root: "חכם"
+  root_translit: "Ḥ-K-M"
+  root_gloss: "be wise, be skilled"
+  hebrew_pron: "khokh-MAH"
+  aramaic_pron: "khokh-meh-TAH"
+  greek_pron: "so-FEE-ah"
   ot_refs: "Job 28:28 • Ps 111:10 • Prov 4:7 • Eccl 2:13"
   nt_refs: "Matt 11:19 • 1 Cor 1:24 • Eph 1:17 • Col 2:3"
 
+# The cold open: a question, then the answer. Quote the translation named.
 verse:
-  ref: "Proverbs 9:10"
-  text: "The fear of the LORD is the beginning of wisdom"
+  ask:
+    ref: "Job 28:20"
+    text: "From where then does wisdom come? And where is the place of understanding?"
+  ref: "Job 28:28"
+  text: "Behold, the fear of the Lord, that is wisdom"
   highlight: wisdom
+  translation: NKJV
 
 # The look. Same template every episode; these knobs change per word.
+# The motion design reads these: the word's parts, the bridge between the texts, the life image.
+design:
+  etymology:
+    - { part: "wīs", gloss: "wise" }
+    - { part: "dōm", gloss: "judgment, state" }
+  suffix_family: [KINGDOM, FREEDOM, WISDOM, DOOM, DEEM]
+  swarm: [FACTS, DATA, TRIVIA, INFO, IQ, KNOW-HOW, MEMORY, NOTES, LORE, STATS, TEXTBOOK, QUIZ]
+  root_family:
+    - { he: "חָכָם", translit: "chakham", gloss: "a wise person" }
+    - { he: "חָכְמָה", translit: "chokmah", gloss: "wisdom", ending: "ָה", ending_gloss: "feminine -ah" }
+    - { he: "חָכְמְתָא", translit: "chokmeta", gloss: "wisdom (Aramaic)", ending: "תָא", ending_gloss: "Aramaic -ta, \"the\"" }
+  blueprint: tabernacle      # what the "skill" line draws on the floor
+  blueprint_ref: "Exodus 31:3"
+  gift_ref: "Daniel 2:21"
+  bridge:
+    ot: { ref: "Job 28:28", lang: "Hebrew", text: "הֵן יִרְאַת אֲדֹנָי הִיא חָכְמָה", key: "חָכְמָה" }
+    lxx: { ref: "Job 28:28 LXX", lang: "Greek · Septuagint", text: "ἰδοὺ ἡ θεοσέβειά ἐστιν σοφία", key: "σοφία", note: "Alexandria · c. 3rd–1st century BC" }
+    nt: { ref: "Colossians 2:3", lang: "Greek · Paul", text: "οἱ θησαυροὶ τῆς σοφίας … ἀπόκρυφοι", key: "σοφίας", gloss: "the treasures of wisdom … hidden" }
+  greek_family:
+    - { word: "PHILO·SOPHY", gloss: "love of wisdom" }
+    - { word: "SOPH·ISTICATED", gloss: "via the sophists" }
+    - { word: "SOPHOS", gloss: "skilled, wise" }
+  everyday:
+    image: heart             # Solomon: asked for a listening heart, given a wise one
+    ref: "1 Kings 3:9–12"
+    asked: { he: "לֵב שֹׁמֵעַ", translit: "lev shomea", gloss: "a listening heart" }
+    given: { he: "לֵב חָכָם", translit: "lev chakham", gloss: "a wise heart" }
+    crossed: "KNOWING MORE"
+    lines: ["THE SKILL", "OF LIVING WELL"]
+    lintel: "THE FEAR OF THE LORD"
+  game:
+    reveal: 5
+    keep: 2
+
 look:
   palette: dawn        # dawn | ember | tide | orchid | jade | frost
   tunnel: rings        # rings | grid
   seed: 1009           # fixes the star field and every random choice
 
-# Narration. backend: pocket | elevenlabs | coqui | file
+# Narration. backend: take | pocket | elevenlabs | coqui | file
+#   take        one recorded take of the whole script: narration/take.mp3 plus
+#               narration/take.words.json (word timings). `npm run take` makes both,
+#               from ElevenLabs with your API key, or from a generation's download link.
 #   pocket      Kyutai Pocket TTS (France), runs locally; `voice` is a preset name or a WAV to clone
-#   elevenlabs  your ElevenLabs voice; reads ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID from .env
-#   coqui       Coqui VITS LJSpeech (Germany); stand-in used for the cloud test render
+#   elevenlabs  your ElevenLabs voice, line by line; reads ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID from .env
+#   coqui       Coqui VITS LJSpeech (Germany); stand-in used for the first cloud test render
 #   file        hand-made takes: episodes/<id>/narration/<line id>.wav or .mp3
-# Any line with a file in narration/ uses that file, whatever the backend.
+# `say` lines are what the voice reads. For eleven_v4, Hebrew and Greek words are written in IPA
+# between slashes so the model pronounces them; captions always show `text`.
 voice:
-  backend: pocket
+  backend: take
   voice: alba
-  elevenlabs_model: eleven_multilingual_v2
+  elevenlabs_model: eleven_v4
+  elevenlabs_voice_name: "Micah Longmire"
+  take_pauses: true    # npm run take puts [pause] / [long pause] tags between lines and segments
+  take_max_gap: 0.7    # the build shortens any pause in the take longer than this (seconds)
 
 # Music bed. Drop your Suno track in episodes/<id>/music/ and point `file` at it.
 # With no file, the build makes a quiet placeholder pad so timing can be judged.
@@ -59,61 +111,219 @@ music:
   suno_exclude: "euphoric, anthemic, happy, uplifting pop"
   suno_song_id: null
 
+# Illustrations: one plate per spoken idea, shown as the camera passes. `npm run art -- <id> --print`
+# lists the full prompts; `--manifest links.json` fetches the made images into art/<plate>.jpg.
+# Each plate: line + from (the word it lands on), until ("line" or "line:word"), place
+# (upper | backdrop | left | right), caption (what it shows, with its reference).
+# Model rule for this series: the developer must be from a NATO country.
+illustrations:
+  model: flux-2-pro        # Black Forest Labs, Germany; made through the ElevenLabs connector, 1 take each
+  style: >-
+    Hand-carved linocut relief print, bold gouged lines and fine cross-hatching, deep indigo paper
+    hex #120630, lines printed in magenta hex #ff3fd0 and gold hex #ffcf5c with a few cyan hex #62f2ff
+    highlights, no text.
+  plates:
+    - id: miners
+      line: ask
+      until: verse
+      place: backdrop
+      caption: "Job 28:1-11 · miners search the dark"
+      prompt: >-
+        Ancient miners with oil lamps cutting a deep shaft into a mountain, hanging on ropes far from
+        people, searching the dark for silver and sapphires.
+    - id: measure
+      line: verse
+      from: behold
+      until: "intro:now"
+      place: upper
+      caption: "Job 28:25-27 · weight for the wind"
+      prompt: >-
+        Two vast hands among storm clouds holding a balance scale that weighs the wind, while waters are
+        measured out in a great bowl and lightning marks a path below.
+    - id: kingdom
+      line: en2
+      from: kingdom
+      until: "en2:judgment"
+      place: upper
+      caption: "king·dom · a king's realm"
+      prompt: >-
+        A medieval king seated on his throne on a hilltop, his whole walled realm spread out below him
+        with towns, fields and rivers, banners flying.
+    - id: verdict
+      line: en2
+      from: judgment
+      until: en3
+      place: upper
+      caption: "dōm · a judgment, a doom"
+      prompt: >-
+        An old Anglo-Saxon judge in a timber hall raising his hand to pronounce a verdict, a crowd of
+        villagers waiting before him, a single lamp lighting his face.
+    - id: lord
+      line: en3
+      from: latin
+      until: en4
+      place: upper
+      caption: "dominus · lord of the house"
+      prompt: >-
+        A Roman lord in a toga standing in the open doorway of his villa, master of the house, columns
+        and an atrium with a pool behind him, servants waiting.
+    - id: elder
+      line: he2
+      from: chakham
+      until: "he2:add"
+      place: upper
+      caption: "chakham · a wise person"
+      prompt: >-
+        A wise old elder in robes seated at the stone gate of an ancient Israelite city, teaching young
+        listeners gathered around him, a scroll on his knee.
+    - id: bezalel
+      line: he3
+      from: bezalel
+      until: he4
+      place: upper
+      caption: "Exodus 31:1-5 · Bezalel"
+      prompt: >-
+        Bezalel, an ancient Hebrew master craftsman in robes, hammering a golden seven-branched lampstand
+        at his workbench, chisels and gold leaf around him, the tabernacle tent rising in the desert behind.
+    - id: daniel
+      line: he4
+      from: daniel
+      until: gr1
+      place: upper
+      caption: "Daniel 2:19-23"
+      prompt: >-
+        Daniel kneeling in prayer at an open window in Babylon at night, hands raised in thanks, a beam of
+        light falling on him from the sky, ziggurat towers outside.
+    - id: scribes
+      line: gr1
+      from: septuagint
+      until: "gr1:sophia"
+      place: upper
+      caption: "The Septuagint · Alexandria"
+      prompt: >-
+        Scribes in ancient Alexandria copying a Hebrew scroll into Greek at long wooden tables, oil lamps
+        and stacks of scrolls, the Pharos lighthouse seen through an arched window.
+    - id: shipwright
+      line: gr2
+      from: homer
+      until: gr3
+      place: upper
+      caption: "Iliad 15.410-412 · the shipwright"
+      prompt: >-
+        An ancient Greek shipwright on a beach snapping a taut chalk line along a long ship's timber to cut
+        it straight, hulls of war galleys on the sand behind him.
+    - id: treasure
+      line: gr3
+      from: job
+      until: "gr3:paul"
+      place: upper
+      caption: "Job 28:21 · hidden"
+      prompt: >-
+        A hidden treasure chest opening deep inside a dark cave, golden light pouring out over coins,
+        jewels and old scrolls, the light reaching the cave walls.
+    - id: gibeon
+      line: ev1
+      from: solomon
+      until: "ev1:gave"
+      place: upper
+      caption: "1 Kings 3:5 · Gibeon"
+      prompt: >-
+        Young King Solomon asleep on a mat beside a stone altar at Gibeon under a vast starry night sky,
+        a crown set beside him, a ray of light coming down to him in a dream.
+    - id: house
+      line: ev2
+      from: living
+      until: "ev2:fear"
+      place: upper
+      caption: "Proverbs 9:1 · seven pillars"
+      prompt: >-
+        A house built on seven carved stone pillars standing open at dawn, a long table inside set with
+        bread and wine, the doors thrown wide to the road.
+
 game:
   name: "Hypertext: Towerfall"
   url: null            # put the real link here; until then the screen says "Link in description"
 
 # Script. `text` is what shows in captions; `say` (optional) is what the voice
 # reads, for phonetic spellings of Hebrew and Greek. `cue` drives the visuals.
+# Optional per line:
+#   chip: a reference shown in the corner while the line plays
+#   quote: { text, ref, translation } a verse shown on screen
+#   false_friend: { looks_like, word, really, from } a "these look related but aren't" callout.
+#     Expect these often; every episode can use the same component.
 script:
   hook:
+    - id: ask
+      cue: verse
+      text: "From where then does wisdom come? And where is the place of understanding?"
+      quote: { ref: "Job 28:20", translation: NKJV }
     - id: verse
       cue: verse
-      text: "The fear of the LORD is the beginning of wisdom."
-      say: "The fear of the Lord is the beginning of wisdom."
+      text: "Behold, the fear of the Lord, that is wisdom."
+      quote: { ref: "Job 28:28", translation: NKJV }
     - id: intro
       cue: intro
       text: "We've read the text. Now let's jump into the hypertext."
   english:
     - id: en1
       cue: word
-      text: "Wisdom. Old English built it from wise, plus dom: a state of being."
+      text: "Wisdom is Old English: wise, plus dom."
     - id: en2
+      cue: suffix
+      text: "Dom also ends kingdom and freedom. It meant judgment, or a state, and it gave us doom and deem."
+    - id: en3
+      cue: false-friend
+      text: "Domain looks related, but it's a false friend. It goes back to Latin dominus, lord."
+      false_friend: { looks_like: "-dom", word: "DOMAIN", really: "Latin dominus, lord", from: "domus, house" }
+    - id: en4
       cue: word
-      text: "But the Bible means more than knowing a lot."
+      text: "So wisdom is the state of being wise. The Bible means more."
   hebrew:
     - id: he1
       cue: hebrew
-      text: "In Hebrew, the word is chokmah."
-      say: "In Hebrew, the word is hoke-maw."
+      text: "In Hebrew, it's chokmah. Hebrew builds words on three-letter roots, and this one is chet, kaf, mem: to be wise."
+      say: "In Hebrew, it's /xɔxˈmɑː/. Hebrew builds words on three-letter roots, and this one is /xet/, kaf, mem: to be wise."
     - id: he2
-      cue: hebrew
-      text: "Before it means insight, it means skill. God filled Bezalel with wisdom to build the tabernacle."
-      chip: "Exodus 31:3"
+      cue: family
+      text: "A chakham is a wise person. Add the feminine ending, and chokmah is wisdom itself."
+      say: "A /xɑˈxɑm/ is a wise person. Add the feminine ending, and /xɔxˈmɑː/ is wisdom itself."
     - id: he3
+      cue: skill
+      text: "And before it's insight, it's skill. God filled Bezalel with wisdom to build the tabernacle."
+      chip: "Exodus 31:3"
+    - id: he4
       cue: aramaic
-      text: "In Daniel, the Aramaic chokmeta is a gift. God gives wisdom to the wise."
-      say: "In Daniel, the Aramaic hoke-meh-taw is a gift. God gives wisdom to the wise."
+      text: "In Daniel's Aramaic it's chokmeta, and it's a gift. God gives wisdom to the wise."
+      say: "In Daniel's Aramaic it's /xɔxməˈtɑː/, and it's a gift. God gives wisdom to the wise."
       chip: "Daniel 2:21"
   greek:
     - id: gr1
       cue: greek
-      text: "When the Septuagint carried Proverbs into Greek, chokmah became sophia."
-      say: "When the Septuagint carried Proverbs into Greek, hoke-maw became so-fee-ah."
-      chip: "Proverbs 9:10 LXX"
+      text: "When the Septuagint carried Job into Greek, chokmah became sophia."
+      say: "When the Septuagint carried Job into Greek, /xɔxˈmɑː/ became sophia."
+      chip: "Job 28:28 LXX"
     - id: gr2
-      cue: greek
-      text: "And Paul calls Christ the wisdom of God."
-      chip: "1 Corinthians 1:24"
+      cue: greek-family
+      text: "That's the soph in philosophy, the love of wisdom. And in its oldest use, in Homer, sophia is a carpenter's skill."
+      chip: "Iliad 15.412"
+    - id: gr3
+      cue: hidden
+      text: "Job asked where wisdom is hidden. Paul answers: in Christ are hidden all the treasures of wisdom and knowledge."
+      quote: { ref: "Colossians 2:3", translation: NIV }
   everyday:
     - id: ev1
       cue: everyday
-      text: "So wisdom isn't just knowing more. It's the skill of living well, and it starts with reverence."
+      text: "When God told young Solomon to ask for anything, he asked for a listening heart. God gave him a wise one: lev chakham."
+      say: "When God told young Solomon to ask for anything, he asked for a listening heart. God gave him a wise one: /lev xɑˈxɑm/."
+      chip: "1 Kings 3:9–12"
+    - id: ev2
+      cue: everyday
+      text: "So wisdom isn't knowing more. It's the skill of living well, and it starts with the fear of the Lord."
   game:
     - id: gm1
       cue: card
-      text: "Wisdom is a card in Hypertext: Towerfall. Look at the top five cards of the Tower, and keep two."
-      say: "Wisdom is a card in Hypertext Towerfall. Look at the top five cards of the Tower, and keep two."
+      text: "Wisdom is a card in Hypertext: Towerfall. Look at the top five cards of the Tower, keep two."
+      say: "Wisdom is a card in Hypertext Towerfall. Look at the top five cards of the Tower, keep two."
     - id: gm2
       cue: card
-      text: "Find it in the game. Link in the description."
+      text: "Find it in the game, link in the description."

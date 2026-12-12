@@ -5,9 +5,13 @@ export type Line = {
   text: string;
   cue: string;
   chip?: string;
+  /** A verse shown on screen while the line plays. */
+  quote?: { ref: string; translation?: string; text?: string };
+  /** "Looks related, isn't": the reusable false-friend callout. */
+  false_friend?: { looks_like: string; word: string; really: string; from?: string };
   start: number; // seconds
   end: number;
-  audio: string; // file in the episode's public dir
+  audio: string; // per-line clip in the episode's public dir ("" when the narration is one take)
   words: Word[]; // absolute seconds
   timing: "aligned" | "estimated";
 };
@@ -36,6 +40,12 @@ export type Card = {
   greek_translit: string;
   ot_refs: string;
   nt_refs: string;
+  hebrew_root?: string;
+  root_translit?: string;
+  root_gloss?: string;
+  hebrew_pron?: string;
+  aramaic_pron?: string;
+  greek_pron?: string;
 };
 
 export type Timeline = {
@@ -51,7 +61,21 @@ export type Timeline = {
   sfx: { src: string; at: number; gain: number }[];
   music: { src: string; gain: number } | null;
   card: Card;
-  verse: { ref: string; text: string; highlight: string };
+  verse: { ref: string; text: string; highlight: string; translation?: string; ask?: { ref: string; text: string } };
   look: { palette: string; tunnel: string; seed: number };
   game: { name: string; url: string | null };
+  design: any;
+  narration: { src: string; at: number } | null;
+  /** Illustration plates from the spec, each shown while the narrator says what it shows. */
+  illustrations?: Plate[];
+};
+
+export type Plate = {
+  id: string;
+  src: string; // file in the public dir
+  line: string; // shown from this line (or the word `from` in it)
+  from?: string;
+  until?: string; // "line" or "line:word": hidden as that starts; default the end of `line`
+  place: "upper" | "backdrop";
+  caption?: string;
 };

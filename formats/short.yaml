@@ -1,6 +1,6 @@
 # Shorts template. Every short fills these segments in this order.
 # Segment lengths come from the narration; `target` is the planned window in
-# seconds, and the build warns when a segment runs well past it.
+# seconds (Shorts can run up to 3 minutes; these aim for about 100), and the build warns when a segment runs well past it.
 name: short
 width: 1080
 height: 1920
@@ -14,25 +14,25 @@ timing:
 segments:
   - id: hook
     label: "The Text"
-    target: [0, 8]
-    notes: OT verse typed on with sound pops and the word lit up (about 3s), then the intro line and the warp.
+    target: [0, 12]
+    notes: OT verse typed on with sound pops and the word lit up; a question and its answer work well. Then the intro line and the warp.
   - id: english
     label: "The Word"
-    target: [8, 16]
-    notes: The English word and where it comes from.
+    target: [12, 28]
+    notes: The English word, its parts (prefix, root, suffix) with other words that share them, and any false friend.
   - id: hebrew
     label: "Godly Coffee, Because Hebrews"
-    target: [16, 30]
-    notes: Hebrew root, with Aramaic folded in where it exists.
+    target: [28, 56]
+    notes: Hebrew root letters, the word family the root builds, and Aramaic folded in where it exists.
   - id: greek
     label: "It's All Greek to Me"
-    target: [30, 40]
-    notes: Greek, arriving through the Septuagint.
+    target: [56, 78]
+    notes: Greek, arriving through the Septuagint, its English descendants, and where the New Testament takes it.
   - id: everyday
     label: "The Everyday"
-    target: [40, 48]
+    target: [78, 92]
     notes: One line for life.
   - id: game
     label: "The Forge"
-    target: [48, 60]
+    target: [92, 104]
     notes: The word's card from Hypertext Towerfall, and where to find the game.

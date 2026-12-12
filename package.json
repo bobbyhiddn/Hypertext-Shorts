@@ -5,7 +5,9 @@
   "scripts": {
     "build": "tsx scripts/build.ts",
     "studio": "node scripts/studio.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "take": "tsx scripts/take.ts",
+    "art": "tsx scripts/art.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -27,7 +29,8 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
-    "@sparticuz/chromium": "158.0.1"
+    "@sparticuz/chromium": "158.0.1",
+    "opentype.js": "^1.3.4"
   },
   "private": true,
   "type": "module"

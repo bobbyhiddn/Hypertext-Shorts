@@ -3,6 +3,7 @@
  *   npm run build -- 001-wisdom            voice, timing, audio, contact sheet, render
  *   npm run build -- 001-wisdom --stills   stop after the contact sheet
  *   npm run build -- 001-wisdom --voice coqui   override the spec's narration backend
+ *   npm run build -- 001-wisdom --frames 3.2,10  render single frames (seconds) to out/<id>-frames/
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -10,7 +11,9 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import type { Card, Line, Segment, Timeline, Word } from "../src/types";
-import { renderShort, renderContactSheet } from "./lib/render";
+import { renderShort, renderContactSheet, renderStills } from "./lib/render";
+import { writeGlyphs } from "./lib/glyphs";
+import { fromTake, perLine } from "./lib/timeline";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
@@ -33,7 +36,7 @@ function duration(file: string): number {
 
 const hash = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 10);
 
-type SpecLine = { id: string; cue: string; text: string; say?: string; chip?: string };
+type SpecLine = { id: string; cue: string; text: string; say?: string; chip?: string; quote?: any; false_friend?: any };
 
 async function main() {
   loadEnv();
@@ -73,55 +76,25 @@ async function main() {
     console.log(`card: filled from ${spec.card.path}`);
   }
 
-  // ---- narration
+  // ---- narration and timeline
   const backend: string = opt("voice") ?? spec.voice?.backend ?? "pocket";
   const lines: (SpecLine & { seg: string })[] = format.segments.flatMap((s: any) => spec.script[s.id].map((l: SpecLine) => ({ ...l, seg: s.id })));
-  const { narrate } = await import("./lib/voice");
-  const voiced = await narrate({ lines, backend, spec, epDir, cache, pub, root: ROOT });
-
-  // ---- word timing
-  const { wordTimes } = await import("./lib/align");
-
-  // ---- timeline
   const t = format.timing;
-  let clock = t.lead_in;
-  let warp = { start: 0, end: 0 };
-  const segments: Segment[] = [];
-  for (const [si, seg] of format.segments.entries()) {
-    if (si > 0) clock += t.gap_segment;
-    const segStart = si === 0 ? 0 : clock;
-    const out: Line[] = [];
-    for (const [li, l] of spec.script[seg.id].entries() as IterableIterator<[number, SpecLine]>) {
-      if (li > 0) clock += t.gap_line;
-      const v = voiced[l.id];
-      const rel = wordTimes(l.text, v, pub);
-      const words: Word[] = rel.words.map((w) => ({ w: w.w, s: +(clock + w.s).toFixed(3), e: +(clock + w.e).toFixed(3) }));
-      out.push({ id: l.id, text: l.text, cue: l.cue, chip: l.chip, start: +clock.toFixed(3), end: +(clock + v.duration).toFixed(3), audio: v.file, words, timing: rel.timing });
-      clock += v.duration;
-      if (l.cue === "intro") { warp = { start: clock, end: clock + t.warp }; clock += t.warp; }
-    }
-    segments.push({ id: seg.id, label: seg.label, start: +segStart.toFixed(3), end: +clock.toFixed(3), lines: out });
-    const len = clock - segStart, [a, b] = seg.target;
-    if (len > (b - a) * 1.4 + 1) console.warn(`warning: segment "${seg.id}" runs ${len.toFixed(1)}s, planned ${b - a}s`);
-  }
-  const total = clock + t.tail;
-  segments[segments.length - 1].end = +total.toFixed(3);
+  const { segments, warp, total, narration } = backend === "take"
+    ? fromTake({ lines, format, epDir, pub, lead: t.lead_in, tail: t.tail, maxGap: spec.voice?.take_max_gap })
+    : await perLine({ lines, format, spec, backend, epDir, cache, pub });
+
+  // ---- glyph outlines for the drawn Hebrew, Aramaic, root and Greek
+  const d = spec.design ?? {};
+  const drawn: Record<string, string | undefined> = { hebrew: card.hebrew, aramaic: card.aramaic, root: card.hebrew_root, greek: card.greek };
+  for (const [i, f] of (d.root_family ?? []).entries()) drawn[`family${i}`] = f.he;
+  if (d.everyday?.asked?.he) drawn.asked = d.everyday.asked.he;
+  if (d.everyday?.given?.he) drawn.given = d.everyday.given.he;
+  writeGlyphs(ROOT, pub, drawn);
 
   // ---- sound: effects, music
   sh("python3", [path.join(ROOT, "tools/sfx.py"), pub, String(Math.ceil(total + 2))]);
-  const sfx: Timeline["sfx"] = [];
-  const hook = segments[0].lines.find((l) => l.cue === "verse");
-  if (hook) {
-    sfx.push({ src: "sting.wav", at: 0, gain: 0.35 });
-    const hl = (spec.verse.highlight as string).toLowerCase();
-    for (const w of hook.words) {
-      const clean = w.w.toLowerCase().replace(/[^a-z]/g, "");
-      if (clean === hl) sfx.push({ src: "crush.wav", at: w.s, gain: 0.6 });
-      else if (["fear", "lord", "beginning"].includes(clean)) sfx.push({ src: "pop.wav", at: w.s, gain: 0.35 });
-    }
-  }
-  sfx.push({ src: "whoosh.wav", at: Math.max(0, warp.start - 0.15), gain: 0.7 });
-  for (const s of segments.slice(1)) sfx.push({ src: "pop.wav", at: s.start, gain: 0.25 });
+  const sfx: Timeline["sfx"] = []; // cues live in src/short/storyboard.ts
   let music: Timeline["music"] = null;
   if (spec.music?.file) {
     const src = path.resolve(epDir, spec.music.file);
@@ -132,10 +105,21 @@ async function main() {
     music = { src: "pad.wav", gain: Math.pow(10, ((spec.music?.gain_db ?? -20) - 4) / 20) };
   }
 
+  // ---- illustration plates: fetched once into episodes/<id>/art (npm run art), copied in here
+  const plates: NonNullable<Timeline["illustrations"]> = [];
+  for (const pl of spec.illustrations?.plates ?? []) {
+    const src = path.join(epDir, "art", `${pl.id}.jpg`);
+    if (!fs.existsSync(src)) { console.warn(`art: no ${pl.id}.jpg yet, skipping (npm run art -- ${epId})`); continue; }
+    fs.mkdirSync(path.join(pub, "art"), { recursive: true });
+    fs.copyFileSync(src, path.join(pub, "art", `${pl.id}.jpg`));
+    plates.push({ id: pl.id, src: `art/${pl.id}.jpg`, line: pl.line, from: pl.from, until: pl.until, place: pl.place ?? "upper", caption: pl.caption });
+  }
+
   const timeline: Timeline = {
     id: spec.id, title: spec.title, fps: format.fps, width: format.width, height: format.height,
     duration: +total.toFixed(3), durationInFrames: Math.ceil(total * format.fps), segments, warp, sfx, music,
-    card, verse: spec.verse, look: spec.look, game: spec.game,
+    card, verse: spec.verse, look: spec.look, game: spec.game, design: spec.design ?? {}, narration,
+    illustrations: plates,
   };
   fs.writeFileSync(path.join(build, "timeline.json"), JSON.stringify(timeline, null, 2));
   fs.writeFileSync(path.join(pub, "timeline.json"), JSON.stringify(timeline));
@@ -145,7 +129,12 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const sheet = await renderContactSheet(ROOT, pub, timeline, path.join(outDir, `${epId}-contact.jpg`));
   console.log(`contact sheet: ${sheet}`);
-  if (flag("stills")) return;
+  if (opt("frames")) {
+    const at = opt("frames")!.split(",").map(Number);
+    const files = await renderStills(ROOT, pub, timeline, at, path.join(outDir, `${epId}-frames`));
+    console.log(`frames: ${files.join(" ")}`);
+  }
+  if (flag("stills") || opt("frames")) return;
   const mp4 = await renderShort(ROOT, pub, timeline, path.join(outDir, `${epId}.mp4`));
   console.log(`video: ${mp4}`);
 }

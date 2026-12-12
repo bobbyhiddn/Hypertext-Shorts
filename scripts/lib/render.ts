@@ -65,3 +65,17 @@ export async function renderShort(root: string, pub: string, timeline: Timeline,
   });
   return out;
 }
+
+/** Single frames at the given seconds, as PNGs: for storyboards and checking a shot. */
+export async function renderStills(root: string, pub: string, timeline: Timeline, at: number[], outDir: string) {
+  const { serve, composition, browserExecutable } = await comp(root, pub, timeline);
+  fs.mkdirSync(outDir, { recursive: true });
+  const files: string[] = [];
+  for (const t of at) {
+    const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(t * timeline.fps)));
+    const output = path.join(outDir, `t${t.toFixed(2).padStart(6, "0")}.png`);
+    await renderStill({ serveUrl: serve, composition, inputProps: { timeline }, browserExecutable, frame, output, imageFormat: "png" });
+    files.push(output);
+  }
+  return files;
+}

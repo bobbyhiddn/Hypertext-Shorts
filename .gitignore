@@ -3,3 +3,7 @@ out/
 episodes/*/.build/
 .env
 *.log
+# your voice: commit a take only once you approve it
+episodes/*/narration/take.mp3
+# signed links for npm run art
+links.json
