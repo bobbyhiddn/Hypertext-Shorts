@@ -12,7 +12,7 @@ Rebuild it with `npm run build -- 001-wisdom` (see the README). The pieces live 
 | Illustrations and their timeline rail | `src/short/Illustrations.tsx`, art in `episodes/001-wisdom/art/` |
 | Key frames | `docs/storyboard-001-wisdom/` |
 
-Translations on screen: **NKJV** for Job 28, **NIV** for Colossians 2:3 and 1 Kings 3. Homer: *Iliad* 15.410–412 (the simile of the chalk line in the hands of a skilled carpenter "who knows all wisdom", σοφίης, by Athena's prompting), the first known use of sophia.
+Translations on screen: **NKJV** for Job 28, **NIV** for Colossians 2:3 and 1 Kings 3. Homer: *Iliad* 15.410–412 (the simile of the chalk line in the hands of a skilled carpenter, σοφίης, by Athena's prompting), the first known use of sophia. It is pulled up on screen in Greek with σοφίης lit, and in A. T. Murray's 1924 English ("well skilled in all manner of craft").
 
 ## Look
 
@@ -28,7 +28,7 @@ Translations on screen: **NKJV** for Job 28, **NIV** for Colossians 2:3 and 1 Ki
 |---|---|---|---|---|---|---|
 | 1 | 0.4–4.6 | "From where then does wisdom come? And where is the place of understanding?" | Job 28:20 typed into the void, words lit as spoken, *wisdom* flares gold | Slow push from far left, roll settling | Sting; pops on *where*, *wisdom*, *understanding* | **miners** (backdrop, dimmed) |
 | 2 | 5.3–9.3 | "Behold, the fear of the Lord, that is wisdom." | Job 28:28 lands under the question, *wisdom* crushes in | Settle on *wisdom* | Pops on *behold*, *fear*, *Lord*; crush on *wisdom* | **measure** |
-| 3 | 9.9–12.9 | "We've read the text. Now let's jump into the hypertext." | Sun rises over the grid; HYPERTEXT title with chromatic glitch | Crane up with the sun | Music is silent through the cold open |  |
+| 3 | 9.9–12.9 | "We've read the text. Now let's jump into the hypertext." | Sun rises over the grid; HYPERTEXT title with chromatic glitch | Crane up with the sun | The music's opening bars play quietly under the cold open |  |
 | 4 | 12.9–13.5 |  | Warp through ring gates | Dive, roll, white flash | Whoosh; **music comes in** |  |
 | 5 | 13.6–16.9 | "Wisdom is Old English: wise, plus dom." | WISDOM splits into WIS + DOM with *wīs* / *dōm* labels | Drift left on *wise*, right on *dom* | Pop, pop |  |
 | 6 | 17.5–24.5 | "Dom also ends kingdom and freedom. It meant judgment, or a state, and it gave us doom and deem." | The -dom family orbits in depth, DOM lit in each | Pull back to see the family | Pops on each word | **kingdom**, then **verdict** at *judgment* |
@@ -40,12 +40,12 @@ Translations on screen: **NKJV** for Job 28, **NIV** for Colossians 2:3 and 1 Ki
 | 12 | 56.9–63.1 | "And before it's insight, it's skill. God filled Bezalel with wisdom to build the tabernacle." | SKILL, then the tabernacle plan drawn on the floor to scale (100×50 cubits), EXODUS 31:3 | Crane high and look down on the plan | Whoosh on *skill* | **bezalel** |
 | 13 | 63.3–68.9 | "In Daniel's Aramaic it's chokmeta, and it's a gift. God gives wisdom to the wise." | חָכְמְתָא with the Aramaic ending labelled; a beam of light at *gift* | Back down to the word, tilt up into the light |  | **daniel** |
 | 14 | 69.6–74.2 | "When the Septuagint carried Job into Greek, chokmah became sophia." | Hebrew and LXX tablets of Job 28:28, light runs between them; σοφία draws | Pull out to the Hebrew page, travel the bridge | Whoosh | **scribes** |
-| 15 | 74.3–84.4 | "That's the soph in philosophy, the love of wisdom. And in its oldest use, in Homer, sophia is a carpenter's skill, the same kind of wisdom God gave Bezalel." | PHILO·SOPHY; a chalk line snaps on a beam, "sophia = a carpenter's skill", ILIAD 15.410–412 | Down to the philosophy split, across to the craft |  | **shipwright** at *Homer*; **Bezalel comes back** at *Bezalel*, rising from his own mark on the rail |
-| 16 | 85.6–90.0 | "In Hebrew and in Greek alike, wisdom starts in a craftsman's hands." (0.5 s held before, 0.8 s after) | Bezalel and the carpenter side by side under the chalk line | Pull back and hold |  | both plates |
+| 15 | 74.3–84.4 | "That's the soph in philosophy, the love of wisdom. And in its oldest use, in Homer, sophia is a carpenter's skill, the same kind of wisdom God gave Bezalel." | PHILO·SOPHY; a chalk line snaps on a beam, "sophia = a carpenter's skill"; at *Homer* the quote panel rises (Iliad 15.410–412, Greek with σοφίης lit, Murray's English with *craft* lit) | Down to the philosophy split, across to the craft |  | **shipwright** at *Homer*; **Bezalel comes back** at *Bezalel*, rising from his own mark on the rail |
+| 16 | 85.6–90.0 | "In Hebrew and in Greek alike, wisdom starts in a craftsman's hands." (0.5 s held before, 0.8 s after) | Bezalel and the carpenter side by side under the chalk line; the Homer quote stays up | Pull back and hold |  | both plates |
 | 17 | 91.5–98.5 | "Job asked where wisdom is hidden. Paul answers: in Christ are hidden all the treasures of wisdom and knowledge." | A hexagon vault; doors open at *Christ*; Colossians 2:3 in Greek and English | Into the vault | Whoosh on *Paul* | **treasure** |
 | 18 | 99.2–107.4 | "When God told young Solomon to ask for anything, he asked for a listening heart. God gave him a wise one: lev chakham." | Dawn. A crown, then a heart drawing and filling; לֵב שֹׁמֵעַ (asked) and לֵב חָכָם (given) | Out onto the floor at dawn, settle on the heart | Whoosh; the music's climax builds here | **gibeon** |
 | 19 | 107.5–113.8 | "So wisdom isn't knowing more. It's the skill of living well, and it starts with the fear of the Lord." | KNOWING MORE struck; THE SKILL OF LIVING WELL; seven pillars rise and take a lintel | Past the heart to the pillars |  | **house** at *living* |
-| 20 | 114.5–120.3 | "Wisdom is a card in Hypertext: Towerfall. Look at the top five cards of the Tower, keep two." | Tower of card backs; the Wisdom card spins in; five backs fan, two kept | Fly to the Tower | Whoosh |  |
+| 20 | 114.5–120.3 | "Wisdom is a card in Hypertext: Towerfall. Look at the top five cards of the Tower, keep two." | Tower of the real Towerfall card backs; the real Wisdom card (003) spins in; five backs fan, two kept | Fly to the Tower | Whoosh |  |
 | 21 | 120.5–124.3 | "Find it in the game, link in the description." | End card: HYPERTEXT / TOWERFALL / LINK IN THE DESCRIPTION | Slow push on the Tower | Music fades |  |
 
 Each segment change also gets a soft pop, and a chip with the reference (EXODUS 31:3, DANIEL 2:21, JOB 28:28 LXX, ILIAD 15.410–412, 1 KINGS 3:9–12) sits at the top of the frame while its line plays.
@@ -79,7 +79,7 @@ Shared style, added to every prompt:
 | gibeon | 100.0–104.4s | ev1 @ “solomon” | upper | 1 Kings 3:5 · Gibeon | Young King Solomon asleep on a mat beside a stone altar at Gibeon under a vast starry night sky, a crown set beside him, a ray of light coming down to him in a dream. |
 | house | 110.7–112.8s | ev2 @ “living” | upper | Proverbs 9:1 · seven pillars | A house built on seven carved stone pillars standing open at dawn, a long table inside set with bread and wine, the doors thrown wide to the road. |
 
-Code-drawn instead of generated: every Hebrew, Aramaic and Greek word, the root letters, the tabernacle plan, the chalk line, the vault, the heart, the pillars and the cards. Letters and diagrams need to be exact, and drawing them keeps them crisp at any size.
+Code-drawn instead of generated: every Hebrew, Aramaic and Greek word, the root letters, the tabernacle plan, the chalk line, the vault and the heart. The cards are the real Hypertext Towerfall art, fetched from the Hypertext repo (`npm run card`). Letters and diagrams need to be exact, and drawing them keeps them crisp at any size.
 
 ## Key frames
 
@@ -99,6 +99,6 @@ Left for a longer episode: Proverbs 1:7 ("the beginning of knowledge"), Proverbs
 
 ## Music
 
-One track, **eleven_music_v2_5 (ElevenLabs)**, 112 s, instrumental, made once (flow `pvY9OKUF0YlYlj3egnk2`), from the approved lo-fi psychedelic / krautrock motorik sound. It stays out of the cold open and comes in with the warp, so its slow-bloom climax lands on the Everyday. Level -9 dB between lines, ducked a further 8 dB while the narrator speaks. Prompt:
+One track, **eleven_music_v2_5 (ElevenLabs)**, 112 s, instrumental, made once (flow `pvY9OKUF0YlYlj3egnk2`), from the approved lo-fi psychedelic / krautrock motorik sound. Its opening bars sit quietly under the cold open (-14 dB), and the track proper starts at the warp, so its slow-bloom climax lands on the Everyday. Level -3 dB between lines, ducked a further 6 dB while the narrator speaks. Approved by Micah ("I like how it builds"). Prompt:
 
 > Instrumental lo-fi psychedelic electronica with a krautrock motorik beat at 100 bpm in a minor key: hypnotic looping electric piano chords with lopsided odd-meter phrasing, warm sustained synth chords, chopped reversed tape fragments, cold glitchy edits, tape saturation, a round steady bassline and hazy pads, nocturnal and contemplative, no vocals, no choir, no arpeggios. It starts sparse and restrained, builds steadily as layers enter, and from about 85 seconds blooms slowly into a reverent, weighty climax where every earlier motif returns and converges with swelling organ, strings and bowed guitar feedback, the harmony opening and resolving while the drums stay steady, never a drop, never euphoric or EDM. It settles into a quiet resolved ending in the last ten seconds.

@@ -4,6 +4,11 @@
  *   npm run build -- 001-wisdom --stills   stop after the contact sheet
  *   npm run build -- 001-wisdom --voice coqui   override the spec's narration backend
  *   npm run build -- 001-wisdom --frames 3.2,10  render single frames (seconds) to out/<id>-frames/
+ *   npm run build -- 001-wisdom --draft     fast half-size check render to out/<id>-draft.mp4
+ *   npm run build -- 001-wisdom --range 70,95   render only those seconds (combine with --draft)
+ *   npm run progress -- 001-wisdom          show how far a running render is
+ * Progress is written to $HYPERTEXT_PROGRESS_DIR/<id>.progress.json, else /mnt/project-files/hypertext/renders
+ * when that shared folder exists (Claude's cloud workspace), else out/<id>.progress.json.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -100,9 +105,18 @@ async function main() {
     const src = path.resolve(epDir, spec.music.file);
     const ext = path.extname(src);
     fs.copyFileSync(src, path.join(pub, `music${ext}`));
-    music = { src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20), duck: Math.pow(10, (spec.music.duck_db ?? -8) / 20), start: spec.music.start ?? 0 };
+    music = { src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20), duck: Math.pow(10, (spec.music.duck_db ?? -8) / 20), start: spec.music.start ?? 0, pre: spec.music.pre_roll_db == null ? undefined : Math.pow(10, spec.music.pre_roll_db / 20) };
   } else {
     music = { src: "pad.wav", gain: Math.pow(10, ((spec.music?.gain_db ?? -20) - 4) / 20) };
+  }
+
+  // ---- the real card face and back (npm run card), copied in when present
+  for (const [f, key] of [["face.png", "face_src"], ["back.png", "back_src"]] as const) {
+    const src = path.join(epDir, "card", f);
+    if (!fs.existsSync(src)) { console.warn(`card: no ${f} yet, using the drawn stand-in (npm run card -- ${epId})`); continue; }
+    fs.mkdirSync(path.join(pub, "card"), { recursive: true });
+    fs.copyFileSync(src, path.join(pub, "card", f));
+    (card as any)[key] = `card/${f}`;
   }
 
   // ---- illustration plates: fetched once into episodes/<id>/art (npm run art), copied in here
@@ -136,7 +150,15 @@ async function main() {
     console.log(`frames: ${files.join(" ")}`);
   }
   if (flag("stills") || opt("frames")) return;
-  const mp4 = await renderShort(ROOT, pub, timeline, path.join(outDir, `${epId}.mp4`));
+  const draft = flag("draft");
+  const range = opt("range")?.split(",").map(Number) as [number, number] | undefined;
+  const suffix = (draft ? "-draft" : "") + (range ? `-${range[0]}-${range[1]}` : "");
+  // Claude's cloud workspace shares /mnt/project-files with the whole project, so progress goes there
+  const progressDir = process.env.HYPERTEXT_PROGRESS_DIR ?? (fs.existsSync("/mnt/project-files/hypertext") ? "/mnt/project-files/hypertext/renders" : outDir);
+  const mp4 = await renderShort(ROOT, pub, timeline, path.join(outDir, `${epId}${suffix}.mp4`), {
+    draft, range, label: `${epId}${suffix}`,
+    progressFile: path.join(progressDir, `${epId}.progress.json`),
+  });
   console.log(`video: ${mp4}`);
 }
 

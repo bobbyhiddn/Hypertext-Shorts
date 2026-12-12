@@ -4,7 +4,7 @@
  * The words come from the episode spec (card, verse, design, script); the layout is the template.
  */
 import React from "react";
-import { random } from "remotion";
+import { Img, random, staticFile } from "remotion";
 import { FalseFriend } from "../components/FalseFriend";
 import { FLOOR } from "../engine/Backdrop";
 import { DrawnWord, glowText, Letter, type Run } from "../engine/Glyphs";
@@ -402,7 +402,6 @@ export const GreekStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
       {/* Homer's carpenter: a chalk line snaps straight along a ship's timber */}
       <Place x={cr.x} y={cr.y + 60} z={cr.z} opacity={win(t, homer - 0.3, line(tl, "gr3").start + 0.3, 0.4, 0.5)} ry={-6}>
         <div style={{ textAlign: "center" }}>
-          <div style={{ ...mono(28, p.cyan) }}>HOMER · ILIAD 15.412</div>
           <svg width={860} height={260} style={{ display: "block", margin: "18px auto 0", overflow: "visible" }}>
             <rect x={40} y={100} width={780} height={90} rx={10} fill="rgba(40,18,6,0.6)" stroke={p.accent} strokeWidth={4} />
             {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${60 + i * 190} 118 q 60 ${10 + i * 4} 150 0`} stroke={p.accent} strokeOpacity={0.4} strokeWidth={3} fill="none" />)}
@@ -562,7 +561,10 @@ export const EverydayStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
 };
 
 // =============================================================== 6. The Forge
-const CardBack: React.FC<{ w: number; p: Palette; glow?: number }> = ({ w, p, glow = 0 }) => (
+const CardBack: React.FC<{ w: number; p: Palette; glow?: number; src?: string }> = ({ w, p, glow = 0, src }) => src ? (
+  // the real Towerfall card back
+  <Img src={staticFile(src)} style={{ width: w, height: w * 1264 / 848, borderRadius: w * 0.05, display: "block", boxShadow: `0 0 ${20 + 50 * glow}px ${glow > 0 ? p.accent : "#000"}` }} />
+) : (
   <div style={{ width: w, height: w * 1.5, borderRadius: w * 0.07, background: "#14234a", border: `${w * 0.02}px solid #d8b25a`, boxShadow: `0 0 ${20 + 50 * glow}px ${glow > 0 ? p.accent : "#000"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
     <div style={{ width: w * 0.62, height: w * 0.62, borderRadius: 999, border: `${w * 0.02}px solid #d8b25a`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.display, fontWeight: 900, fontSize: w * 0.36, color: "#d8b25a" }}>H</div>
   </div>
@@ -580,7 +582,7 @@ export const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
       {/* the Tower: a stack of card backs */}
       {Array.from({ length: 12 }).map((_, i) => (
         <Place key={`s${i}`} x={tw.x - 340} y={tw.y + 360 - i * 14} z={tw.z - 120} rx={75} opacity={k(t, s - 0.5, 0.5)}>
-          <CardBack w={200} p={p} />
+          <CardBack w={200} p={p} src={tl.card.back_src} />
         </Place>
       ))}
       <Place x={tw.x - 340} y={tw.y + 150} z={tw.z - 120} opacity={k(t, s - 0.3, 0.5)}>
@@ -603,7 +605,7 @@ export const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
         if (o <= 0.01) return null;
         return (
           <Place key={`f${i}`} x={x} y={y} z={tw.z + 160 + i * 6} rz={ang * u * (1 - kk * 0.6)} opacity={o * (1 - k(t, find, 0.5))}>
-            <CardBack w={150} p={p} glow={isKept ? kk : 0} />
+            <CardBack w={150} p={p} glow={isKept ? kk : 0} src={tl.card.back_src} />
           </Place>
         );
       })}

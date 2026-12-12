@@ -61,6 +61,13 @@ what it does, where to find the game).
   frame with a mark per illustration, each one rising out of its own mark, so they read as a sequence.
 - Captions never cover an illustration. No label ever covers a letter or another label. Check the
   frames around every Hebrew and Greek letter animation before a full render.
+- When the script leans on a source, pull the quote up on screen while it is spoken: the original
+  language first with the key word lit, then a public-domain English rendering, credited
+  (`design.pullquotes` in the spec). Homer's carpenter, Iliad 15.410–412, is the model.
+- The Forge shows the real Hypertext Towerfall card and the real card backs, fetched from the
+  Hypertext repo (`npm run card`), never a drawn stand-in.
+- Section titles on screen are plain names: the language sections are titled "Hebrew" and
+  "Greek".
 
 ## Sound
 
@@ -79,10 +86,21 @@ what it does, where to find the game).
      and converges (organ, strings, bowed guitar feedback), harmony opening and resolving, drums
      steady. Exclude "vocals, choir, voice, drop, arpeggio, euphoric, happy, uplifting pop, EDM".
 - Never a drop. Never name an artist in a music prompt (Suno refuses them; describe the sound).
-- Mix: music ducks under the narration (`gain_db`, `duck_db` in the spec).
+- Mix: music ducks under the narration (`gain_db`, `duck_db` in the spec) but stays clearly
+  audible; the first track at -9 dB with a further -8 dB duck was too quiet to hear.
+- ElevenLabs Music is approved for the series: the wisdom track, made from the second base sound
+  with the prompt kept in `episodes/001-wisdom/spec.yaml`, was approved by the creator ("I like how it builds").
+- The music runs under the whole video: a quiet bed of its opening bars under the cold open
+  (`pre_roll_db`), the track proper from the warp.
+- Music can also be made in Suno by hand and fetched from its share link (`npm run music -- <id> --suno <link>`).
 - No licensing problems: every track is generated for the show, and its prompt and model are kept in the spec.
 
 ## Making things
+
+- Rendering is never a blind timeline: every render reports its stage, percent and projected
+  finish to a progress file, and anyone can check it with `npm run progress -- <id>`.
+- Check layout with a fast draft render (`--draft`, or `--range` for a stretch) before spending a
+  full render.
 
 - Models: only from developers based in NATO countries. Check who made a model before using it
   and name the model and its developer in the spec (for example flux-2-pro, Black Forest Labs,

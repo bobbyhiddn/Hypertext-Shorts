@@ -21,11 +21,11 @@ segments:
     target: [12, 28]
     notes: The English word, its parts (prefix, root, suffix) with other words that share them, and any false friend.
   - id: hebrew
-    label: "Godly Coffee, Because Hebrews"
+    label: "Hebrew"
     target: [28, 56]
     notes: Hebrew root letters, the word family the root builds, and Aramaic folded in where it exists.
   - id: greek
-    label: "It's All Greek to Me"
+    label: "Greek"
     target: [56, 78]
     notes: Greek, arriving through the Septuagint, its English descendants, and where the New Testament takes it.
   - id: everyday

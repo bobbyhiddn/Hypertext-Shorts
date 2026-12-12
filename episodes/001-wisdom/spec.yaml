@@ -8,6 +8,9 @@ title: "Wisdom: the text and the hypertext"
 # repo; if HYPERTEXT_REPO is set, the build fills anything missing from card.path.
 card:
   path: templates/example_cards/003-wisdom/card.json
+  # the real card art, fetched by `npm run card` into episodes/<id>/card/ (not committed)
+  face_image: templates/example_cards/003-wisdom/outputs/card_1024x1536.png
+  back_image: templates/card_back.png
   number: "003"
   word: WISDOM
   gloss: "The quality of having experience, knowledge, and good judgment; the application of truth."
@@ -59,6 +62,24 @@ design:
     ot: { ref: "Job 28:28", lang: "Hebrew", text: "הֵן יִרְאַת אֲדֹנָי הִיא חָכְמָה", key: "חָכְמָה" }
     lxx: { ref: "Job 28:28 LXX", lang: "Greek · Septuagint", text: "ἰδοὺ ἡ θεοσέβειά ἐστιν σοφία", key: "σοφία", note: "Alexandria · c. 3rd–1st century BC" }
     nt: { ref: "Colossians 2:3", lang: "Greek · Paul", text: "οἱ θησαυροὶ τῆς σοφίας … ἀπόκρυφοι", key: "σοφίας", gloss: "the treasures of wisdom … hidden" }
+  # Sources quoted on screen while the narration leans on them (src/components/PullQuote.tsx).
+  # from / until / key_at: line id plus an optional word to match; "end" means the line's end.
+  pullquotes:
+    - from: { line: gr2, word: homer }
+      key_at: { line: gr2, word: sophia }
+      until: { line: gr2b, word: end }
+      ref: "Homer · Iliad 15.410–412"
+      original:
+        - "ἀλλ᾽ ὥς τε στάθμη δόρυ νήϊον ἐξιθύνει"
+        - "τέκτονος ἐν παλάμῃσι δαήμονος, ὅς ῥά τε πάσης"
+        - "εὖ εἰδῇ σοφίης ὑποθημοσύνῃσιν Ἀθήνης"
+      key: "σοφίης"
+      english:
+        - "“But as the carpenter’s line maketh straight a ship’s timber"
+        - "in the hands of a cunning workman, that is well skilled"
+        - "in all manner of craft by the promptings of Athene …”"
+      english_key: "craft"
+      credit: "TR. A. T. MURRAY, 1924 · σοφίης = CRAFT, SKILL"
   greek_family:
     - { word: "PHILO·SOPHY", gloss: "love of wisdom" }
     - { word: "SOPH·ISTICATED", gloss: "via the sophists" }
@@ -104,9 +125,10 @@ music:
   # One track from ElevenLabs Music, made once to fit the episode. `npm run music -- 001-wisdom --print`
   # shows the prompt; `--url <link>` fetches the made track into `file`. Ducked under the narration.
   file: music/wisdom-bed.mp3
-  gain_db: -9          # level between lines
-  duck_db: -8          # extra drop while the narrator speaks
-  start: warp          # the cold open stays dry; the music comes in with the jump into the hypertext
+  gain_db: -3          # level between lines
+  duck_db: -6          # extra drop while the narrator speaks
+  start: warp          # the track proper starts with the jump into the hypertext
+  pre_roll_db: -14     # its opening bars, quiet, under the cold open, fading out across the warp
   model: eleven_music_v2_5 (ElevenLabs)
   duration_s: 112
   instrumental: true

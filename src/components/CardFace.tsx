@@ -1,4 +1,5 @@
 import React from "react";
+import { Img, staticFile } from "remotion";
 import { FONT } from "../fonts";
 import type { Card } from "../types";
 
@@ -34,6 +35,10 @@ const Pillars: React.FC = () => (
 );
 
 export const CardFace: React.FC<{ card: Card; width: number }> = ({ card, width }) => {
+  if (card.face_src) {
+    // the real card from the Hypertext repo (848 x 1264)
+    return <Img src={staticFile(card.face_src)} style={{ width, height: width * 1264 / 848, borderRadius: width * 0.045, display: "block" }} />;
+  }
   const s = width / 600;
   return (
     <div style={{ width: 600, height: 900, transform: `scale(${s})`, transformOrigin: "top left", position: "relative" }}>

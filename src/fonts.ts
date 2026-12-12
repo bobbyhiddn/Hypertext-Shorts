@@ -21,6 +21,7 @@ const handle = delayRender("fonts");
 Promise.all([
   document.fonts.load('400 64px "Noto Serif"', "WISDOM σοφία"),
   document.fonts.load('600 64px "Noto Serif"', "σοφία"),
+  document.fonts.load('400 40px "Noto Serif"', "ἀλλ᾽ ὥς παλάμῃσι εἰδῇ ὑποθημοσύνῃσιν Ἀθήνης"),
   document.fonts.load('400 64px "Noto Serif Hebrew"', "חָכְמָה"),
   document.fonts.load('600 64px "Noto Serif Hebrew"', "חָכְמָה"),
   document.fonts.load('400 32px "Space Mono"', "ABC"),

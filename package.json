@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "take": "tsx scripts/take.ts",
     "art": "tsx scripts/art.ts",
-    "music": "tsx scripts/music.ts"
+    "music": "tsx scripts/music.ts",
+    "progress": "tsx scripts/progress.ts",
+    "card": "tsx scripts/card.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {

@@ -36,8 +36,16 @@ camera through hyperspace, kinetic type, every shot motivated by the words.
 - Illustrations: linocut or engraving style in the episode palette, from a model whose developer
   is in a NATO country (name it in the spec). One take each. Fetch with `npm run art`.
 - Music: one track from one of the two approved base sounds in the guide, varied for the episode,
-  instrumental, no drop, sized to the episode. Prompt, model and length go in `music:`. Fetch
-  with `npm run music -- <id> --url ...`.
+  instrumental, no drop, sized to the episode (at least as long as the music's stretch of the
+  video). Prompt, model and length go in `music:`. Fetch with `npm run music -- <id> --url ...`,
+  or `--suno <share link>` for a track the creator made by hand in Suno. The creator judges the
+  sound: if it doesn't match the approved prompt, ask before making another.
+- Mix: music must be clearly audible under the voice. Start around `gain_db: -3`, `duck_db: -6`,
+  and listen to the result.
+- Card art: `npm run card -- <id>` fetches the real card face and card back named in `card:` from
+  the Hypertext repo. It is not committed here (CC BY-NC-SA 4.0, fetched per build).
+- Quotes: when a line leans on a source, add a `design.pullquotes` entry (original with the key
+  word, public-domain English, credit). Verify the text and line numbers at a real edition first.
 - Never retry a generation in a loop. Never write a signed link or a key into the repo.
 
 ## 4. Check frames, then render
@@ -45,8 +53,17 @@ camera through hyperspace, kinetic type, every shot motivated by the words.
 - `npm run build -- <id> --frames a,b,c` renders stills. Check: captions clear of the
   illustrations, no label over a letter (look around every Hebrew and Greek letter animation),
   illustrations fully on screen and moving along the rail.
-- `npm run build -- <id>` renders the episode to `out/<id>.mp4`. Refresh the storyboard key
-  frames from it.
+- `npm run build -- <id> --draft` renders the whole video at half size with a fast encoder
+  (about 2.5 minutes for a two-minute Short in the cloud). Watch it for layout, timing and
+  motion before the full render. `--range 70,95` renders only those seconds; it combines with
+  `--draft`.
+- `npm run build -- <id>` renders the episode to `out/<id>.mp4` (about 10 minutes in the
+  cloud). Refresh the storyboard key frames from it.
+- A render is never a blind timeline. Every render, full or draft, writes `<id>.progress.json`
+  (in the cloud: /mnt/project-files/hypertext/renders/) with mode, stage, percent,
+  frames, frames per second, time elapsed and projected finish, about once a second, and prints a
+  line every 5%. Read it with `npm run progress -- <id>` (`--watch` to follow it). While a
+  render runs, keep the task status updated with its percent and time left.
 
 ## 5. Ship
 

@@ -4,6 +4,7 @@
  */
 import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { PullQuote } from "../components/PullQuote";
 import { Captions, LowerThird } from "../components/Captions";
 import { Chip } from "../components/Text";
 import { Overlay } from "../components/World";
@@ -17,7 +18,7 @@ import { PALETTES } from "../theme";
 import type { Timeline } from "../types";
 import { EverydayStation, ForgeStation, GreekStation, HebrewStation, SkillWord, TitleStation, VerseStation, WordStation } from "./Stations";
 import { Illustrations, PlateRail } from "./Illustrations";
-import { allLines, cameraKeys, gates, line, sfx } from "./storyboard";
+import { allLines, at, cameraKeys, gates, line, sfx } from "./storyboard";
 
 const win = (t: number, a: number, b: number, fi = 0.5, fo = 0.5) =>
   Math.min(interpolate(t, [a, a + fi], [0, 1], clamp), interpolate(t, [b - fo, b], [1, 0], clamp));
@@ -88,6 +89,11 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
       {lines.filter((l) => l.chip).map((l) => (
         <Chip key={`c${l.id}`} text={l.chip!.toUpperCase()} t={t} at={l.start + 0.15} out={l.end + 0.2} y={330} p={p} />
       ))}
+      {(tl.design.pullquotes ?? []).map((q: any, i: number) => {
+        const when = (w: { line: string; word?: string }) =>
+          w.word === "end" ? line(tl, w.line).end : w.word ? at(tl, w.line, new RegExp(`^${w.word}`)) : line(tl, w.line).start;
+        return <PullQuote key={`pq${i}`} q={q} t={t} p={p} from={when(q.from)} until={when(q.until)} keyAt={q.key_at ? when(q.key_at) : when(q.from)} />;
+      })}
       <Captions tl={{ ...tl, segments: tl.segments.map((sg) => ({ ...sg, lines: sg.lines.filter((l) => !l.quote) })) }} t={t} p={p} />
       <EndCard tl={tl} t={t} p={p} />
       <AbsoluteFill style={{ background: `radial-gradient(circle at 540px 1000px, #ffffff, ${p.cyan} 40%, transparent 75%)`, opacity: flash }} />
@@ -113,6 +119,20 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
         const m = tl.music!;
         const m0 = m.start === "warp" ? tl.warp.start : m.start ?? 0; // the cold open can stay dry; the music comes in with the jump
         return (
+          <>
+          {m.pre && m0 > 0 && (
+            // a soft bed under the cold open: the track's opening bars, quiet, fading out across the warp
+            // as the track proper starts from the top
+            <Sequence from={0} durationInFrames={s(m0 + 0.8)} layout="none">
+              <Audio src={staticFile(m.src)}
+                volume={(f) => {
+                  const tt = f / fps;
+                  const talk = Math.max(0, ...lines.map((l) => interpolate(tt, [l.start - 0.3, l.start, l.end, l.end + 0.6], [0, 1, 1, 0], clamp)));
+                  const duck = 1 - (1 - (m.duck ?? 0.4)) * talk;
+                  return m.pre! * duck * interpolate(tt, [0, 2, m0 - 0.6, m0 + 0.8], [0, 1, 1, 0], clamp);
+                }} />
+            </Sequence>
+          )}
           <Sequence from={s(m0)} layout="none">
             <Audio src={staticFile(m.src)}
               volume={(f) => {
@@ -123,6 +143,7 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
                 return m.gain * duck * interpolate(tt, [m0, m0 + 1.5, tl.duration - 2, tl.duration], [0, 1, 1, 0], clamp);
               }} />
           </Sequence>
+          </>
         );
       })()}
     </AbsoluteFill>
