@@ -1,0 +1,119 @@
+# Episode spec: everything that makes this short different from the next one.
+# Build: npm run build -- 001-wisdom
+id: 001-wisdom
+format: short
+title: "Wisdom: the text and the hypertext"
+
+# Card data. Fields below are a snapshot of the wisdom card in the Hypertext
+# repo; if HYPERTEXT_REPO is set, the build fills anything missing from card.path.
+card:
+  path: templates/example_cards/003-wisdom/card.json
+  number: "003"
+  word: WISDOM
+  gloss: "The quality of having experience, knowledge, and good judgment; the application of truth."
+  card_type: NOUN
+  rarity: RARE
+  stats: { lore: 5, context: 4, complexity: 3 }
+  ability: "Look at the top 5 cards of the Tower; add 2 to your hand and discard the rest."
+  hebrew: "חָכְמָה"
+  hebrew_translit: chokmah
+  aramaic: "חָכְמְתָא"
+  aramaic_translit: chokmeta
+  greek: "σοφία"
+  greek_translit: sophia
+  ot_refs: "Job 28:28 • Ps 111:10 • Prov 4:7 • Eccl 2:13"
+  nt_refs: "Matt 11:19 • 1 Cor 1:24 • Eph 1:17 • Col 2:3"
+
+verse:
+  ref: "Proverbs 9:10"
+  text: "The fear of the LORD is the beginning of wisdom"
+  highlight: wisdom
+
+# The look. Same template every episode; these knobs change per word.
+look:
+  palette: dawn        # dawn | ember | tide | orchid | jade | frost
+  tunnel: rings        # rings | grid
+  seed: 1009           # fixes the star field and every random choice
+
+# Narration. backend: pocket | elevenlabs | coqui | file
+#   pocket      Kyutai Pocket TTS (France), runs locally; `voice` is a preset name or a WAV to clone
+#   elevenlabs  your ElevenLabs voice; reads ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID from .env
+#   coqui       Coqui VITS LJSpeech (Germany); stand-in used for the cloud test render
+#   file        hand-made takes: episodes/<id>/narration/<line id>.wav or .mp3
+# Any line with a file in narration/ uses that file, whatever the backend.
+voice:
+  backend: pocket
+  voice: alba
+  elevenlabs_model: eleven_multilingual_v2
+
+# Music bed. Drop your Suno track in episodes/<id>/music/ and point `file` at it.
+# With no file, the build makes a quiet placeholder pad so timing can be judged.
+music:
+  file: null
+  gain_db: -20
+  suno_style: >-
+    instrumental atmospheric synthwave, 95 bpm, minor key, warm analog pads,
+    pulsing arpeggiated bassline, soft gated drums, mellow detuned saw lead,
+    distant choir pad, long cathedral reverb, contemplative but driving,
+    mysterious, gradual swell, restrained, no big drop, no vocals
+  suno_exclude: "euphoric, anthemic, happy, uplifting pop"
+  suno_song_id: null
+
+game:
+  name: "Hypertext: Towerfall"
+  url: null            # put the real link here; until then the screen says "Link in description"
+
+# Script. `text` is what shows in captions; `say` (optional) is what the voice
+# reads, for phonetic spellings of Hebrew and Greek. `cue` drives the visuals.
+script:
+  hook:
+    - id: verse
+      cue: verse
+      text: "The fear of the LORD is the beginning of wisdom."
+      say: "The fear of the Lord is the beginning of wisdom."
+    - id: intro
+      cue: intro
+      text: "We've read the text. Now let's jump into the hypertext."
+  english:
+    - id: en1
+      cue: word
+      text: "Wisdom. Old English built it from wise, plus dom: a state of being."
+    - id: en2
+      cue: word
+      text: "But the Bible means more than knowing a lot."
+  hebrew:
+    - id: he1
+      cue: hebrew
+      text: "In Hebrew, the word is chokmah."
+      say: "In Hebrew, the word is hoke-maw."
+    - id: he2
+      cue: hebrew
+      text: "Before it means insight, it means skill. God filled Bezalel with wisdom to build the tabernacle."
+      chip: "Exodus 31:3"
+    - id: he3
+      cue: aramaic
+      text: "In Daniel, the Aramaic chokmeta is a gift. God gives wisdom to the wise."
+      say: "In Daniel, the Aramaic hoke-meh-taw is a gift. God gives wisdom to the wise."
+      chip: "Daniel 2:21"
+  greek:
+    - id: gr1
+      cue: greek
+      text: "When the Septuagint carried Proverbs into Greek, chokmah became sophia."
+      say: "When the Septuagint carried Proverbs into Greek, hoke-maw became so-fee-ah."
+      chip: "Proverbs 9:10 LXX"
+    - id: gr2
+      cue: greek
+      text: "And Paul calls Christ the wisdom of God."
+      chip: "1 Corinthians 1:24"
+  everyday:
+    - id: ev1
+      cue: everyday
+      text: "So wisdom isn't just knowing more. It's the skill of living well, and it starts with reverence."
+  game:
+    - id: gm1
+      cue: card
+      text: "Wisdom is a card in Hypertext: Towerfall. Look at the top five cards of the Tower, and keep two."
+      say: "Wisdom is a card in Hypertext Towerfall. Look at the top five cards of the Tower, and keep two."
+    - id: gm2
+      cue: card
+      text: "Find it in the game. Link in the description."

@@ -1,0 +1,38 @@
+# Shorts template. Every short fills these segments in this order.
+# Segment lengths come from the narration; `target` is the planned window in
+# seconds, and the build warns when a segment runs well past it.
+name: short
+width: 1080
+height: 1920
+fps: 30
+timing:
+  lead_in: 0.4        # silence before the first line
+  gap_line: 0.22      # pause between lines inside a segment
+  gap_segment: 0.45   # pause between segments
+  warp: 1.0           # the jump into the hypertext, after the intro line
+  tail: 1.8           # hold on the last frame
+segments:
+  - id: hook
+    label: "The Text"
+    target: [0, 8]
+    notes: OT verse typed on with sound pops and the word lit up (about 3s), then the intro line and the warp.
+  - id: english
+    label: "The Word"
+    target: [8, 16]
+    notes: The English word and where it comes from.
+  - id: hebrew
+    label: "Godly Coffee, Because Hebrews"
+    target: [16, 30]
+    notes: Hebrew root, with Aramaic folded in where it exists.
+  - id: greek
+    label: "It's All Greek to Me"
+    target: [30, 40]
+    notes: Greek, arriving through the Septuagint.
+  - id: everyday
+    label: "The Everyday"
+    target: [40, 48]
+    notes: One line for life.
+  - id: game
+    label: "The Forge"
+    target: [48, 60]
+    notes: The word's card from Hypertext Towerfall, and where to find the game.
