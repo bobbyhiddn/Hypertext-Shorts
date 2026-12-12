@@ -108,7 +108,7 @@ export const WordStation: React.FC<Ctx> = ({ tl, t, p }) => {
   const famOut = at(tl, "en3", /domain/) - 0.1;
   return (
     <>
-      <Place x={w.x} y={w.y} z={w.z} opacity={1 - k(t, at(tl, "en4", /bible/) + 0.3, 0.4)}>
+      <Place x={w.x} y={w.y} z={w.z} opacity={1 - k(t, at(tl, "en5", /where/) + 0.3, 0.4)}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 150 * split, fontFamily: FONT.display, fontWeight: 900, fontSize: 176, letterSpacing: 10, whiteSpace: "nowrap" }}>
           {parts.map((s, i) => {
             const isDom = i === 1;
@@ -154,10 +154,10 @@ export const WordStation: React.FC<Ctx> = ({ tl, t, p }) => {
   );
 };
 
-/** "The Bible means more": a storm of small words the camera dives through. */
+/** Job's question, "where does wisdom come from": a storm of small words the camera dives through. */
 const Swarm: React.FC<Ctx> = ({ tl, t, p }) => {
   const words: string[] = tl.design.swarm ?? [];
-  const a = at(tl, "en4", /bible/) - 0.4, b = line(tl, "he1").start + 0.3;
+  const a = at(tl, "en5", /where/) - 0.4, b = line(tl, "he1").start + 0.3;
   if (t < a || t > b + 0.4) return null;
   const z0 = AT.word.z - 900, z1 = AT.hebrew.z + 2600;
   const n = 34;
@@ -207,7 +207,7 @@ export const HebrewStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
         <div style={{ textAlign: "center" }}>
           <DrawnWord run={g.hebrew} t={t} at={drawAt} per={0.16} color={p.text} glow={p.grid} scale={0.8}
             colorOf={(i) => (showRoot > 0 && rootIdx.has(i) && down === 0 ? p.cyan : down > 0 && i === endingI && t > fem ? p.accent : undefined)} />
-          <div style={{ ...mono(40, p.dim), marginTop: 10, opacity: k(t, drawAt + 0.6) }}>{c.hebrew_translit.toUpperCase()} · <span style={{ color: p.cyan }}>{c.hebrew_pron}</span></div>
+          <div style={{ ...mono(40, p.dim), marginTop: 10, opacity: k(t, drawAt + 0.6) * (1 - up * k(t, at(tl, "he1", /wise/) - 0.3, 0.3)) }}>{c.hebrew_translit.toUpperCase()} · <span style={{ color: p.cyan }}>{c.hebrew_pron}</span></div>
           {down > 0 && <div style={{ ...mono(30, p.accent), marginTop: 10, opacity: k(t, fem, 0.3) }}>+ {d.root_family?.[1]?.ending_gloss?.toUpperCase() ?? "FEMININE ENDING"} → WISDOM</div>}
         </div>
       </Place>
@@ -224,15 +224,16 @@ export const HebrewStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
           </Place>
         );
       })}
-      <Place x={h.x} y={h.y + 470} z={h.z + 200} opacity={rootO * k(t, at(tl, "he1", /wise/), 0.3)}>
-        <div style={{ textAlign: "center" }}>
-          <div style={{ ...mono(30, p.dim) }}>ROOT {c.root_translit}</div>
-          <div style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 54, color: p.text, marginTop: 6 }}>“{c.root_gloss?.split(",")[0]}”</div>
+      {/* the root's meaning: one line in the clear space between the raised word and the root letters, so it never covers a letter or its name */}
+      <Place x={h.x} y={h.y - 80 - 300 + 250} z={h.z} opacity={rootO * k(t, at(tl, "he1", /wise/), 0.3)}>
+        <div style={{ textAlign: "center", whiteSpace: "nowrap" }}>
+          <span style={{ ...mono(30, p.dim) }}>ROOT {c.root_translit} · </span>
+          <span style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 50, color: p.text }}>“{c.root_gloss?.split(",")[0]}”</span>
         </div>
       </Place>
       {/* the family: chakham, a wise person */}
       {fam0 && famI && (
-        <Place x={h.x} y={h.y - 240} z={h.z} opacity={win(t, he2 - 0.1, he3s, 0.35, 0.4)}>
+        <Place x={h.x} y={h.y - 340} z={h.z} opacity={win(t, he2 - 0.1, he3s, 0.35, 0.4)}>
           <div style={{ textAlign: "center" }}>
             <DrawnWord run={fam0} t={t} at={at(tl, "he2", /chakham/) - 0.2} per={0.14} color={p.text} glow={p.cyan} scale={0.62} />
             <div style={{ ...mono(34, p.dim), marginTop: 4 }}>{famI.translit.toUpperCase()} · <span style={{ color: p.cyan }}>{famI.gloss.toUpperCase()}</span></div>
@@ -389,7 +390,7 @@ export const GreekStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
         </Place>
       )}
       {fam[0] && (
-        <Place x={lx.x} y={lx.y + 440} z={lx.z + 220} opacity={win(t, phil - 0.2, homer - 0.1, 0.3, 0.4)} scale={pop(t, phil - 0.2)}>
+        <Place x={lx.x} y={lx.y + 330} z={lx.z + 220} opacity={win(t, phil - 0.2, homer - 0.1, 0.3, 0.4)} scale={0.85 * pop(t, phil - 0.2)}>
           <div style={{ textAlign: "center", whiteSpace: "nowrap" }}>
             <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 96, letterSpacing: 6, color: p.text, textShadow: glowText(p.grid, 0.9) }}>
               {fam[0].word.split("·").map((part, i) => <span key={i} style={i === 1 ? { color: p.accent, textShadow: glowText(p.accent, 0.9) } : {}}>{part}</span>)}

@@ -10,7 +10,7 @@ import type { Line, Segment, Word } from "../../src/types";
 import { wordTimes } from "./align";
 import { narrate } from "./voice";
 
-type SpecLine = { id: string; cue: string; text: string; say?: string; chip?: string; quote?: Line["quote"]; false_friend?: Line["false_friend"]; seg: string };
+type SpecLine = { id: string; cue: string; text: string; say?: string; hold_before?: number; hold_after?: number; chip?: string; quote?: Line["quote"]; false_friend?: Line["false_friend"]; seg: string };
 type TakeWord = { text: string; start: number; end: number };
 
 const tokens = (s: string) => s.replace(/\[[^\]]*\]/g, " ").split(/\s+/).filter(Boolean);
@@ -25,37 +25,54 @@ export function findTake(epDir: string) {
 }
 
 /**
- * Pauses longer than maxGap are shortened to maxGap: returns the kept stretches of audio
- * and a function that moves a time in the take to the same moment in the tightened audio.
+ * Pauses are edited to fit: any pause longer than maxGap is shortened to maxGap, and at a line
+ * boundary the spec can ask for more room (`hold_before` on a line, `hold_after` on the line
+ * before it), which is added as silence. Returns the pieces of audio to keep (or silence to add)
+ * and a function that moves a time in the take to the same moment in the edited audio.
  */
-function tighten(words: TakeWord[], maxGap: number, total: number) {
-  const cuts: { a: number; b: number }[] = [];
+type Piece = { a: number; b: number } | { silence: number };
+function editPauses(words: TakeWord[], maxGap: number, total: number, extra: Map<number, number>) {
+  const ops: { a: number; b: number; add: number }[] = []; // cut [a,b], then add `add` seconds of silence at b
   for (let i = 1; i < words.length; i++) {
     const gap = words[i].start - words[i - 1].end;
-    if (gap > maxGap) {
-      const mid = (words[i - 1].end + words[i].start) / 2, cut = gap - maxGap;
-      cuts.push({ a: mid - cut / 2, b: mid + cut / 2 });
-    }
+    const want = maxGap + (extra.get(i) ?? 0);
+    const mid = (words[i - 1].end + words[i].start) / 2;
+    if (gap > want) ops.push({ a: mid - (gap - want) / 2, b: mid + (gap - want) / 2, add: 0 });
+    else if (extra.get(i) && gap < want) ops.push({ a: mid, b: mid, add: want - Math.max(gap, 0) });
   }
-  const keep: { a: number; b: number }[] = [];
+  const pieces: Piece[] = [];
   let at = 0;
-  for (const c of cuts) { keep.push({ a: at, b: c.a }); at = c.b; }
-  keep.push({ a: at, b: total });
-  const move = (t: number) => t - cuts.filter((c) => c.b <= t).reduce((s, c) => s + (c.b - c.a), 0);
-  return { keep, move, saved: cuts.reduce((s, c) => s + (c.b - c.a), 0) };
+  for (const o of ops) {
+    if (o.a > at) pieces.push({ a: at, b: o.a });
+    if (o.add > 0) pieces.push({ silence: o.add });
+    at = o.b;
+  }
+  pieces.push({ a: at, b: total });
+  const move = (t: number) => t + ops.filter((o) => o.b <= t).reduce((s, o) => s - (o.b - o.a) + o.add, 0);
+  return { pieces, move, saved: ops.reduce((s, o) => s + (o.b - o.a), 0), added: ops.reduce((s, o) => s + o.add, 0) };
 }
 
 export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub: string; lead: number; tail: number; maxGap?: number }) {
   const take = findTake(o.epDir);
   if (!take.words) throw new Error("voice.backend is take: run `npm run take -- <episode>` first (needs narration/take.words.json)");
   let heard: TakeWord[] = JSON.parse(fs.readFileSync(take.words, "utf8")).words.filter((w: TakeWord) => !isTag(w.text));
-  let keep: { a: number; b: number }[] | null = null;
-  if (o.maxGap && take.audio) {
+  // where each line starts in the take's words, so the spec's holds land on the right pause
+  const extra = new Map<number, number>();
+  {
+    let n = 0;
+    o.lines.forEach((l, li) => {
+      const before = (l.hold_before ?? 0) + (li > 0 ? o.lines[li - 1].hold_after ?? 0 : 0);
+      if (n > 0 && before > 0) extra.set(n, before);
+      n += tokens(l.say ?? l.text).length;
+    });
+  }
+  let keep: Piece[] | null = null;
+  if ((o.maxGap || extra.size) && take.audio) {
     const total = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", take.audio], { encoding: "utf8" }));
-    const tt = tighten(heard, o.maxGap, total);
+    const tt = editPauses(heard, o.maxGap ?? 99, total, extra);
     heard = heard.map((w) => ({ ...w, start: tt.move(w.start), end: tt.move(w.end) }));
-    keep = tt.keep;
-    console.log(`take: pauses over ${o.maxGap}s shortened, ${tt.saved.toFixed(1)}s saved`);
+    keep = tt.pieces;
+    console.log(`take: pauses over ${o.maxGap}s shortened (${tt.saved.toFixed(1)}s saved), ${tt.added.toFixed(1)}s of held pauses added`);
   }
   let k = 0;
   const timed = new Map<string, Line>();
@@ -100,7 +117,10 @@ export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub
     const norm = "loudnorm=I=-16:TP=-1.5:LRA=11";
     if (keep) {
       // cut the long pauses out; each kept stretch fades in and out over 10 ms so the joins don't click
-      const parts = keep.map((k, i) => `[0:a]atrim=${k.a.toFixed(3)}:${k.b.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=${Math.max(0, k.b - k.a - 0.01).toFixed(3)}:d=0.01[p${i}]`);
+      const fmt = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono";
+      const parts = keep.map((k, i) => "silence" in k
+        ? `aevalsrc=0:c=mono:s=44100:d=${k.silence.toFixed(3)},${fmt}[p${i}]`
+        : `[0:a]atrim=${k.a.toFixed(3)}:${k.b.toFixed(3)},asetpts=PTS-STARTPTS,${fmt},afade=t=in:d=0.01,afade=t=out:st=${Math.max(0, k.b - k.a - 0.01).toFixed(3)}:d=0.01[p${i}]`);
       parts.push(`${keep.map((_, i) => `[p${i}]`).join("")}concat=n=${keep.length}:v=0:a=1,${norm}[out]`);
       execFileSync("ffmpeg", ["-y", "-v", "error", "-i", take.audio, "-filter_complex", parts.join(";"), "-map", "[out]", "-ar", "44100", "-ac", "1", dst]);
     } else execFileSync("ffmpeg", ["-y", "-v", "error", "-i", take.audio, "-af", norm, "-ar", "44100", "-ac", "1", dst]);

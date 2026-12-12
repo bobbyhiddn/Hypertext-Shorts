@@ -16,7 +16,7 @@ import { clamp } from "../lib";
 import { PALETTES } from "../theme";
 import type { Timeline } from "../types";
 import { EverydayStation, ForgeStation, GreekStation, HebrewStation, SkillWord, TitleStation, VerseStation, WordStation } from "./Stations";
-import { Illustrations } from "./Illustrations";
+import { Illustrations, PlateRail } from "./Illustrations";
 import { allLines, cameraKeys, gates, line, sfx } from "./storyboard";
 
 const win = (t: number, a: number, b: number, fi = 0.5, fo = 0.5) =>
@@ -83,6 +83,7 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
       </Stage>
 
       {/* HUD */}
+      <PlateRail tl={tl} t={t} p={p} until={line(tl, "gm1").start} />
       {t < line(tl, "gm2").start && <LowerThird tl={tl} t={t} p={p} />}
       {lines.filter((l) => l.chip).map((l) => (
         <Chip key={`c${l.id}`} text={l.chip!.toUpperCase()} t={t} at={l.start + 0.15} out={l.end + 0.2} y={330} p={p} />
@@ -108,10 +109,22 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
           <Audio src={staticFile(x.src)} volume={x.gain} />
         </Sequence>
       ))}
-      {tl.music && (
-        <Audio src={staticFile(tl.music.src)} loop
-          volume={(f) => tl.music!.gain * interpolate(f, [0, s(1.5), s(tl.duration - 2), s(tl.duration)], [0, 1, 1, 0], clamp)} />
-      )}
+      {tl.music && (() => {
+        const m = tl.music!;
+        const m0 = m.start === "warp" ? tl.warp.start : m.start ?? 0; // the cold open can stay dry; the music comes in with the jump
+        return (
+          <Sequence from={s(m0)} layout="none">
+            <Audio src={staticFile(m.src)}
+              volume={(f) => {
+                // duck under the narration: dip as a line starts, come back up in the gaps
+                const tt = m0 + f / fps;
+                const talk = Math.max(0, ...lines.map((l) => interpolate(tt, [l.start - 0.3, l.start, l.end, l.end + 0.6], [0, 1, 1, 0], clamp)));
+                const duck = 1 - (1 - (m.duck ?? 0.4)) * talk;
+                return m.gain * duck * interpolate(tt, [m0, m0 + 1.5, tl.duration - 2, tl.duration], [0, 1, 1, 0], clamp);
+              }} />
+          </Sequence>
+        );
+      })()}
     </AbsoluteFill>
   );
 };

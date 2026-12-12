@@ -7,7 +7,8 @@
     "studio": "node scripts/studio.mjs",
     "typecheck": "tsc --noEmit",
     "take": "tsx scripts/take.ts",
-    "art": "tsx scripts/art.ts"
+    "art": "tsx scripts/art.ts",
+    "music": "tsx scripts/music.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {

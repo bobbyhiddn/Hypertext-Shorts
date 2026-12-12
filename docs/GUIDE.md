@@ -1,0 +1,96 @@
+# Hypertext: series guide
+
+The rules every episode follows. They come from the show's creator; quoted words are his. The
+episode skill (`.claude/skills/hypertext-episode/SKILL.md`) walks through making an episode with
+these rules, and wins nowhere over them.
+
+## The show
+
+- Each episode traces one biblical word through Hebrew, Aramaic, Greek and English. The words are
+  the cards of the Hypertext Towerfall card game (about 95 words, in the Hypertext repo).
+- Fully animated. The look is synthwave and hyperspace, and it "should not read as overly AI".
+- Fixed format, varied surface: every episode keeps the same segments in the same order, and
+  changes its visuals and music inside that frame, so no two episodes look or sound the same.
+- Start with Shorts (vertical, `formats/short.yaml`). A full-length episode or podcast may follow.
+- Episode 0, "Behind the Curtain", explains the method: Tyndale, back to the sources, Heiser's
+  matrix of ideas, Carson on a text without context, why footnotes matter.
+
+### Segment order
+
+Full episode:
+1. Cold open: an Old Testament and a New Testament passage, typed on with audio pops.
+2. Intro line, always these words: "We've read the text. Now let's jump into the hypertext." Then the warp.
+3. English.
+4. Ad Fontes (back to the sources) break.
+5. Hebrew, with Aramaic folded in.
+6. Greek, arriving through the Septuagint.
+7. The Forge (the word's card in Hypertext Towerfall).
+8. The Everyday.
+
+Short (about 100 to 110 seconds): hook verse and intro line, English, Hebrew with Aramaic, Greek
+via the Septuagint, The Everyday, and it always ends on a hook to Hypertext Towerfall (the card,
+what it does, where to find the game).
+
+## Script
+
+- Dig into the parts of every form: prefix, root, suffix. Explain each part with other words that
+  share it ("explaining 'dom' a bit more through words like kingdom and domain").
+- False friends: "False links are common and we will hit those often." Name them plainly with the
+  shared false-friend callout (`false_friend:` on a line): what it looks like, what it really is.
+- Pair parallel ideas across languages and say the point out loud. Example: Bezalel's skill in
+  Exodus 31 and the carpenter's sophia in Iliad 15.410–412 both show wisdom starting as a
+  craftsman's skill. Bring the earlier illustration back beside the new one when the pair lands.
+- Pacing:
+  - Leave a pause before and after every turn or reveal. Set it in the spec with `hold_before` and
+    `hold_after` (seconds) on the line; the build adds the silence and everything follows it.
+  - No rushed transitions between segments.
+  - No flat signpost lines that state the obvious ("The Bible means more"). Show the turn instead:
+    a question, a contrast, a callback to the opening verse.
+- Verses: quote the verse itself, word for word, from a named translation, and give the
+  reference. Check every reference and quotation at a source before it goes in. Non-biblical
+  sources (Homer and the like) get an exact citation too.
+- Hebrew, Aramaic and Greek words carry a phonetic `say` (IPA between slashes) so the voice gets them right.
+
+## Picture
+
+- "Not a PowerPoint": every episode is storyboarded shot by shot before anything renders
+  (`docs/storyboard-<id>.md` with key frames), with a continuous camera through hyperspace and
+  kinetic type.
+- Illustrations: one per spoken idea, in a linocut or engraving style tinted to the palette,
+  timed to the words that introduce it, and laid along a timeline: a rail at the foot of the
+  frame with a mark per illustration, each one rising out of its own mark, so they read as a sequence.
+- Captions never cover an illustration. No label ever covers a letter or another label. Check the
+  frames around every Hebrew and Greek letter animation before a full render.
+
+## Sound
+
+- Narration: the creator's own ElevenLabs voice clone, one continuous take of the whole script
+  (`npm run take`). The voice ID and key come from env vars, never the repo.
+- Music: instrumental, no vocals, no choir. Two approved base sounds; build each episode's track from one of them:
+  1. Atmospheric synthwave, 95 bpm: "instrumental atmospheric synthwave, 95 bpm, minor key, warm
+     analog pads, pulsing arpeggiated bassline, soft gated drums, mellow detuned saw lead, distant
+     choir pad, long cathedral reverb, contemplative but driving, mysterious, gradual swell,
+     restrained, no big drop, no vocals". Exclude "euphoric, anthemic, happy, uplifting pop".
+     (A 118 bpm bright version was "too hopecore"; a 72 bpm drone was too meditative.)
+  2. Lo-fi psychedelic electronica, krautrock motorik, 100 bpm (episode 001 uses this one):
+     looping electric piano with lopsided odd-meter phrasing, warm sustained synth chords, chopped
+     reversed tape, cold glitchy edits, tape saturation, round steady bassline, hazy pads,
+     nocturnal and contemplative, and a slow-blooming climax where every earlier motif returns
+     and converges (organ, strings, bowed guitar feedback), harmony opening and resolving, drums
+     steady. Exclude "vocals, choir, voice, drop, arpeggio, euphoric, happy, uplifting pop, EDM".
+- Never a drop. Never name an artist in a music prompt (Suno refuses them; describe the sound).
+- Mix: music ducks under the narration (`gain_db`, `duck_db` in the spec).
+- No licensing problems: every track is generated for the show, and its prompt and model are kept in the spec.
+
+## Making things
+
+- Models: only from developers based in NATO countries. Check who made a model before using it
+  and name the model and its developer in the spec (for example flux-2-pro, Black Forest Labs,
+  Germany; ElevenLabs Music and voice, ElevenLabs).
+- One generation per asset. No retry loops: judge the take you have, and only make another on purpose.
+- Fully autonomous: every asset is fetched by the pipeline (`npm run take`, `art`, `music`), with
+  no manual download steps.
+- The series is code: one spec file per episode builds, close to deterministically, into an
+  uploadable video with `npm run build -- <id>`.
+- No secrets in this public repo. Keys live in `.env` on your machine or in repository secrets.
+  Signed download links are used once and never committed.

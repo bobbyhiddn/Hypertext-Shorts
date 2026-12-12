@@ -59,7 +59,7 @@ export type Timeline = {
   segments: Segment[];
   warp: { start: number; end: number };
   sfx: { src: string; at: number; gain: number }[];
-  music: { src: string; gain: number } | null;
+  music: { src: string; gain: number; duck?: number; start?: number | "warp" } | null; // start: seconds, or "warp" to come in with the jump into the hypertext
   card: Card;
   verse: { ref: string; text: string; highlight: string; translation?: string; ask?: { ref: string; text: string } };
   look: { palette: string; tunnel: string; seed: number };
@@ -73,6 +73,7 @@ export type Timeline = {
 export type Plate = {
   id: string;
   src: string; // file in the public dir
+  echo?: string; // a callback: shows another plate's image again and rises from that plate's mark on the rail
   line: string; // shown from this line (or the word `from` in it)
   from?: string;
   until?: string; // "line" or "line:word": hidden as that starts; default the end of `line`

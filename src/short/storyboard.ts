@@ -89,9 +89,10 @@ export function cameraKeys(tl: Timeline) {
     // 6. False friend: push in low on DOMAIN and the broken link.
     { t: T("en3", /domain/), ease: "inOut", pos: front(w, P + 420, 0, 260), look: [w.x, w.y + 300, w.z + 100], rz: 0 },
     { t: E("en3"), ease: "soft", pos: front(w, P + 300, 60, 280), look: [w.x, w.y + 320, w.z + 100], rz: 1 },
-    // 7. "The Bible means more": back to the whole word, then through the storm of small words.
+    // 7. The turn: back to the whole word, hold while Job's question lands, then through the storm of small words.
     { t: T("en4", /wise/), ease: "inOut", pos: front(w, P + 260), look: pt(w), rz: 0 },
-    { t: T("en4", /bible/), ease: "in", pos: front(w, P - 300, 80, 0), look: [0, -330, w.z - 3000], rz: 0 },
+    { t: T("en5", /job/), ease: "soft", pos: front(w, P + 360, -30, 0), look: pt(w), rz: -1 },
+    { t: T("en5", /where/), ease: "in", pos: front(w, P - 300, 80, 0), look: [0, -330, w.z - 3000], rz: 0 },
     { t: S("he1") - 0.05, ease: "out", pos: front(h, P + 700), look: pt(h), rz: -14 },
     // 8. Hebrew: the word draws itself, then the three root letters step forward.
     { t: T("he1", /hebrew/), ease: "soft", pos: front(h, P + 360), look: pt(h), rz: 0 },
@@ -116,6 +117,9 @@ export function cameraKeys(tl: Timeline) {
     { t: T("gr2", /philosophy/), ease: "soft", pos: front(AT.lxx, P + 420, -80, 120), look: [AT.lxx.x, AT.lxx.y + 140, AT.lxx.z], rz: 0 },
     { t: T("gr2", /oldest/), ease: "inOut", pos: front(AT.craft, P + 260, -60, 60), look: [AT.craft.x, AT.craft.y + 60, AT.craft.z], rz: 1.5 },
     { t: E("gr2"), ease: "soft", pos: front(AT.craft, P + 160, 60, 60), look: [AT.craft.x, AT.craft.y + 60, AT.craft.z] },
+    // 13b. The pairing: pull back and hold while Bezalel returns beside the carpenter.
+    { t: T("gr2b"), ease: "soft", pos: front(AT.craft, P + 480, -40, 60), look: [AT.craft.x, AT.craft.y + 60, AT.craft.z], rz: -1 },
+    { t: E("gr2b") + 0.3, ease: "soft", pos: front(AT.craft, P + 560, 0, 60), look: [AT.craft.x, AT.craft.y + 60, AT.craft.z], rz: 0 },
     // 14. Hidden: the vault opens on Colossians 2:3.
     { t: T("gr3", /paul/), ease: "inOut", pos: front(AT.nt, P + 520, 200, 0), look: pt(AT.nt), rz: 2 },
     { t: T("gr3", /treasures/), ease: "soft", pos: front(AT.nt, P + 260, 40, 40), look: [AT.nt.x, AT.nt.y + 40, AT.nt.z] },
@@ -163,7 +167,7 @@ export function sfx(tl: Timeline) {
   cues.push({ src: "pop.wav", at: T("en1", /dom/), gain: 0.3 });
   for (const re of [/kingdom/, /freedom/, /doom/, /deem/]) cues.push({ src: "pop.wav", at: T("en2", re), gain: 0.22 });
   cues.push({ src: "crush.wav", at: T("en3", /false/), gain: 0.35 });
-  cues.push({ src: "whoosh.wav", at: T("en4", /bible/), gain: 0.45 });
+  cues.push({ src: "whoosh.wav", at: T("en5", /where/), gain: 0.45 });
   for (const re of [/^chet/, /kaf/, /mem/]) cues.push({ src: "pop.wav", at: T("he1", re), gain: 0.28 });
   cues.push({ src: "whoosh.wav", at: T("he3", /skill/) - 0.4, gain: 0.3 });
   cues.push({ src: "whoosh.wav", at: S("gr1") - 0.2, gain: 0.4 });

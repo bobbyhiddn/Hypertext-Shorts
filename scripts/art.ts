@@ -24,6 +24,7 @@ const epDir = path.join(ROOT, "episodes", ep);
 const spec = YAML.parse(fs.readFileSync(path.join(epDir, "spec.yaml"), "utf8"));
 const ill = spec.illustrations;
 if (!ill?.plates?.length) throw new Error("spec has no illustrations.plates");
+ill.plates = ill.plates.filter((p: { art?: string }) => !p.art); // callbacks reuse another plate's image
 
 const fullPrompt = (p: { prompt: string }) => `${p.prompt.trim()} ${String(ill.style ?? "").trim()}`.trim();
 

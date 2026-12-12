@@ -14,12 +14,13 @@ export const Captions: React.FC<{ tl: Timeline; t: number; p: Palette }> = ({ tl
   const chunks: typeof line.words[] = [];
   for (const w of line.words) {
     const cur = chunks[chunks.length - 1];
-    if (!cur || cur.length >= 9 || /[.:;?!]$/.test(cur[cur.length - 1].w)) chunks.push([w]);
+    if (!cur || cur.length >= 7 || /[.:;?!]$/.test(cur[cur.length - 1].w)) chunks.push([w]);
     else cur.push(w);
   }
   const chunk = chunks.find((c) => t < c[c.length - 1].e + 0.05) ?? chunks[chunks.length - 1];
+  // bottom-anchored: the box grows upward and always ends above the illustration band (BAND_TOP 1450)
   return (
-    <div style={{ position: "absolute", top: 1290, left: 70, right: 70, textAlign: "center", opacity: o }}>
+    <div style={{ position: "absolute", bottom: 1920 - 1430, left: 70, right: 70, textAlign: "center", opacity: o }}>
       <div style={{ display: "inline-block", padding: "18px 26px", borderRadius: 18, background: "rgba(6,1,18,0.62)", backdropFilter: "blur(4px)" }}>
         {chunk.map((w, i) => {
           const active = t >= w.s - 0.02 && t <= w.e + 0.08;

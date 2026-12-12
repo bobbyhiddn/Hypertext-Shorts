@@ -100,7 +100,7 @@ async function main() {
     const src = path.resolve(epDir, spec.music.file);
     const ext = path.extname(src);
     fs.copyFileSync(src, path.join(pub, `music${ext}`));
-    music = { src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20) };
+    music = { src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20), duck: Math.pow(10, (spec.music.duck_db ?? -8) / 20), start: spec.music.start ?? 0 };
   } else {
     music = { src: "pad.wav", gain: Math.pow(10, ((spec.music?.gain_db ?? -20) - 4) / 20) };
   }
@@ -108,11 +108,12 @@ async function main() {
   // ---- illustration plates: fetched once into episodes/<id>/art (npm run art), copied in here
   const plates: NonNullable<Timeline["illustrations"]> = [];
   for (const pl of spec.illustrations?.plates ?? []) {
-    const src = path.join(epDir, "art", `${pl.id}.jpg`);
-    if (!fs.existsSync(src)) { console.warn(`art: no ${pl.id}.jpg yet, skipping (npm run art -- ${epId})`); continue; }
+    const art = pl.art ?? pl.id; // `art: <other plate>` brings an earlier plate back (a callback)
+    const src = path.join(epDir, "art", `${art}.jpg`);
+    if (!fs.existsSync(src)) { console.warn(`art: no ${art}.jpg yet, skipping (npm run art -- ${epId})`); continue; }
     fs.mkdirSync(path.join(pub, "art"), { recursive: true });
-    fs.copyFileSync(src, path.join(pub, "art", `${pl.id}.jpg`));
-    plates.push({ id: pl.id, src: `art/${pl.id}.jpg`, line: pl.line, from: pl.from, until: pl.until, place: pl.place ?? "upper", caption: pl.caption });
+    fs.copyFileSync(src, path.join(pub, "art", `${art}.jpg`));
+    plates.push({ id: pl.id, src: `art/${art}.jpg`, line: pl.line, from: pl.from, until: pl.until, place: pl.place ?? "upper", caption: pl.caption, echo: pl.art });
   }
 
   const timeline: Timeline = {

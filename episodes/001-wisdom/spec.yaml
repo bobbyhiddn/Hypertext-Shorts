@@ -101,15 +101,25 @@ voice:
 # Music bed. Drop your Suno track in episodes/<id>/music/ and point `file` at it.
 # With no file, the build makes a quiet placeholder pad so timing can be judged.
 music:
-  file: null
-  gain_db: -20
-  suno_style: >-
-    instrumental atmospheric synthwave, 95 bpm, minor key, warm analog pads,
-    pulsing arpeggiated bassline, soft gated drums, mellow detuned saw lead,
-    distant choir pad, long cathedral reverb, contemplative but driving,
-    mysterious, gradual swell, restrained, no big drop, no vocals
-  suno_exclude: "euphoric, anthemic, happy, uplifting pop"
-  suno_song_id: null
+  # One track from ElevenLabs Music, made once to fit the episode. `npm run music -- 001-wisdom --print`
+  # shows the prompt; `--url <link>` fetches the made track into `file`. Ducked under the narration.
+  file: music/wisdom-bed.mp3
+  gain_db: -9          # level between lines
+  duck_db: -8          # extra drop while the narrator speaks
+  start: warp          # the cold open stays dry; the music comes in with the jump into the hypertext
+  model: eleven_music_v2_5 (ElevenLabs)
+  duration_s: 112
+  instrumental: true
+  elevenlabs_flow: pvY9OKUF0YlYlj3egnk2
+  prompt: >-
+    Instrumental lo-fi psychedelic electronica with a krautrock motorik beat at 100 bpm in a minor key:
+    hypnotic looping electric piano chords with lopsided odd-meter phrasing, warm sustained synth chords,
+    chopped reversed tape fragments, cold glitchy edits, tape saturation, a round steady bassline and hazy
+    pads, nocturnal and contemplative, no vocals, no choir, no arpeggios. It starts sparse and restrained,
+    builds steadily as layers enter, and from about 85 seconds blooms slowly into a reverent, weighty climax
+    where every earlier motif returns and converges with swelling organ, strings and bowed guitar feedback,
+    the harmony opening and resolving while the drums stay steady, never a drop, never euphoric or EDM. It
+    settles into a quiet resolved ending in the last ten seconds.
 
 # Illustrations: one plate per spoken idea, shown as the camera passes. `npm run art -- <id> --print`
 # lists the full prompts; `--manifest links.json` fetches the made images into art/<plate>.jpg.
@@ -208,10 +218,17 @@ illustrations:
       from: homer
       until: gr3
       place: upper
-      caption: "Iliad 15.410-412 · the shipwright"
+      caption: "Iliad 15.410–412 · the carpenter"
       prompt: >-
         An ancient Greek shipwright on a beach snapping a taut chalk line along a long ship's timber to cut
         it straight, hulls of war galleys on the sand behind him.
+    - id: bezalel-again   # the pairing: Bezalel comes back beside Homer's carpenter
+      art: bezalel         # reuses art/bezalel.jpg; rises from Bezalel's own mark on the rail
+      line: gr2
+      from: bezalel
+      until: gr3
+      place: upper
+      caption: "Exodus 31:3 · Bezalel"
     - id: treasure
       line: gr3
       from: job
@@ -277,7 +294,12 @@ script:
       false_friend: { looks_like: "-dom", word: "DOMAIN", really: "Latin dominus, lord", from: "domus, house" }
     - id: en4
       cue: word
-      text: "So wisdom is the state of being wise. The Bible means more."
+      text: "So in English, wisdom is the state of being wise."
+    - id: en5
+      cue: turn
+      text: "But Job wasn't asking how wise to be. He asked where wisdom comes from."
+      hold_before: 0.7   # a turn: let it land (see docs/GUIDE.md, Pacing)
+      hold_after: 1.0
   hebrew:
     - id: he1
       cue: hebrew
@@ -304,8 +326,13 @@ script:
       chip: "Job 28:28 LXX"
     - id: gr2
       cue: greek-family
-      text: "That's the soph in philosophy, the love of wisdom. And in its oldest use, in Homer, sophia is a carpenter's skill."
-      chip: "Iliad 15.412"
+      text: "That's the soph in philosophy, the love of wisdom. And in its oldest use, in Homer, sophia is a carpenter's skill, the same kind of wisdom God gave Bezalel."
+      chip: "Iliad 15.410–412"
+    - id: gr2b
+      cue: pair
+      text: "In Hebrew and in Greek alike, wisdom starts in a craftsman's hands."
+      hold_before: 0.5   # the pairing is a reveal: give it room
+      hold_after: 0.8
     - id: gr3
       cue: hidden
       text: "Job asked where wisdom is hidden. Paul answers: in Christ are hidden all the treasures of wisdom and knowledge."
