@@ -6,7 +6,8 @@ description: Make or revise a Hypertext episode (a Short or a full episode) from
 # Making a Hypertext episode
 
 Read `docs/GUIDE.md` first. It holds the series rules in the creator's words; this skill is the
-order of work. If the two ever differ, the guide wins.
+order of work. If the two ever differ, the guide wins. Then read `docs/VOICE.md`: every script is
+written in the creator's own voice, by its rules.
 
 ## 1. Script (`episodes/<id>/spec.yaml`, `script:`)
 
@@ -20,6 +21,7 @@ order of work. If the two ever differ, the guide wins.
   line, with the earlier illustration brought back (`art: <plate>`).
 - Pacing check, line by line: every turn or reveal gets `hold_before` / `hold_after`; cut any line
   that only announces what comes next; no transition rushed.
+- Voice pass: run the quick check at the end of `docs/VOICE.md` on the whole script before the take.
 - Check every verse, reference and outside citation at a source. Put IPA in `say` for Hebrew,
   Aramaic and Greek words.
 

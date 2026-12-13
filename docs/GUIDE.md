@@ -40,6 +40,8 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 
 ## Script
 
+- Voice: every script follows `docs/VOICE.md`, the narration voice drawn from the creator's own
+  essays (openings, sentence shapes, how he glosses a word, how he hedges, how he closes).
 - Dig into the parts of every form: prefix, root, suffix. Explain each part with other words that
   share it ("explaining 'dom' a bit more through words like kingdom and domain").
 - False friends: "False links are common and we will hit those often." Name them plainly with the
