@@ -16,10 +16,11 @@ import { FONT } from "../fonts";
 import { clamp } from "../lib";
 import { PALETTES } from "../theme";
 import type { Timeline } from "../types";
-import { EverydayStation, ForgeStation, GreekStation, HebrewStation, SkillWord, VerseStation, WordStation } from "./Stations";
+import { VerseStation } from "./Stations";
 import { Illustrations, PlateRail } from "./Illustrations";
 import { TitleCard } from "./TitleCard";
-import { allLines, at, cameraKeys, gates, line, sfx } from "./storyboard";
+import { allLines, at, line } from "./storyboard";
+import { worldFor } from "./worlds";
 
 const win = (t: number, a: number, b: number, fi = 0.5, fo = 0.5) =>
   Math.min(interpolate(t, [a, a + fi], [0, 1], clamp), interpolate(t, [b - fo, b], [1, 0], clamp));
@@ -42,20 +43,16 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
   const t = frame / fps;
   const p = PALETTES[tl.look.palette] ?? PALETTES.dawn;
   const g = useGlyphs();
-  const keys = useMemo(() => cameraKeys(tl), [tl]);
-  const gs = useMemo(() => gates(tl, p.accent, p.cyan, p.grid), [tl, p]);
-  const cues = useMemo(() => [...sfx(tl), ...tl.sfx], [tl]);
+  const world = useMemo(() => worldFor(tl), [tl]);
+  const keys = useMemo(() => world.cameraKeys(tl), [tl, world]);
+  const gs = useMemo(() => world.gates(tl, p.accent, p.cyan, p.grid), [tl, p, world]);
+  const cues = useMemo(() => [...world.sfx(tl), ...tl.sfx], [tl, world]);
   if (!g) return null;
   const cam = camAt(keys, t), prev = camAt(keys, t - 1 / fps);
   const ctx = { tl, t, p, g };
 
-  // sky and floor: the sun rises on the intro, the floor shows under the tabernacle, and dawn comes for the Everyday
-  const S = (id: string) => line(tl, id).start;
-  const intro = win(t, S("intro") - 0.3, tl.warp.end + 0.2, 0.8, 0.4);
-  const plan = win(t, line(tl, "he3").start - 0.4, line(tl, "he4").start + 0.4, 0.6, 0.6);
-  const dawn = interpolate(t, [S("ev1") - 0.8, S("ev1") + 0.6], [0, 1], clamp);
-  const sun = Math.max(intro, dawn);
-  const floor = Math.max(intro * 0.9, plan, dawn);
+  // sky and floor: each world says when the sun is up, the floor shows and dawn comes
+  const { sun, floor, dawn } = world.sky(tl, t);
   const beat = 60 / 100; // the music's 100 bpm
   const pulse = 0.5 + 0.5 * Math.cos(((t % beat) / beat) * Math.PI * 2);
   const flash = interpolate(t, [tl.warp.end - 0.25, tl.warp.end - 0.05, tl.warp.end + 0.35], [0, 0.85, 0], clamp);
@@ -72,12 +69,7 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
         <Illustrations tl={tl} t={t} p={p} keys={keys} only="backdrop" />
         <VerseStation {...ctx} />
         <TitleCard {...ctx} />
-        <WordStation {...ctx} />
-        <HebrewStation {...ctx} />
-        <SkillWord {...ctx} />
-        <GreekStation {...ctx} />
-        <EverydayStation {...ctx} />
-        <ForgeStation {...ctx} />
+        <world.Stations {...ctx} />
       </Stage>
       {/* plates in the lower band get their own layer, so station geometry (the vault, the floor plan) never hides them */}
       <Stage cam={cam}>

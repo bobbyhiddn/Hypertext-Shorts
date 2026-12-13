@@ -18,18 +18,18 @@ import { at, AT, end, line } from "./storyboard";
 export type Ctx = { tl: Timeline; t: number; p: Palette; g: Record<string, Run> };
 
 // ---- small timing helpers
-const k = (t: number, a: number, d = 0.35) => Math.max(0, Math.min(1, (t - a) / d));
-const win = (t: number, a: number, b: number, fi = 0.35, fo = 0.35) => k(t, a, fi) * (1 - k(t, b, fo));
-const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
-const pop = (t: number, a: number) => { const x = k(t, a, 0.3); return x === 0 ? 0 : 1 + 0.18 * Math.sin(x * Math.PI) * (1 - x) + (easeOut(x) - 1) * 0.3; };
+export const k = (t: number, a: number, d = 0.35) => Math.max(0, Math.min(1, (t - a) / d));
+export const win = (t: number, a: number, b: number, fi = 0.35, fo = 0.35) => k(t, a, fi) * (1 - k(t, b, fo));
+export const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
+export const pop = (t: number, a: number) => { const x = k(t, a, 0.3); return x === 0 ? 0 : 1 + 0.18 * Math.sin(x * Math.PI) * (1 - x) + (easeOut(x) - 1) * 0.3; };
 
-const mono = (size: number, color: string, extra: React.CSSProperties = {}): React.CSSProperties => ({ fontFamily: FONT.mono, fontWeight: 700, fontSize: size, letterSpacing: size * 0.14, color, ...extra });
-const Label: React.FC<{ children: React.ReactNode; color: string; size?: number; o?: number }> = ({ children, color, size = 30, o = 1 }) => (
+export const mono = (size: number, color: string, extra: React.CSSProperties = {}): React.CSSProperties => ({ fontFamily: FONT.mono, fontWeight: 700, fontSize: size, letterSpacing: size * 0.14, color, ...extra });
+export const Label: React.FC<{ children: React.ReactNode; color: string; size?: number; o?: number }> = ({ children, color, size = 30, o = 1 }) => (
   <div style={{ ...mono(size, color), opacity: o, whiteSpace: "nowrap", textAlign: "center" }}>{children}</div>
 );
 
 /** A verse whose words appear as they are spoken; the highlight word flares. */
-const SpokenVerse: React.FC<{ l: Line; t: number; p: Palette; size: number; width: number; highlight?: string; color?: string }> = ({ l, t, p, size, width, highlight, color }) => (
+export const SpokenVerse: React.FC<{ l: Line; t: number; p: Palette; size: number; width: number; highlight?: string; color?: string }> = ({ l, t, p, size, width, highlight, color }) => (
   <div style={{ width, textAlign: "center", fontFamily: FONT.serif, fontSize: size, lineHeight: 1.32, color: color ?? p.text }}>
     {l.words.map((w, i) => {
       const o = k(t, w.s - 0.06, 0.14);
@@ -37,7 +37,7 @@ const SpokenVerse: React.FC<{ l: Line; t: number; p: Palette; size: number; widt
       const flare = hot ? k(t, w.s, 0.25) : 0;
       return (
         <span key={i} style={{
-          display: "inline-block", marginRight: size * 0.26, opacity: o, transform: `translateY(${(1 - o) * 14}px) scale(${hot ? 1 + 0.12 * flare : 1})`,
+          display: "inline-block", marginRight: size * (hot ? 0.36 : 0.26), marginLeft: hot ? size * 0.1 : 0, opacity: o, transform: `translateY(${(1 - o) * 14}px) scale(${hot ? 1 + 0.12 * flare : 1})`,
           color: hot ? p.accent : undefined, fontWeight: hot ? 600 : 400, textShadow: hot ? glowText(p.accent, 0.7 + flare) : `0 0 18px ${p.grid}55`,
         }}>{w.w}</span>
       );
@@ -53,20 +53,22 @@ export const VerseStation: React.FC<Ctx> = ({ tl, t, p }) => {
   const o = 1 - k(t, at(tl, "intro", /text/), 0.7); // the verse dissolves on "we've read the text", before the card back flips in
   if (t > gone + 1) return null;
   const tr = tl.verse.translation ? ` · ${tl.verse.translation}` : "";
+  // a long second verse (Luke 10:31 in 002) needs more room: both verses move apart and it is set a little smaller
+  const long = ans.text.length > 60;
   return (
     <>
-      <Place x={v.x} y={v.y - 330} z={v.z} opacity={o}>
+      <Place x={v.x} y={v.y - (long ? 520 : 330)} z={v.z} opacity={o}>
         <div style={{ textAlign: "center" }}>
           <Label color={p.cyan} o={k(t, ask.start - 0.3)}>{(tl.verse.ask?.ref ?? "").toUpperCase()}{tr}</Label>
           <div style={{ height: 18 }} />
           <SpokenVerse l={ask} t={t} p={p} size={72} width={1000} highlight={tl.verse.highlight} color={p.dim} />
         </div>
       </Place>
-      <Place x={v.x} y={v.y + 230} z={v.z + 40} opacity={o}>
+      <Place x={v.x} y={v.y + (long ? 500 : 230)} z={v.z + 40} opacity={o}>
         <div style={{ textAlign: "center" }}>
           <Label color={p.accent} o={k(t, ans.start - 0.2)}>{tl.verse.ref.toUpperCase()}{tr}</Label>
           <div style={{ height: 18 }} />
-          <SpokenVerse l={ans} t={t} p={p} size={90} width={1040} highlight={tl.verse.highlight} />
+          <SpokenVerse l={ans} t={t} p={p} size={long ? 78 : 90} width={1040} highlight={tl.verse.highlight} />
         </div>
       </Place>
     </>
@@ -245,7 +247,7 @@ export const HebrewStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
 };
 
 /** A column of light from above, with motes falling through it. */
-const Beam: React.FC<{ x: number; y: number; z: number; t: number; at: number; out: number; p: Palette }> = ({ x, y, z, t, at: a, out, p }) => {
+export const Beam: React.FC<{ x: number; y: number; z: number; t: number; at: number; out: number; p: Palette }> = ({ x, y, z, t, at: a, out, p }) => {
   const o = win(t, a, out, 0.5, 0.4);
   if (o <= 0) return null;
   return (
@@ -545,7 +547,7 @@ export const EverydayStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
 };
 
 // =============================================================== 6. The Forge
-const CardBack: React.FC<{ w: number; p: Palette; glow?: number; src?: string }> = ({ w, p, glow = 0, src }) => src ? (
+export const CardBack: React.FC<{ w: number; p: Palette; glow?: number; src?: string }> = ({ w, p, glow = 0, src }) => src ? (
   // the real Towerfall card back
   <Img src={staticFile(src)} style={{ width: w, height: w * 1264 / 848, borderRadius: w * 0.05, display: "block", boxShadow: `0 0 ${20 + 50 * glow}px ${glow > 0 ? p.accent : "#000"}` }} />
 ) : (

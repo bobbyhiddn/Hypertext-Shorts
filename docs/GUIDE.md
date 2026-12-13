@@ -107,6 +107,9 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   with the prompt kept in `episodes/001-wisdom/spec.yaml`, was approved by the creator ("I like how it builds").
 - The music runs under the whole video: a quiet bed of its opening bars under the cold open
   (`pre_roll_db`), the track proper from the warp.
+- The music must reach the end card. When a track ends early, lengthen it from itself, without a
+  new generation: `music.repeat: { from, to }` plays whole bars (from..to, seconds) twice, with
+  short crossfades, so the beat carries on and the track's own ending lands at the end.
 - Music can also be made in Suno by hand and fetched from its share link (`npm run music -- <id> --suno <link>`).
 - No licensing problems: every track is generated for the show, and its prompt and model are kept in the spec.
 
@@ -116,6 +119,11 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   finish to a progress file, and anyone can check it with `npm run progress -- <id>`.
 - Check layout with a fast draft render (`--draft`, or `--range` for a stretch) before spending a
   full render.
+- Each episode has its own world: `src/short/<word>.tsx` (stations, camera, gates, sound cues, sky),
+  registered in `src/short/worlds.tsx`. The cold open, title card, plates, captions and end card are
+  shared. Every time in a world comes from `at()` on the script's words as the spec spells them
+  (pega, miqreh), never on raw take times. The camera lifts over the words between stations so it
+  never flies through text. Words drawn letter by letter go in `design.drawn`.
 
 - Models: only from developers based in NATO countries. Check who made a model before using it
   and name the model and its developer in the spec (for example flux-2-pro, Black Forest Labs,

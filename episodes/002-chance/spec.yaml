@@ -1,0 +1,332 @@
+# Episode spec: everything that makes this short different from the next one.
+# Build: npm run build -- 002-chance
+# Script approved Dec 13, 2026 (Rebekah line kept). Cold open changed Dec 13 to Eccl 9:11 (OT) + Luke 10:31 (NT);
+# Ruth 2:3 moved to the Hebrew section with miqreh. New take recorded Dec 13 (150.9 s).
+id: 002-chance
+format: short
+title: "Chance: the text and the hypertext"
+
+# There is no Chance card in Hypertext Towerfall. The Forge uses Redeemer (goel), Boaz's title
+# in Ruth 2:20, which is where Ruth's "chance" led.
+card:
+  path: series/2026-Q1/cards/047-redeemer/card.json
+  # the real card art, fetched by `npm run card` into episodes/<id>/card/ (not committed)
+  face_image: series/2026-Q1/cards/047-redeemer/outputs/card_1024x1536.png
+  back_image: templates/card_back.png
+  number: "047"
+  word: REDEEMER
+  gloss: "The kinsman who buys back what was lost and gathers his own"
+  card_type: TITLE
+  rarity: RARE
+  stats: { lore: 5, context: 3, complexity: 4 }
+  ability: "Choose up to four cards in Sheol and add those chosen cards to your hand. Then put one card from your hand on top of the Tower and put one card from your hand into Sheol."
+  hebrew: "גֹּאֵל"
+  hebrew_translit: goel
+  greek: "λυτρόω"
+  greek_translit: lytroo
+  ot_refs: "Job 19:25 • Isa 59:20 • Isa 41:14"
+  nt_refs: "Titus 2:14 • Luke 24:21 • 1 Pet 1:18"
+
+# The cold open: a question, then the answer. Quote the translation named.
+verse:
+  ask:
+    ref: "Ecclesiastes 9:11"
+    text: "The race is not to the swift, nor the battle to the strong … but time and chance happen to them all."
+  ref: "Luke 10:31"
+  text: "Now by chance a priest was going down that road, and when he saw him he passed by on the other side."
+  highlight: chance
+  translation: ESV
+
+design:
+  etymology:
+    - { part: "cheance", gloss: "Old French: what falls out" }
+    - { part: "cadere", gloss: "Latin: to fall" }
+  fall_family:          # words that fall, shown as the dice land
+    - { word: "AC·CIDENT", gloss: "ad + cadere: falls on you" }
+    - { word: "COIN·CIDENCE", gloss: "co + in + cadere: falls together" }
+  false_friend_en: { looks_like: "chance", word: "CHANCELLOR", really: "Latin cancelli, a lattice", from: "the railing a court officer stood behind" }
+  hebrew_words:
+    - { he: "מַזָּלוֹת", translit: "mazzalot", gloss: "constellations", ref: "2 Kings 23:5", note: "later Hebrew mazal, luck" }
+    - { he: "פֶּגַע", translit: "pega", gloss: "an occurrence", root: "פגע", root_translit: "P-G-ʿ", root_gloss: "to meet", ref: "Ecclesiastes 9:11" }
+    - { he: "מִקְרֶה", translit: "miqreh", gloss: "a happening", root: "קרה", root_translit: "Q-R-H", root_gloss: "to meet, to happen", ref: "Ruth 2:3" }
+  bridge:
+    ot: { ref: "Ruth 2:3", lang: "Hebrew", text: "וַיִּקֶר מִקְרֶהָ חֶלְקַת הַשָּׂדֶה לְבֹעַז", key: "מִקְרֶהָ", gloss: "her chance chanced on the part of the field of Boaz" }
+    lxx: { ref: "Ruth 2:3 LXX", lang: "Greek · Septuagint", text: "καὶ περιέπεσεν περιπτώματι τῇ μερίδι τοῦ ἀγροῦ Βοος", key: "περιπτώματι", gloss: "she fell into a happening", note: "Alexandria · c. 3rd–1st century BC" }
+    nt: { ref: "Luke 10:31", lang: "Greek · Luke", text: "κατὰ συγκυρίαν δὲ ἱερεύς τις κατέβαινεν ἐν τῇ ὁδῷ ἐκείνῃ", key: "συγκυρίαν", gloss: "by chance a priest was going down that road" }
+  greek_family:
+    - { word: "SYMPTOMA → SYMPTOM", gloss: "1 Sam 6:9 LXX: a falling-together" }
+    - { word: "SYN·KYRIA", gloss: "syn + kyreo: to happen upon together" }
+  false_friend_gr: { looks_like: "syn + kyrios", word: "SYNKYRIA", really: "kyreo, to happen upon", from: "not kyrios, Lord" }
+  pullquotes:
+    - from: { line: gr3, word: luke }
+      key_at: { line: gr3, word: chance }
+      until: { line: gr3, word: end }
+      ref: "Luke 10:31"
+      original:
+        - "κατὰ συγκυρίαν δὲ ἱερεύς τις"
+        - "κατέβαινεν ἐν τῇ ὁδῷ ἐκείνῃ"
+      key: "συγκυρίαν"
+      english:
+        - "“And by chance there came down"
+        - "a certain priest that way …”"
+      english_key: "by chance"
+      credit: "KING JAMES VERSION, 1611 · συγκυρία = CHANCE, COINCIDENCE"
+  # words drawn letter by letter (Noto Serif Hebrew / Greek); no maqaf, it would be read as a vowel mark
+  drawn:
+    mazzalot: "מַזָּלוֹת"
+    pega: "פֶּגַע"
+    pega_root: "פגע"
+    miqreh: "מִקְרֶה"
+    miqreh_root: "קרה"
+    behold: "וְהִנֵּה בֹעַז"
+    haqreh: "הַקְרֵה נָא"
+    imakhem: "יְהוָה עִמָּכֶם"
+    synkyria: "συγκυρία"
+    symptoma: "σύμπτωμα"
+    kyreo: "κυρέω"
+  everyday:
+    ref: "Proverbs 16:33"
+    image: lot            # a lot falling into a lap, then Ruth in the field
+    lines: ["WHAT MEETS YOU", "ON THE ROAD"]
+    crossed: "LUCK"
+
+look:
+  palette: ember        # a warmer field-at-harvest tint than wisdom's dawn
+  tunnel: grid
+  seed: 2002
+
+voice:
+  backend: take
+  elevenlabs_model: eleven_v4
+  elevenlabs_voice_name: "Micah Longmire"
+  take_pauses: true
+  take_max_gap: 0.7
+
+music:
+  file: music/chance-bed.mp3
+  gain_db: -3
+  duck_db: -6
+  start: warp
+  pre_roll_db: -14
+  # The track ends (fades out) about 124 s in; the short runs 140 s after the warp. Six bars
+  # (14.4 s at 100 bpm) are played twice so the ending lands on the end card.
+  repeat: { from: 86.4, to: 100.8 }
+  model: eleven_music_v2_5 (ElevenLabs)
+  duration_s: 133
+  elevenlabs_flow: ZcqP4MXKJuMVSwFKesrO
+  instrumental: true
+  # The approved wisdom prompt, as is (Dec 13).
+  prompt: >-
+    Instrumental lo-fi psychedelic electronica with a krautrock motorik beat at 100 bpm in a minor key:
+    hypnotic looping electric piano chords with lopsided odd-meter phrasing, warm sustained synth chords,
+    chopped reversed tape fragments, cold glitchy edits, tape saturation, a round steady bassline and hazy
+    pads, nocturnal and contemplative, no vocals, no choir, no arpeggios. It starts sparse and restrained,
+    builds steadily as layers enter, and from about 85 seconds blooms slowly into a reverent, weighty climax
+    where every earlier motif returns and converges with swelling organ, strings and bowed guitar feedback,
+    the harmony opening and resolving while the drums stay steady, never a drop, never euphoric or EDM. It
+    settles into a quiet resolved ending in the last ten seconds.
+
+illustrations:
+  model: flux-2-pro        # Black Forest Labs, Germany; through the ElevenLabs connector, 1 take each
+  style: >-
+    Hand-carved linocut relief print, bold gouged lines and fine cross-hatching, deep indigo paper
+    hex #120630, lines printed in magenta hex #ff3fd0 and gold hex #ffcf5c with a few cyan hex #62f2ff
+    highlights, no text.
+  plates:
+    - id: race
+      line: ask
+      until: verse
+      place: backdrop
+      caption: "Ecclesiastes 9:11 · the race is not to the swift"
+      prompt: >-
+        Ancient runners on a dusty track under a low sun, the fastest stumbling while a slower one passes,
+        soldiers and a scholar at the edge of the track, wind blowing leaves across them all.
+    - id: field
+      line: he3
+      until: he4
+      place: upper
+      caption: "Ruth 2:3 · gleaning behind the reapers"
+      prompt: >-
+        A young woman gleaning barley stalks behind a line of reapers with sickles in a sloping field near
+        a hill town, sheaves standing, seen from a little above.
+    - id: dice
+      line: en1
+      from: fall
+      until: en2
+      place: upper
+      caption: "Latin cadere · to fall"
+      prompt: >-
+        Ancient knucklebone dice tumbling through the air above an open hand, caught mid-fall, motion
+        lines curving down.
+    - id: lattice
+      line: en3
+      until: en3
+      place: upper
+      caption: "Latin cancelli · the court's lattice"
+      prompt: >-
+        A Roman court officer standing behind a carved wooden lattice railing in a basilica, scrolls in
+        hand, light falling through the lattice.
+    - id: stars
+      line: he1
+      from: mazzalot
+      until: he1
+      place: upper
+      caption: "2 Kings 23:5 · the constellations"
+      prompt: >-
+        An ancient rooftop altar with incense smoke rising toward a night sky crowded with constellations
+        drawn as linked stars, a figure turning away from it.
+    - id: road
+      line: he2
+      from: meet
+      until: he2
+      place: upper
+      caption: "Hebrew paga · to meet"
+      prompt: >-
+        Two travelers with staffs meeting where two dusty roads cross between hills, one reaching out a
+        hand to the other.
+    - id: boaz
+      line: he4
+      until: he4
+      place: backdrop
+      caption: "Ruth 2:4 · behold, Boaz"
+      prompt: >-
+        A bearded landowner in a robe arriving at the edge of a barley field from a hill town gate, raising
+        a hand in greeting to reapers who look up from their work.
+    - id: well
+      line: he5
+      until: he5
+      place: upper
+      caption: "Genesis 24:12-15 · make it happen today"
+      prompt: >-
+        A kneeling traveler praying beside camels at a stone well at evening, while a young woman with a
+        water jar on her shoulder walks out of a town gate toward him.
+    - id: priest
+      line: verse
+      until: "intro:now"
+      place: upper
+      caption: "Luke 10:31 · by chance a priest"
+      prompt: >-
+        A priest in robes walking along a steep rocky road through desert hills, keeping to the far side of
+        the road away from a wounded man lying on the ground.
+    - id: lot
+      line: ev2
+      until: ev2
+      place: upper
+      caption: "Proverbs 16:33 · the lot cast into the lap"
+      prompt: >-
+        Small carved stones falling into the folds of a seated person's robe on their lap, seen close,
+        hands open on either side.
+    - id: sheaves
+      line: ev3
+      until: gm1
+      place: upper
+      caption: "Ruth 2 · a field to work"
+      prompt: >-
+        A young woman carrying an armful of barley at dusk through a harvested field, a hill town with
+        lamps behind her, long shadows.
+
+# Script. `say` lines are what the voice reads (IPA between slashes for eleven_v4);
+# captions always show `text`. Pacing: hold before and after a turn (docs/GUIDE.md).
+game:
+  name: "Hypertext: Towerfall"
+  url: null            # put the real link here; until then the screen says "Link in description"
+
+script:
+  hook:
+    - id: ask
+      cue: verse
+      text: "The race is not to the swift, nor the battle to the strong … but time and chance happen to them all."
+      say: "The race is not to the swift, nor the battle to the strong, but time and chance happen to them all."
+      quote: { ref: "Ecclesiastes 9:11", translation: ESV }
+    - id: verse
+      cue: verse
+      text: "Now by chance a priest was going down that road, and when he saw him he passed by on the other side."
+      quote: { ref: "Luke 10:31", translation: ESV }
+    - id: intro
+      cue: intro
+      text: "We've read the text. Now let's jump into the hypertext."
+  english:
+    - id: en1
+      cue: word
+      text: "Chance comes through Old French from Latin cadere, to fall. It's how the dice fall."
+    - id: en2
+      cue: fall-family
+      text: "The same fall is in accident, what falls on you, and coincidence, what falls together."
+    - id: en3
+      cue: false-friend
+      text: "Chancellor is a false friend. It's from cancelli, the lattice a court officer stood behind."
+      false_friend: { looks_like: "chance", word: "CHANCELLOR", really: "Latin cancelli, a lattice", from: "the court's railing" }
+    - id: en4
+      cue: turn
+      text: "So in English, chance is what falls. The Bible's words are about what you meet."
+      hold_before: 0.7
+      hold_after: 1.0
+  hebrew:
+    - id: he1
+      cue: hebrew
+      text: "Mazal, luck, is later Hebrew. In the Bible, mazzalot means the constellations, and King Josiah swept out their worship."
+      say: "/maˈzal/, luck, is later Hebrew. In the Bible, /mazaˈlot/ means the constellations, and King Josiah swept out their worship."
+      chip: "2 Kings 23:5"
+    - id: he2
+      cue: root
+      text: "Our first verse said time and pega happen to them all. Pega comes from paga: to meet. Chance is what meets you."
+      say: "Our first verse said time and /ˈpeɡa/ happen to them all. /ˈpeɡa/ comes from /paˈɡa/: to meet. Chance is what meets you."
+      chip: "Ecclesiastes 9:11"
+    - id: he3
+      cue: root
+      text: "In Ruth, she happened to come to the part of the field belonging to Boaz. The word is miqreh, from qarah, to meet. Word for word, her chance chanced on the field of Boaz."
+      say: "In Ruth, she happened to come to the part of the field belonging to Boaz. The word is /mikˈre/, from /kaˈra/, to meet. Word for word, her chance chanced on the field of Boaz."
+      chip: "Ruth 2:3 · ESV"
+    - id: he4
+      cue: turn
+      text: "And the next words are: and behold, Boaz."
+      hold_before: 0.6
+      hold_after: 0.9
+    - id: he5
+      cue: chip
+      text: "Abraham's servant prayed with the same verb: make it happen for me today. Before he finished, Rebekah walked out."
+      chip: "Genesis 24:12–15"
+  greek:
+    - id: gr1
+      cue: greek
+      text: "The Septuagint keeps the fall: Ruth fell into a happening. Elsewhere miqreh becomes symptoma, a falling together: our word symptom."
+      say: "The Septuagint keeps the fall: Ruth fell into a happening. Elsewhere /mikˈre/ becomes /ˈsymptoma/, a falling together: our word symptom."
+      chip: "Ruth 2:3 LXX · 1 Samuel 6:9 LXX"
+    - id: gr2
+      cue: greek-family
+      text: "A later translator, Symmachus, chose synkyria."
+      say: "A later translator, Symmachus, chose /synkyˈria/."
+      chip: "Symmachus · 1 Samuel 6:9"
+    - id: gr3
+      cue: quote
+      text: "It's the word in our second verse, Luke's only use of it: by chance, a priest."
+    - id: gr4
+      cue: false-friend
+      text: "It looks like syn, with, plus kyrios, Lord. It's a false friend. The root is kyreo, to happen upon."
+      say: "It looks like syn, with, plus /ˈkyrios/, Lord. It's a false friend. The root is /kyˈreo/, to happen upon."
+      false_friend: { looks_like: "syn + kyrios", word: "SYNKYRIA", really: "kyreo, to happen upon", from: "not kyrios, Lord" }
+    - id: gr5
+      cue: turn
+      text: "The word doesn't say with the Lord. The story does. Boaz's first words in that field: the Lord be with you."
+      chip: "Ruth 2:4"
+      hold_before: 0.7
+      hold_after: 1.0
+  everyday:
+    - id: ev1
+      cue: everyday
+      text: "The priest happened down a road and passed by. Ruth happened into a field and went to work."
+    - id: ev2
+      cue: quote
+      text: "The lot is cast into the lap, but its every decision is from the Lord."
+      quote: { ref: "Proverbs 16:33", translation: ESV }
+    - id: ev3
+      cue: everyday
+      text: "So chance isn't read in the stars. It's what meets you on the road, and the Lord can be in the meeting."
+  game:
+    - id: gm1
+      cue: card
+      text: "Ruth's chance led her to her redeemer, and Redeemer is a card in Hypertext: Towerfall. Bring back up to four cards from Sheol."
+      say: "Ruth's chance led her to her redeemer, and Redeemer is a card in Hypertext Towerfall. Bring back up to four cards from Sheol."
+    - id: gm2
+      cue: card
+      text: "Find it in the game, link in the description."

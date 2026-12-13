@@ -95,6 +95,8 @@ async function main() {
   for (const [i, f] of (d.root_family ?? []).entries()) drawn[`family${i}`] = f.he;
   if (d.everyday?.asked?.he) drawn.asked = d.everyday.asked.he;
   if (d.everyday?.given?.he) drawn.given = d.everyday.given.he;
+  // any other word an episode draws letter by letter: design.drawn maps a name to its Hebrew or Greek
+  for (const [k, v] of Object.entries(d.drawn ?? {})) drawn[k] = v as string;
   writeGlyphs(ROOT, pub, drawn);
 
   // ---- sound: effects, music
@@ -103,8 +105,21 @@ async function main() {
   let music: Timeline["music"] = null;
   if (spec.music?.file) {
     const src = path.resolve(epDir, spec.music.file);
-    const ext = path.extname(src);
-    fs.copyFileSync(src, path.join(pub, `music${ext}`));
+    let ext = path.extname(src);
+    const rp = spec.music.repeat as { from: number; to: number; times?: number } | undefined;
+    if (rp) {
+      // lengthen the track without a new generation: play the bars from..to again (times more) right after
+      // `to`, joined with short crossfades. from..to should be whole bars, so the beat carries straight on.
+      const n = rp.times ?? 1, x = 0.03;
+      const parts = [`[0:a]atrim=0:${rp.to + x},asetpts=PTS-STARTPTS[p0]`];
+      for (let i = 1; i <= n; i++) parts.push(`[0:a]atrim=${rp.from}:${rp.to + x},asetpts=PTS-STARTPTS[p${i}]`);
+      parts.push(`[0:a]atrim=${rp.to},asetpts=PTS-STARTPTS[p${n + 1}]`);
+      let last = "p0";
+      for (let i = 1; i <= n + 1; i++) { parts.push(`[${last}][p${i}]acrossfade=d=${x}:c1=tri:c2=tri[j${i}]`); last = `j${i}`; }
+      ext = ".wav";
+      sh("ffmpeg", ["-y", "-loglevel", "error", "-i", src, "-filter_complex", parts.join(";"), "-map", `[${last}]`, path.join(pub, `music${ext}`)]);
+      console.log(`music: bars ${rp.from}-${rp.to}s played ${n + 1} times (+${((rp.to - rp.from) * n).toFixed(1)}s)`);
+    } else fs.copyFileSync(src, path.join(pub, `music${ext}`));
     music = { src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20), duck: Math.pow(10, (spec.music.duck_db ?? -8) / 20), start: spec.music.start ?? 0, pre: spec.music.pre_roll_db == null ? undefined : Math.pow(10, spec.music.pre_roll_db / 20) };
   } else {
     music = { src: "pad.wav", gain: Math.pow(10, ((spec.music?.gain_db ?? -20) - 4) / 20) };

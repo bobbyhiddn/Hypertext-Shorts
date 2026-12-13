@@ -28,6 +28,9 @@ order of work. If the two ever differ, the guide wins.
 Write `docs/storyboard-<id>.md`: the shot list with camera moves, one illustration per spoken idea
 with its prompt and the words it lands on, and the music plan. "Not a PowerPoint": continuous
 camera through hyperspace, kinetic type, every shot motivated by the words.
+Then build the episode's world in `src/short/<word>.tsx` (stations, camera keys, gates, sound
+cues, sky) and register it in `src/short/worlds.tsx`; `src/short/chance.tsx` is a full example.
+Key every time with `at()` on the script's words as the spec spells them.
 
 ## 3. Assets: one generation each, fetched by the pipeline
 
