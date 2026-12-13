@@ -217,10 +217,10 @@ const WordStation: React.FC<Ctx> = ({ tl, t, p }) => {
 const StarsStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
   const st = C.stars, s = S(tl, "he1"), e = E(tl, "he1");
   if (t < s - 1 || t > e + 1) return null;
-  const maza = T(tl, "he1", /^mazzalot/), cons = T(tl, "he1", /constellations/), swept = T(tl, "he1", /swept/);
+  const maza = T(tl, "he1", /^mazzalot/), cons = T(tl, "he1", /constellations/), fate = T(tl, "he1", /^fate/);
   const later = T(tl, "he1", /later/);
   const o = win(t, s - 0.4, e + 0.2, 0.4, 0.4);
-  const sweep = easeOut(k(t, swept, 0.9));
+  const sweep = 0; // the stars stay: they are what people read for their fate
   // five constellations, drawn as linked stars, around the word
   const groups = Array.from({ length: 5 }).map((_, gi) => {
     const cx = [-560, 520, -420, 470, 20][gi], cy = [-560, -520, 260, 230, -760][gi];
@@ -240,7 +240,7 @@ const StarsStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
         <Drawn run={g.mazzalot} t={t} at={maza - 0.2} p={p} scale={0.62} per={0.1} glow={p.accent}
           translit={`${(he?.translit ?? "mazzalot").toUpperCase()} · ${(he?.ref ?? "").toUpperCase()}`} gloss={(he?.gloss ?? "").toUpperCase()} glossAt={cons} />
       </Place>
-      {/* the constellations, swept away on "swept" */}
+      {/* the constellations people read */}
       <Place x={st.x} y={st.y} z={st.z - 300} opacity={o * k(t, cons - 0.2, 0.5) * (1 - sweep)} flat>
         <svg width={1600} height={1500} viewBox="-800 -950 1600 1500" style={{ overflow: "visible", transform: `translateX(${sweep * 900}px) rotate(${sweep * 12}deg)` }}>
           {groups.map((pts, gi) => {
@@ -254,8 +254,8 @@ const StarsStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
           })}
         </svg>
       </Place>
-      <Place x={st.x} y={st.y + 250} z={st.z + 60} opacity={o * k(t, swept - 0.1, 0.3)}>
-        <div style={{ ...mono(30, p.dim), whiteSpace: "nowrap" }}>KING JOSIAH · 2 KINGS 23:5</div>
+      <Place x={st.x} y={st.y + 250} z={st.z + 60} opacity={o * k(t, fate - 0.3, 0.3)}>
+        <div style={{ ...mono(34, p.accent), whiteSpace: "nowrap" }}>READ FOR FATE</div>
       </Place>
     </>
   );
@@ -300,7 +300,7 @@ const PegaStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
 const MiqrehStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
   const mq = C.miqreh, s = S(tl, "he3"), e = S(tl, "he5") - 0.6;
   if (t < s - 1 || t > e + 1) return null;
-  const ruth = T(tl, "he3", /^ruth/), mik = T(tl, "he3", /^miqreh/), qara = T(tl, "he3", /^qarah/), meet = T(tl, "he3", /^meet$/), wfw = T(tl, "he3", /^word$/, 1);
+  const ruth = T(tl, "he3", /^ruth/), mik = T(tl, "he3", /^miqreh/), qara = T(tl, "he3", /^qarah/), meet = T(tl, "he3", /^meet$/), wfw = T(tl, "he3", /^twice/);
   const he4 = S(tl, "he4"), behold = T(tl, "he4", /behold/), boaz = T(tl, "he4", /boaz/);
   const he = tl.design.hebrew_words?.[2], br = tl.design.bridge;
   const o = win(t, s - 0.3, e + 0.3, 0.3, 0.4);
@@ -326,10 +326,10 @@ const MiqrehStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
           <span style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 52, color: p.text }}>“to meet”</span>
         </div>
       </Place>
-      {/* word for word: the verb and its noun from one root, side by side in the verse */}
+      {/* the root twice: the verb and its noun side by side in the verse */}
       {br?.ot && (
         <Place x={mq.x} y={mq.y - 120} z={mq.z + 80} opacity={tabO}>
-          <Tablet lang="Hebrew" refText={br.ot.ref} text={br.ot.text} keys={["וַיִּקֶר", br.ot.key]} rtl p={p} hot={k(t, T(tl, "he3", /chanced/), 0.4)}
+          <Tablet lang="Hebrew" refText={br.ot.ref} text={br.ot.text} keys={["וַיִּקֶר", br.ot.key]} rtl p={p} hot={k(t, T(tl, "he3", /^happened$/, 1), 0.4)}
             gloss={br.ot.gloss} glossO={k(t, T(tl, "he3", /^her$/) - 0.1, 0.4)} />
         </Place>
       )}
@@ -413,24 +413,21 @@ const BridgeStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
   );
 };
 
-// =============================================================== Greek 2–4: Symmachus, Luke, and the false friend
+// =============================================================== Greek 2–4: Symmachus, Luke, and the link to kyrios
 const SynkyriaStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
   const sy = C.sym, sk = C.synk;
   const s = S(tl, "gr2"), e = E(tl, "gr4");
   if (t < s - 1 || t > e + 1) return null;
-  const symm = T(tl, "gr2", /symmachus/), synk = T(tl, "gr2", /^synky/), luke = T(tl, "gr3", /^luke/);
-  const gr4 = S(tl, "gr4"), syn = T(tl, "gr4", /^syn$/), withA = T(tl, "gr4", /^with$/), kyr = T(tl, "gr4", /rios$/), lord = T(tl, "gr4", /^lord$/);
-  const fals = T(tl, "gr4", /false/), kyreo = T(tl, "gr4", /reo$/), upon = T(tl, "gr4", /upon/);
+  const symm = T(tl, "gr2", /symmachus/), synk = T(tl, "gr2", /^synky/), luke = S(tl, "gr3") + 0.3;
+  const gr4 = S(tl, "gr4"), syn = T(tl, "gr4", /^syn$/), withA = T(tl, "gr4", /^with$/), kyreo = T(tl, "gr4", /^kyreo/), upon = T(tl, "gr4", /upon/);
+  const strongs = T(tl, "gr4", /^strongs/), base = T(tl, "gr4", /^base/), kyr = T(tl, "gr4", /^kyrios/), lord = T(tl, "gr4", /^lord/);
   const o1 = win(t, s - 0.3, luke - 0.2, 0.3, 0.5); // Symmachus' word, until the pull quote of Luke takes the top
   const o2 = win(t, gr4 - 0.4, e + 0.4, 0.3, 0.4);
-  const brk = k(t, fals, 0.25);
-  const piece = (txt: string, gl: string, a: number, ga: number, broken = 0) => (
+  const link = easeOut(k(t, base - 0.2, 0.6));
+  const piece = (txt: string, gl: string, a: number, ga: number, color = p.text) => (
     <div style={{ textAlign: "center", opacity: k(t, a - 0.1, 0.25), transform: `scale(${pop(t, a - 0.1) || 0.001})` }}>
-      <div style={{ position: "relative", display: "inline-block", fontFamily: FONT.display, fontWeight: 900, fontSize: 100, letterSpacing: 8, color: broken > 0 ? WARN : p.text, textShadow: glowText(broken > 0 ? WARN : p.grid, 1) }}>
-        {txt}
-        {broken > 0 && <div style={{ position: "absolute", left: -10, top: "50%", height: 9, width: `${108 * broken}%`, background: WARN, boxShadow: `0 0 14px ${WARN}` }} />}
-      </div>
-      <div style={{ ...mono(30, broken > 0 ? WARN : p.cyan), marginTop: 2, opacity: k(t, ga - 0.1, 0.3) }}>{gl}</div>
+      <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 100, letterSpacing: 8, color, textShadow: glowText(color === p.text ? p.grid : color, 1) }}>{txt}</div>
+      <div style={{ ...mono(30, p.cyan), marginTop: 2, opacity: k(t, ga - 0.1, 0.3) }}>{gl}</div>
     </div>
   );
   return (
@@ -444,46 +441,59 @@ const SynkyriaStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
       <Place x={sy.x} y={sy.y - 120} z={sy.z + 40} opacity={o1 * k(t, synk - 0.3, 0.3)}>
         <Drawn run={g.synkyria} t={t} at={synk - 0.25} p={p} scale={0.55} per={0.07} glow={p.accent} translit="SYNKYRIA · A CHANCE, A COINCIDENCE" />
       </Place>
-      {/* it looks like syn + kyrios; it is syn + kyreo */}
+      {/* syn + kyreo, and Strong's line from kyreo back to the base of kyrios */}
       <Place x={sk.x} y={sk.y - 330} z={sk.z} opacity={o2}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 40, whiteSpace: "nowrap" }}>
           {piece("SYN", "WITH", syn, withA)}
-          <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 100, color: p.dim, opacity: k(t, kyr - 0.2, 0.3) }}>+</div>
-          {piece("KYRIOS", brk > 0 ? "NOT LORD" : "LORD", kyr, lord, brk)}
+          <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 100, color: p.dim, opacity: k(t, kyreo - 0.2, 0.3) }}>+</div>
+          {piece("KYREO", "TO HAPPEN UPON", kyreo, upon, link > 0.5 ? p.accent : p.text)}
         </div>
       </Place>
-      <Place x={sk.x} y={sk.y - 80} z={sk.z + 40} opacity={o2 * brk}>
-        <div style={{ display: "inline-block", padding: "10px 28px", borderRadius: 999, border: `3px solid ${WARN}`, ...mono(34, WARN), background: "rgba(20,0,8,0.55)", boxShadow: `0 0 24px ${WARN}66`, transform: `scale(${0.7 + 0.3 * brk})` }}>FALSE FRIEND</div>
+      <Place x={sk.x + 150} y={sk.y - 80} z={sk.z + 40} opacity={o2 * k(t, base - 0.2, 0.3)}>
+        <div style={{ width: 8, height: 170 * link, margin: "0 auto", background: `linear-gradient(${p.accent}, ${p.cyan})`, boxShadow: `0 0 18px ${p.accent}` }} />
       </Place>
-      <Place x={sk.x} y={sk.y + 80} z={sk.z + 60} opacity={o2 * k(t, kyreo - 0.3, 0.3)}>
-        <Drawn run={g.kyreo} t={t} at={kyreo - 0.25} p={p} scale={0.5} per={0.08} glow={p.cyan} translit="KYREO" gloss="TO HAPPEN UPON" glossAt={upon - 0.4} />
+      <Place x={sk.x + 150} y={sk.y + 110} z={sk.z + 60} opacity={o2 * k(t, kyr - 0.25, 0.3)}>
+        <div style={{ textAlign: "center", whiteSpace: "nowrap", transform: `scale(${pop(t, kyr - 0.2) || 0.001})` }}>
+          <Big p={p} size={92} color={p.accent} glow={p.accent}>KYRIOS</Big>
+          <div style={{ ...mono(32, p.cyan), marginTop: 4, opacity: k(t, lord - 0.1, 0.3) }}>LORD</div>
+        </div>
+      </Place>
+      <Place x={sk.x} y={sk.y + 330} z={sk.z + 60} opacity={o2 * k(t, strongs - 0.2, 0.3)}>
+        <div style={{ textAlign: "center", whiteSpace: "nowrap" }}>
+          <div style={{ ...mono(28, p.text) }}>STRONG’S G4795 → KYREO, “FROM THE BASE OF G2962”</div>
+          <div style={{ ...mono(22, p.dim), marginTop: 10, opacity: k(t, kyr + 0.4, 0.4) }}>SOME LATER LEXICONS LEAVE KYREO UNLINKED</div>
+        </div>
       </Place>
     </>
   );
 };
 
-// =============================================================== Greek 5: the story does
-const StoryStation: React.FC<Ctx> = ({ tl, t, p, g }) => {
-  const ld = C.lord, s = S(tl, "gr5"), e = E(tl, "gr5");
+// =============================================================== Greek 5–6: as the Lord wills, and James
+const StoryStation: React.FC<Ctx> = ({ tl, t, p }) => {
+  const ld = C.lord, s = S(tl, "gr5"), e = E(tl, "gr6");
   if (t < s - 1 || t > e + 1) return null;
-  const doesnt = T(tl, "gr5", /doesnt/), story = T(tl, "gr5", /story/), first = T(tl, "gr5", /^boazs$/), lord = T(tl, "gr5", /^lord$/, 1);
+  const link = T(tl, "gr5", /^link/), chance = T(tl, "gr5", /^chance/), lord = T(tl, "gr5", /^lord/), wills = T(tl, "gr5", /^wills/);
+  const gr6 = S(tl, "gr6");
   const o = win(t, s - 0.3, e + 0.4, 0.3, 0.4);
+  const top = o * k(t, link - 0.3, 0.3) * (1 - k(t, gr6 - 0.4, 0.4)); // makes room for James' pull quote
   return (
     <>
-      <Place x={ld.x} y={ld.y - 470} z={ld.z} opacity={o * k(t, doesnt - 0.2, 0.3) * (1 - 0.5 * k(t, first, 0.4))}>
+      <Place x={ld.x} y={ld.y - 470} z={ld.z} opacity={top}>
         <div style={{ textAlign: "center", whiteSpace: "nowrap" }}>
-          <div style={{ ...mono(30, p.dim) }}>THE WORD DOESN’T SAY</div>
-          <Crossed t={t} at={doesnt + 0.6} p={p} size={64}>WITH THE LORD</Crossed>
-          <div style={{ height: 24 }} />
-          <div style={{ opacity: k(t, story - 0.1, 0.25), transform: `scale(${pop(t, story - 0.1) || 0.001})` }}>
-            <Big p={p} size={96} color={p.accent} glow={p.accent}>THE STORY DOES</Big>
+          <div style={{ ...mono(30, p.dim) }}>READ THROUGH THE LINK</div>
+          <div style={{ height: 18 }} />
+          <div style={{ opacity: k(t, chance - 0.1, 0.25), transform: `scale(${pop(t, chance - 0.1) || 0.001})` }}>
+            <Big p={p} size={110}>CHANCE</Big>
           </div>
         </div>
       </Place>
-      <Place x={ld.x} y={ld.y + 40} z={ld.z + 40} opacity={o * k(t, lord - 0.5, 0.3)}>
-        <Drawn run={g.imakhem} t={t} at={lord - 0.45} p={p} scale={0.55} per={0.09} glow={p.accent} translit="RUTH 2:4" gloss="THE LORD BE WITH YOU" glossAt={lord} />
+      <Place x={ld.x} y={ld.y + 40} z={ld.z + 40} opacity={o * k(t, lord - 0.4, 0.3)}>
+        <div style={{ textAlign: "center", whiteSpace: "nowrap", transform: `scale(${pop(t, lord - 0.3) || 0.001})` }}>
+          <div style={{ ...mono(30, p.cyan) }}>IS WHAT HAPPENS</div>
+          <Big p={p} size={92} color={p.accent} glow={p.accent}>AS THE LORD WILLS</Big>
+        </div>
       </Place>
-      <Beam x={ld.x} y={ld.y + 40} z={ld.z} t={t} at={lord} out={e + 0.4} p={p} />
+      <Beam x={ld.x} y={ld.y + 40} z={ld.z} t={t} at={wills} out={e + 0.4} p={p} />
     </>
   );
 };
@@ -667,7 +677,7 @@ export function chanceCameraKeys(tl: Timeline) {
     // 8. Mazal, mazzalot, the constellations swept away.
     { t: Tm("he1", /^mazzalot/), ease: "soft", pos: front(st, P + 420, 0, -80), look: pt(st, -80), rz: 0 },
     { t: Tm("he1", /constellations/), ease: "inOut", pos: front(st, P + 900, -100, -120), look: pt(st, -120), rz: -2 },
-    { t: Tm("he1", /swept/), ease: "soft", pos: front(st, P + 700, 120, -60), look: pt(st, -60), rz: 2 },
+    { t: Tm("he1", /^fate/), ease: "soft", pos: front(st, P + 700, 120, -60), look: pt(st, -60), rz: 2 },
     ...dive(En("he1") - 0.1, St("he2") + 0.4, st, pg, 8),
     // 9. Pega: the verse, the word, its root, and two roads meeting.
     { t: Tm("he2", /^pega$/, 0), ease: "soft", pos: front(pg, P + 360, 0, -200), look: pt(pg, -200) },
@@ -677,7 +687,7 @@ export function chanceCameraKeys(tl: Timeline) {
     // 10. Ruth: miqreh, its root, the verse word for word, then behold, Boaz.
     { t: Tm("he3", /^miqreh/), ease: "soft", pos: front(mq, P + 360, 0, -150), look: pt(mq, -150) },
     { t: Tm("he3", /^qarah/), ease: "inOut", pos: front(mq, P + 380, 30, 0), look: pt(mq), rz: 1 },
-    { t: Tm("he3", /^word$/, 1), ease: "inOut", pos: front(mq, P + 120, 0, -120), look: pt(mq, -120), rz: 0 },
+    { t: Tm("he3", /^twice/), ease: "inOut", pos: front(mq, P + 120, 0, -120), look: pt(mq, -120), rz: 0 },
     { t: Tm("he4", /behold/), ease: "soft", pos: front(mq, P + 300, -30, -180), look: pt(mq, -180), rz: -1 },
     { t: En("he4") - 0.3, ease: "soft", pos: front(mq, P + 260, 20, -180), look: pt(mq, -180), rz: 0 },
     // 11. The servant at the well, and Rebekah.
@@ -695,17 +705,18 @@ export function chanceCameraKeys(tl: Timeline) {
     { t: Tm("gr3", /^luke/), ease: "soft", pos: front(sym, P + 700, 40, -300), look: pt(sym, -300), rz: 1 },
     { t: Tm("gr3", /priest/), ease: "soft", pos: front(sym, P + 760, 0, -300), look: pt(sym, -300) },
     ...dive(En("gr3") + 0.05, St("gr4") + 0.6, sym, synk, 4),
-    // 14. The false friend: syn + kyrios, broken; kyreo.
+    // 14. syn + kyreo, then Strong's line from kyreo to the base of kyrios.
     { t: Tm("gr4", /^with$/), ease: "soft", pos: front(synk, P + 380, 60, -160), look: pt(synk, -160), rz: 2 },
-    { t: Tm("gr4", /false/), ease: "soft", pos: front(synk, P + 330, 0, -140), look: pt(synk, -140) },
-    { t: Tm("gr4", /reo$/), ease: "inOut", pos: front(synk, P + 560, 0, -130), look: pt(synk, -130), rz: -1 },
+    { t: Tm("gr4", /^strongs/), ease: "soft", pos: front(synk, P + 560, 0, -60), look: pt(synk, -60) },
+    { t: Tm("gr4", /^kyrios/), ease: "inOut", pos: front(synk, P + 620, 40, -20), look: pt(synk, -20), rz: -1 },
     ...dive(En("gr4") - 0.1, St("gr5") + 0.4, synk, lord, 6),
-    // 15. The story does: and the Lord be with you, in a beam of light.
-    { t: Tm("gr5", /story/), ease: "soft", pos: front(lord, P + 380, 0, -260), look: pt(lord, -260) },
-    { t: Tm("gr5", /^lord$/, 1), ease: "inOut", pos: front(lord, P + 360, 0, -100), look: pt(lord, -100), rz: 0 },
-    { t: En("gr5"), ease: "soft", pos: front(lord, P + 300, 0, -110), look: pt(lord, -110) },
+    // 15. Chance, as the Lord wills, in a beam of light; James' pull quote takes the top while the camera holds.
+    { t: Tm("gr5", /^chance/), ease: "soft", pos: front(lord, P + 380, 0, -260), look: pt(lord, -260) },
+    { t: Tm("gr5", /^lord/), ease: "inOut", pos: front(lord, P + 360, 0, -100), look: pt(lord, -100), rz: 0 },
+    { t: St("gr6"), ease: "soft", pos: front(lord, P + 420, 0, -60), look: pt(lord, -60) },
+    { t: En("gr6"), ease: "soft", pos: front(lord, P + 460, 0, -60), look: pt(lord, -60) },
     // 16. The Everyday, at dawn: the priest and Ruth side by side; the lot; the road.
-    ...dive(En("gr5") + 0.05, St("ev1") + 0.35, lord, split, -5),
+    ...dive(En("gr6") + 0.05, St("ev1") + 0.35, lord, split, -5),
     { t: Tm("ev1", /happened/), ease: "soft", pos: front(split, P + 260, 0, -200), look: pt(split, -200) },
     { t: Tm("ev1", /^ruth$/), ease: "soft", pos: front(split, P + 220, 0, -200), look: pt(split, -200) },
     ...dive(En("ev1") - 0.2, St("ev2") + 0.7, split, lot, 0),
@@ -749,8 +760,8 @@ export function chanceSfx(tl: Timeline) {
   for (const re of [/accident/, /coincidence/]) cues.push({ src: "pop.wav", at: Tm("en2", re), gain: 0.25 });
   cues.push({ src: "crush.wav", at: Tm("en3", /false/), gain: 0.35 });
   cues.push({ src: "pop.wav", at: Tm("en4", /meet/), gain: 0.3 });
-  for (const [a, b] of [["en4", "he1"], ["he1", "he2"], ["he2", "he3"], ["gr4", "gr5"], ["gr5", "ev1"]]) cues.push({ src: "whoosh.wav", at: E(tl, a) - 0.1, gain: 0.4 });
-  cues.push({ src: "whoosh.wav", at: Tm("he1", /swept/), gain: 0.35 });
+  for (const [a, b] of [["en4", "he1"], ["he1", "he2"], ["he2", "he3"], ["gr4", "gr5"], ["gr6", "ev1"]]) cues.push({ src: "whoosh.wav", at: E(tl, a) - 0.1, gain: 0.4 });
+  cues.push({ src: "pop.wav", at: Tm("he1", /^fate/), gain: 0.28 });
   for (let i = 0; i < 3; i++) cues.push({ src: "pop.wav", at: Tm("he2", /^paga$/) - 0.3 + i * 0.18, gain: 0.24 });
   cues.push({ src: "crush.wav", at: Tm("he2", /meets/), gain: 0.3 });
   for (let i = 0; i < 3; i++) cues.push({ src: "pop.wav", at: Tm("he3", /^qarah/) - 0.2 + i * 0.18, gain: 0.24 });
@@ -758,8 +769,8 @@ export function chanceSfx(tl: Timeline) {
   cues.push({ src: "pop.wav", at: Tm("he5", /rebekah/), gain: 0.35 });
   cues.push({ src: "whoosh.wav", at: St("gr1") - 0.2, gain: 0.4 });
   cues.push({ src: "pop.wav", at: Tm("gr1", /^symptom$/), gain: 0.3 });
-  cues.push({ src: "crush.wav", at: Tm("gr4", /false/), gain: 0.35 });
-  cues.push({ src: "pop.wav", at: Tm("gr5", /story/), gain: 0.32 });
+  cues.push({ src: "pop.wav", at: Tm("gr4", /^kyrios/), gain: 0.3 });
+  cues.push({ src: "pop.wav", at: Tm("gr5", /^lord/), gain: 0.32 });
   for (let i = 0; i < 9; i++) cues.push({ src: "pop.wav", at: Tm("ev2", /cast/) + i * 0.16 + 0.45, gain: 0.12 });
   cues.push({ src: "whoosh.wav", at: St("gm1") - 0.4, gain: 0.45 });
   for (const s of tl.segments.slice(1)) cues.push({ src: "pop.wav", at: s.start, gain: 0.2 });

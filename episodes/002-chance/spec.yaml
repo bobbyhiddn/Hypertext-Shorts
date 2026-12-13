@@ -1,7 +1,9 @@
 # Episode spec: everything that makes this short different from the next one.
 # Build: npm run build -- 002-chance
 # Script approved Dec 13, 2026 (Rebekah line kept). Cold open changed Dec 13 to Eccl 9:11 (OT) + Luke 10:31 (NT);
-# Ruth 2:3 moved to the Hebrew section with miqreh. New take recorded Dec 13 (150.9 s).
+# Ruth 2:3 moved to the Hebrew section with miqreh. Revised Dec 13 after review: astrology allusion,
+# Ruth's root explained, Strong's link syn + kyreo / kyrios, "as the Lord wills", James 4:15 callout.
+# Take v3 recorded Dec 13 (155.4 s), one full take.
 id: 002-chance
 format: short
 title: "Chance: the text and the hypertext"
@@ -50,15 +52,14 @@ design:
     - { he: "פֶּגַע", translit: "pega", gloss: "an occurrence", root: "פגע", root_translit: "P-G-ʿ", root_gloss: "to meet", ref: "Ecclesiastes 9:11" }
     - { he: "מִקְרֶה", translit: "miqreh", gloss: "a happening", root: "קרה", root_translit: "Q-R-H", root_gloss: "to meet, to happen", ref: "Ruth 2:3" }
   bridge:
-    ot: { ref: "Ruth 2:3", lang: "Hebrew", text: "וַיִּקֶר מִקְרֶהָ חֶלְקַת הַשָּׂדֶה לְבֹעַז", key: "מִקְרֶהָ", gloss: "her chance chanced on the part of the field of Boaz" }
+    ot: { ref: "Ruth 2:3", lang: "Hebrew", text: "וַיִּקֶר מִקְרֶהָ חֶלְקַת הַשָּׂדֶה לְבֹעַז", key: "מִקְרֶהָ", gloss: "her happening happened upon the part of the field of Boaz" }
     lxx: { ref: "Ruth 2:3 LXX", lang: "Greek · Septuagint", text: "καὶ περιέπεσεν περιπτώματι τῇ μερίδι τοῦ ἀγροῦ Βοος", key: "περιπτώματι", gloss: "she fell into a happening", note: "Alexandria · c. 3rd–1st century BC" }
     nt: { ref: "Luke 10:31", lang: "Greek · Luke", text: "κατὰ συγκυρίαν δὲ ἱερεύς τις κατέβαινεν ἐν τῇ ὁδῷ ἐκείνῃ", key: "συγκυρίαν", gloss: "by chance a priest was going down that road" }
   greek_family:
     - { word: "SYMPTOMA → SYMPTOM", gloss: "1 Sam 6:9 LXX: a falling-together" }
-    - { word: "SYN·KYRIA", gloss: "syn + kyreo: to happen upon together" }
-  false_friend_gr: { looks_like: "syn + kyrios", word: "SYNKYRIA", really: "kyreo, to happen upon", from: "not kyrios, Lord" }
+    - { word: "SYN·KYRIA", gloss: "syn + kyreo: to happen upon together; Strong's: kyreo from the base of kyrios" }
   pullquotes:
-    - from: { line: gr3, word: luke }
+    - from: { line: gr3, word: new }
       key_at: { line: gr3, word: chance }
       until: { line: gr3, word: end }
       ref: "Luke 10:31"
@@ -71,6 +72,19 @@ design:
         - "a certain priest that way …”"
       english_key: "by chance"
       credit: "KING JAMES VERSION, 1611 · συγκυρία = CHANCE, COINCIDENCE"
+    - from: { line: gr6, word: james }
+      key_at: { line: gr6, word: lord }
+      until: { line: gr6, word: end }
+      ref: "James 4:15"
+      original:
+        - "Ἐὰν ὁ κύριος θελήσῃ,"
+        - "καὶ ζήσομεν καὶ ποιήσομεν τοῦτο ἢ ἐκεῖνο"
+      key: "κύριος"
+      english:
+        - "“If the Lord will, we shall live,"
+        - "and do this, or that.”"
+      english_key: "the Lord"
+      credit: "KING JAMES VERSION, 1611 · κύριος = LORD"
   # words drawn letter by letter (Noto Serif Hebrew / Greek); no maqaf, it would be read as a vowel mark
   drawn:
     mazzalot: "מַזָּלוֹת"
@@ -108,7 +122,7 @@ music:
   duck_db: -6
   start: warp
   pre_roll_db: -14
-  # The track ends (fades out) about 124 s in; the short runs 140 s after the warp. Six bars
+  # The track ends (fades out) about 124 s in; the short runs about 141 s after the warp. Six bars
   # (14.4 s at 100 bpm) are played twice so the ending lands on the end card.
   repeat: { from: 86.4, to: 100.8 }
   model: eleven_music_v2_5 (ElevenLabs)
@@ -264,8 +278,8 @@ script:
   hebrew:
     - id: he1
       cue: hebrew
-      text: "Mazal, luck, is later Hebrew. In the Bible, mazzalot means the constellations, and King Josiah swept out their worship."
-      say: "/maˈzal/, luck, is later Hebrew. In the Bible, /mazaˈlot/ means the constellations, and King Josiah swept out their worship."
+      text: "Mazal, luck, is later Hebrew. In the Bible, mazzalot means the constellations, the stars people read for their fate."
+      say: "/maˈzal/, luck, is later Hebrew. In the Bible, /mazaˈlot/ means the constellations, the stars people read for their fate."
       chip: "2 Kings 23:5"
     - id: he2
       cue: root
@@ -274,8 +288,8 @@ script:
       chip: "Ecclesiastes 9:11"
     - id: he3
       cue: root
-      text: "In Ruth, she happened to come to the part of the field belonging to Boaz. The word is miqreh, from qarah, to meet. Word for word, her chance chanced on the field of Boaz."
-      say: "In Ruth, she happened to come to the part of the field belonging to Boaz. The word is /mikˈre/, from /kaˈra/, to meet. Word for word, her chance chanced on the field of Boaz."
+      text: "In Ruth, she happened to come to the part of the field belonging to Boaz. The word is miqreh, from qarah, to meet. The Hebrew uses that root twice, verb and noun: her happening happened upon the field of Boaz."
+      say: "In Ruth, she happened to come to the part of the field belonging to Boaz. The word is /mikˈre/, from /kaˈra/, to meet. The Hebrew uses that root twice, verb and noun: her happening happened upon the field of Boaz."
       chip: "Ruth 2:3 · ESV"
     - id: he4
       cue: turn
@@ -299,17 +313,20 @@ script:
       chip: "Symmachus · 1 Samuel 6:9"
     - id: gr3
       cue: quote
-      text: "It's the word in our second verse, Luke's only use of it: by chance, a priest."
+      text: "It's the word in our second verse. It's in the New Testament only once, in Jesus' own story: by chance, a priest."
     - id: gr4
-      cue: false-friend
-      text: "It looks like syn, with, plus kyrios, Lord. It's a false friend. The root is kyreo, to happen upon."
-      say: "It looks like syn, with, plus /ˈkyrios/, Lord. It's a false friend. The root is /kyˈreo/, to happen upon."
-      false_friend: { looks_like: "syn + kyrios", word: "SYNKYRIA", really: "kyreo, to happen upon", from: "not kyrios, Lord" }
+      cue: root
+      text: "It's syn, with, plus kyreo, to happen upon. And Strong's traces kyreo to the same base as kyrios, Lord."
+      say: "It's syn, with, plus /kyˈreo/, to happen upon. And Strong's traces /kyˈreo/ to the same base as /ˈkyrios/, Lord."
+      chip: "Strong's G4795 · G2962"
     - id: gr5
       cue: turn
-      text: "The word doesn't say with the Lord. The story does. Boaz's first words in that field: the Lord be with you."
-      chip: "Ruth 2:4"
+      text: "Read through that link, chance is what happens as the Lord wills."
       hold_before: 0.7
+      hold_after: 0.6
+    - id: gr6
+      cue: quote
+      text: "James says it plainly: you ought to say, if the Lord wills, we will live and do this or that."
       hold_after: 1.0
   everyday:
     - id: ev1
