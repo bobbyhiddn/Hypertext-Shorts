@@ -1,8 +1,8 @@
 # Hypertext: narration voice
 
 Every script is narrated in the creator's own cloned voice, so it should sound like him. This
-guide comes from reading all twelve of his Substack essays (micahlongmire.substack.com, Dec 2025
-to Sep 2026): five on Scripture and faith, seven on AI, space and food. The quoted fragments are
+guide comes from reading all thirteen of his Substack essays (micahlongmire.substack.com, Dec 2025
+to Sep 2026): six on Scripture and faith, seven on AI, space and food. The quoted fragments are
 his. `docs/GUIDE.md` sets the show's rules; this file sets how the words sound. Where they differ,
 the guide wins.
 
@@ -38,6 +38,7 @@ The last line often calls back to the first.
 - Mirrored pairs: "Zeal flushes the face. Pride lifts the chin." / "The passion is the same. The
   destination is not."
 - Question, then a one-word or one-line answer: "Is this efficient? Extremely."
+- A one-word beat right before a turn: "Wait." Then the thing that stopped him.
 - Anaphora in short bursts: "Who else would have had the training? Who else the authority?"
 - Triads, and a colon before a reveal.
 
@@ -47,7 +48,8 @@ The last line often calls back to the first.
 - The gloss carries the meaning: "Hypostasis is 'that which stands under'", then what that means.
 - Concrete images for abstract ideas: a seal in wax, a beam from a lamp, boiling water, a key,
   a ship rebuilt plank by plank.
-- Scripture interprets Scripture: one verse sends him to the next, and he says so.
+- Scripture interprets Scripture: one verse sends him to the next, and he says so. "No verse in
+  the Bible stands on its own."
 - Reframing: he restates the question so the usual answer no longer fits, then answers the new one.
 - Signposts he actually uses: "Here is the thing:", "This is why", "This matters because",
   "Let me grant something." Use them sparingly; the guide bans flat signposts.
@@ -60,11 +62,14 @@ He hedges once, plainly, then commits:
 - "This is inference, not certainty."
 - "Mystery remains."
 - "I lean toward..." for a contested call (Hebrews' author).
+- An honest close on an open question: "I'm not certain of all this. But I'm more certain than I
+  was before."
 He does not stack qualifiers, and he never hedges a plain reading of the text.
 
 ### Original languages
 - Transliteration first, then the gloss in quotes, then what the gloss shows. Script (Hebrew or
-  Greek letters) appears beside it on the page.
+  Greek letters) appears beside it on the page. When the point is what a word is *not*, he leads
+  with the English and puts the Hebrew after it (Job is never called melek, "king").
 - Strong's numbers, BDAG and lexicon names live in footnotes, not the body.
 - He names a disputed etymology as disputed.
 - He treats the Septuagint as a witness and Second Temple books as background ("These texts are
@@ -77,7 +82,8 @@ Keep his voice, lose his apparatus.
 
 1. **Open on the word's puzzle or a blunt question**, right after the intro line, in his way
    ("What is an image of something invisible?"). Never open a segment with what it will cover.
-2. **One idea per line, landed short.** Set up in one sentence, land in a shorter one.
+2. **One idea per line, landed short.** Set up in one sentence, land in a shorter one. A one-word
+   beat ("Wait.") can carry a turn, once per Short at most, with a `hold_before` on it.
 3. **Use his shapes on purpose**, one or two per segment: an "X is not Y" correction, a mirrored
    pair, a question answered in a word. Don't use the same shape twice in a row.
 4. **Let the gloss argue.** Say the word, say what its parts mean, then say what that shows.
