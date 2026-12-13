@@ -1,0 +1,364 @@
+# Episode spec: everything that makes this short different from the next one.
+# Build: npm run build -- 003-image
+# Script approved Dec 13, 2026 ("Record and render"). One take, one track, 11 plates, one generation each.
+# Backbone: the creator's "Image of the Invisible: Eikon of the Eidos" (Substack, Dec 25, 2025) and his
+# Thought Realm note on Colossians 1:15 (eidos > eikon > eidolon; Heb 1:3 charakter; Heb 10:1 shadow;
+# "Christ is not a shadow. He is the reality that cast the shadows."). The Hebrew and Aramaic sections
+# (tselem) are new ground, checked at BDB / Strong's H6754, H6755 and the LXX.
+id: 003-image
+format: short
+title: "Image: the text and the hypertext"
+
+# There is no Image card in Hypertext Towerfall. The creator chose Form (012), yatsar / morphoo,
+# whose NT verse (Gal 4:19, "until Christ is formed in you") lands where image lands: in us.
+card:
+  path: series/2026-Q1/cards/012-form/card.json
+  face_image: series/2026-Q1/cards/012-form/outputs/card_1024x1536.png
+  back_image: templates/card_back.png
+  number: "012"
+  word: FORM
+  gloss: "To shape or mould as a potter shapes clay"
+  card_type: VERB
+  rarity: UNCOMMON
+  stats: { lore: 4, context: 3, complexity: 4 }
+  ability: "Add one card from the top of the Tower to your hand. Then choose one card in Sheol of that added card's card type and add that chosen card to your hand."
+  hebrew: "יָצַר"
+  hebrew_translit: yatsar
+  greek: "μορφόω"
+  greek_translit: morphoo
+  ot_refs: "Gen 2:7 • Gen 2:8 • Gen 2:19"
+  nt_refs: "Gal 4:19"
+
+verse:
+  ask:
+    ref: "Genesis 1:27"
+    text: "So God created man in his own image, in the image of God he created him; male and female he created them."
+  ref: "Colossians 1:15"
+  text: "He is the image of the invisible God, the firstborn of all creation."
+  highlight: image
+  translation: ESV
+
+design:
+  etymology:
+    - { part: "imago", gloss: "Latin: a copy, a portrait, a statue" }
+    - { part: "imitari", gloss: "Latin: to copy" }
+  copy_family:
+    - { word: "IM·ITATE", gloss: "to copy" }
+    - { word: "IMAG·INE", gloss: "to picture a copy in the mind" }
+  false_friend_en: { looks_like: "idol", word: "IDLE", really: "Old English idel, empty", from: "no kin to idol, which is Greek" }
+  hebrew_words:
+    - { he: "צֶלֶם", translit: "tselem", gloss: "image, statue", ref: "Genesis 1:27", note: "root disputed: tsel, shadow, or a root meaning to cut, carve (BDB)" }
+    - { he: "בְּצֶלֶם", translit: "betselem", gloss: "as a shadow", ref: "Psalm 39:6" }
+    - { he: "צְלֵם דִּי דְהַב", translit: "tselem di dehav", gloss: "an image of gold", ref: "Daniel 3:1", lang: "Aramaic" }
+  footnotes:
+    - { line: he1, text: "TELL FAKHARIYEH STATUE, SYRIA, C. 9TH CENTURY BC: ITS ARAMAIC NAMES THE KING'S STATUE ṢLM AND DMWT, IMAGE AND LIKENESS" }
+    - { line: he3, text: "THE ROOT OF ṢELEM IS DISPUTED: ṢEL, SHADOW, OR A ROOT MEANING TO CUT OR CARVE (BDB)" }
+    - { line: gr5, text: "χαρακτήρ, STRONG'S G5481: ONLY HERE IN THE NEW TESTAMENT" }
+  bridge:
+    ot: { ref: "Genesis 1:27", lang: "Hebrew", text: "בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ", key: "בְּצֶלֶם", gloss: "in the image of God he created him" }
+    lxx: { ref: "Genesis 1:27 LXX", lang: "Greek · Septuagint", text: "κατ᾽ εἰκόνα θεοῦ ἐποίησεν αὐτόν", key: "εἰκόνα", gloss: "after the image of God he made him", note: "Alexandria · c. 3rd–1st century BC" }
+    nt: { ref: "Colossians 1:15", lang: "Greek · Colossians", text: "ὅς ἐστιν εἰκὼν τοῦ θεοῦ τοῦ ἀοράτου", key: "εἰκὼν", gloss: "who is the image of the invisible God" }
+  greek_tiers:          # the creator's frame
+    - { word: "EIDOS", gloss: "the form itself" }
+    - { word: "EIKON", gloss: "a true likeness of it" }
+    - { word: "EIDOLON", gloss: "a likeness that only seems: our IDOL" }
+  pullquotes:
+    - from: { line: gr2, word: commandment }
+      key_at: { line: gr2, word: eidolon }
+      until: { line: gr2, word: end }
+      ref: "Exodus 20:4 LXX"
+      original:
+        - "οὐ ποιήσεις σεαυτῷ εἴδωλον"
+      key: "εἴδωλον"
+      english:
+        - "“Thou shalt not make to thyself an idol …”"
+      english_key: "an idol"
+      credit: "BRENTON, THE SEPTUAGINT IN ENGLISH, 1844 · εἴδωλον = IDOL"
+    - from: { line: gr5, word: hebrews }
+      key_at: { line: gr5, word: charakter }
+      until: { line: gr5, word: end }
+      ref: "Hebrews 1:3"
+      original:
+        - "ὃς ὢν ἀπαύγασμα τῆς δόξης"
+        - "καὶ χαρακτὴρ τῆς ὑποστάσεως αὐτοῦ"
+      key: "χαρακτὴρ"
+      english:
+        - "“Who being the brightness of his glory,"
+        - "and the express image of his person …”"
+      english_key: "express image"
+      credit: "KING JAMES VERSION, 1611 · χαρακτήρ = THE MARK OF A SEAL"
+    - from: { line: gr6, word: law }
+      key_at: { line: gr6, word: eikon }
+      until: { line: gr6, word: end }
+      ref: "Hebrews 10:1"
+      original:
+        - "Σκιὰν γὰρ ἔχων ὁ νόμος τῶν μελλόντων ἀγαθῶν,"
+        - "οὐκ αὐτὴν τὴν εἰκόνα τῶν πραγμάτων"
+      key: "εἰκόνα"
+      english:
+        - "“For the law having a shadow of good things to come,"
+        - "and not the very image of the things …”"
+      english_key: "very image"
+      credit: "KING JAMES VERSION, 1611 · σκιά = SHADOW · εἰκών = IMAGE"
+  drawn:
+    tselem: "צֶלֶם"
+    betsalmo: "בְּצַלְמוֹ"
+    betselem: "בְּצֶלֶם"
+    dehav: "צְלֵם דִּי דְהַב"
+    eikon: "εἰκών"
+    eidolon: "εἴδωλον"
+    eidos: "εἶδος"
+    aoratos: "ἀόρατος"
+    charakter: "χαρακτήρ"
+    skia: "σκιά"
+  everyday:
+    ref: "2 Corinthians 3:18"
+    image: icon
+    lines: ["THE UNSEEN", "MADE SEEN"]
+    crossed: "IMAGINARY"
+
+look:
+  palette: gilt         # gold leaf on indigo, with a little cyan, so it reads apart from wisdom and chance
+  tunnel: grid
+  seed: 2003
+
+voice:
+  backend: take
+  elevenlabs_model: eleven_v4
+  elevenlabs_voice_name: "Micah Longmire"
+  take_pauses: true
+  take_max_gap: 0.7
+
+music:
+  # The first approved base sound (atmospheric synthwave, 95 bpm), first used here. One generation, 140 s.
+  file: music/image-bed.mp3
+  gain_db: -3
+  duck_db: -6
+  start: warp
+  pre_roll_db: -14
+  model: eleven_music_v2_5 (ElevenLabs)
+  duration_s: 150
+  # The take ran longer than planned (2:55), so ten bars of the climax (95 bpm, 2.526 s a bar) play twice
+  # and the quiet ending lands under the card. No second generation.
+  repeat: { from: 97.955, to: 123.218 }
+  instrumental: true
+  prompt: >-
+    Instrumental atmospheric synthwave at 95 bpm in a minor key: warm analog pads, a pulsing arpeggiated
+    bassline, soft gated drums, a mellow detuned saw lead and long cathedral reverb, contemplative but driving,
+    mysterious and restrained, no vocals, no choir. It opens sparse and dim, swells gradually as layers enter,
+    and from about 95 seconds brightens slowly into a reverent, luminous climax, never a drop, never euphoric,
+    anthemic or uplifting pop. It settles into a quiet resolved ending in the last ten seconds.
+
+illustrations:
+  model: flux-2-pro        # Black Forest Labs, Germany; through the ElevenLabs connector, 1 take each
+  style: >-
+    Hand-carved linocut relief print, bold gouged lines and fine cross-hatching, deep indigo paper
+    hex #0b1030, lines printed in gold hex #ffcf5c and cyan hex #62f2ff with a few magenta hex #ff3fd0
+    highlights, no text.
+  plates:
+    - id: adam
+      line: ask
+      until: verse
+      place: backdrop
+      caption: "Genesis 1:27 · in the image of God"
+      prompt: >-
+        A man and a woman standing upright at dawn in a garden of young trees, newly made, looking out over
+        a wide land of rivers and animals, a great light behind the clouds above them.
+    - id: unseen
+      line: verse
+      until: "intro:now"
+      place: upper
+      caption: "Colossians 1:15 · the invisible God"
+      prompt: >-
+        A robed figure standing in a doorway of light at the center of a vast dark starfield, the light
+        behind him with no visible source, rays falling across the floor.
+    - id: mask
+      line: en2
+      until: en3
+      place: upper
+      caption: "Latin imago · a copy, a portrait"
+      prompt: >-
+        A Roman sculptor carving a marble portrait bust of an older man in a workshop, the bust and the
+        living model side by side, chisel shavings on the bench.
+    - id: statue
+      line: he1
+      until: he2
+      place: upper
+      caption: "Tselem · a king's statue"
+      prompt: >-
+        A tall stone statue of an ancient Near Eastern king with a long beard and a raised hand, standing at
+        the edge of a conquered river valley, small travelers bowing past it on a road.
+    - id: dominion
+      line: he2
+      from: dominion
+      until: he2
+      place: upper
+      caption: "Genesis 1:26 · let them have dominion"
+      prompt: >-
+        A man walking through a field among grazing animals, birds rising from a river beside him, a herd
+        following him, wide horizon at morning.
+    - id: shadow
+      line: he3
+      until: he3
+      place: upper
+      caption: "Psalm 39:6 · a man goes about as a shadow"
+      prompt: >-
+        A lone traveler walking along a stone wall at late afternoon, his long shadow stretched far ahead of
+        him across the ground, thin and faint.
+    - id: gold
+      line: he4
+      until: gr1
+      place: backdrop
+      caption: "Daniel 3:1 · an image of gold"
+      prompt: >-
+        A colossal golden statue on a plain outside Babylon, a great crowd bowing face down before it, and
+        three young men standing upright in the middle of the bowing crowd.
+    - id: idol
+      line: gr2
+      until: gr3
+      place: upper
+      caption: "Exodus 20:4 · you shall not make an idol"
+      prompt: >-
+        A small carved household idol on a shelf in a dim clay house, a lamp beside it, cracks running through
+        the figure, dust on the shelf.
+    - id: seal
+      line: gr5
+      until: gr5
+      place: upper
+      caption: "Hebrews 1:3 · the mark of a seal"
+      prompt: >-
+        A hand pressing an engraved signet ring into a pool of warm red wax on a rolled scroll, close up, the
+        sharp impression of the seal visible in the wax.
+    - id: tabernacle
+      line: gr6
+      until: ev1
+      place: backdrop
+      caption: "Hebrews 10:1 · a shadow of the good things to come"
+      prompt: >-
+        The desert tabernacle tent at evening seen from a little above, its long shadow cast across the sand
+        by a great light rising behind it.
+    - id: mirror
+      line: ev3
+      until: gm1
+      place: upper
+      caption: "2 Corinthians 3:18 · beholding the glory"
+      prompt: >-
+        A person with an unveiled face looking up into a bright light, the light falling on their face and
+        hands, a dropped veil at their feet.
+
+game:
+  name: "Hypertext: Towerfall"
+  url: null            # put the real link here; until then the screen says "Link in description"
+
+# Script. `say` lines are what the voice reads (IPA between slashes for eleven_v4);
+# captions always show `text`. Pacing: hold before and after a turn (docs/GUIDE.md).
+script:
+  hook:
+    - id: ask
+      cue: verse
+      text: "So God created man in his own image, in the image of God he created him; male and female he created them."
+      quote: { ref: "Genesis 1:27", translation: ESV }
+    - id: verse
+      cue: verse
+      text: "He is the image of the invisible God, the firstborn of all creation."
+      quote: { ref: "Colossians 1:15", translation: ESV }
+    - id: intro
+      cue: intro
+      text: "We've read the text. Now let's jump into the hypertext."
+  english:
+    - id: en1
+      cue: word
+      text: "What is an image of something invisible?"
+      hold_after: 1.0
+    - id: en2
+      cue: copy-family
+      text: "Image comes from Latin imago: a copy, a statue. It shares a root with imitate and imagine."
+      say: "Image comes from Latin /iˈmaːɡo/: a copy, a statue. It shares a root with imitate and imagine."
+    - id: en3
+      cue: false-friend
+      text: "Idle is a false friend: Old English idel, empty. Idol is Greek, and we'll meet it there."
+      say: "Idle is a false friend: Old English /ˈiːdel/, empty. Idol is Greek, and we'll meet it there."
+      false_friend: { looks_like: "idol", word: "IDLE", really: "Old English idel, empty", from: "no kin to idol" }
+    - id: en4
+      cue: turn
+      text: "An English image copies something you can see. Our first verse says God made one of himself, and no one has seen him."
+      hold_before: 0.7
+      hold_after: 1.0
+  hebrew:
+    - id: he1
+      cue: hebrew
+      text: "The Hebrew is tselem, a statue. A king set up his tselem where he ruled, to show whose land it was."
+      say: "The Hebrew is /ˈtselem/, a statue. A king set up his /ˈtselem/ where he ruled, to show whose land it was."
+      chip: "Genesis 1:27 · Tell Fakhariyeh statue"
+    - id: he2
+      cue: root
+      text: "The verse before ours: let us make man in our image, and let them have dominion. God set his image on the earth, and it walks."
+      chip: "Genesis 1:26"
+      hold_after: 0.8
+    - id: he3
+      cue: root
+      text: "Tselem can even mean a shadow. Surely a man goes about as a shadow: in Hebrew, betselem."
+      say: "/ˈtselem/ can even mean a shadow. Surely a man goes about as a shadow: in Hebrew, /bəˈtselem/."
+      chip: "Psalm 39:6 · ESV"
+    - id: he4
+      cue: chip
+      text: "In Daniel's Aramaic, it's Nebuchadnezzar's image of gold. Bow to it, or burn."
+      chip: "Daniel 3:1–6"
+    - id: he5
+      cue: turn
+      text: "Three men would not bow to the king's image. They already bore God's."
+      hold_before: 0.7
+      hold_after: 1.0
+  greek:
+    - id: gr1
+      cue: greek
+      text: "The Septuagint made tselem eikon: kat' eikona, after his image. Nebuchadnezzar's gold is an eikon too."
+      say: "The Septuagint made /ˈtselem/ /eiˈkon/: /kat eiˈkona/, after his image. Nebuchadnezzar's gold is an /eiˈkon/ too."
+      chip: "Genesis 1:27 LXX · Daniel 3:1 (Theodotion)"
+    - id: gr2
+      cue: quote
+      text: "The commandment uses another word: you shall not make for yourself an eidolon. An idol."
+      say: "The commandment uses another word: you shall not make for yourself an /ˈeidolon/. An idol."
+    - id: gr3
+      cue: greek-family
+      text: "Greek ranks them. Eidos is the form itself. Eikon is a true likeness of it. Eidolon only seems like it. We're forbidden the eidolon because we were made the eikon."
+      say: "Greek ranks them. /ˈeidos/ is the form itself. /eiˈkon/ is a true likeness of it. /ˈeidolon/ only seems like it. We're forbidden the /ˈeidolon/ because we were made the /eiˈkon/."
+      hold_after: 0.6
+    - id: gr4
+      cue: root
+      text: "Our second verse: Christ is the eikon of the aoratos God. A, not. Horao, to see. The unseen, made seen."
+      say: "Our second verse: Christ is the /eiˈkon/ of the /aˈoratos/ God. /a/, not. /hoˈrao/, to see. The unseen, made seen."
+    - id: gr5
+      cue: quote
+      text: "Hebrews says he is the charakter of God's nature: the mark a seal leaves in wax."
+      say: "Hebrews says he is the /karakˈtɛːr/ of God's nature: the mark a seal leaves in wax."
+    - id: gr6
+      cue: quote
+      text: "The law, Hebrews says, had only a shadow, not the eikon itself."
+      say: "The law, Hebrews says, had only a shadow, not the /eiˈkon/ itself."
+    - id: gr7
+      cue: turn
+      text: "Christ is not a shadow. He is the reality that cast the shadows."
+      hold_before: 0.8
+      hold_after: 1.0
+  everyday:
+    - id: ev1
+      cue: everyday
+      text: "Icon is eikon. Tap one, and it opens what it stands for."
+      say: "Icon is /eiˈkon/. Tap one, and it opens what it stands for."
+    - id: ev2
+      cue: quote
+      text: "And we all, with unveiled face, beholding the glory of the Lord, are being transformed into the same image from one degree of glory to another."
+      quote: { ref: "2 Corinthians 3:18", translation: ESV }
+    - id: ev3
+      cue: everyday
+      text: "So what is an image of something invisible? Christ, fully. And us, slowly, as we look at him."
+      hold_before: 0.6
+  game:
+    - id: gm1
+      cue: card
+      text: "Paul writes, until Christ is formed in you. Form is a card in Hypertext: Towerfall. Take the top card of the Tower, then one of its type from Sheol."
+      say: "Paul writes, until Christ is formed in you. Form is a card in Hypertext Towerfall. Take the top card of the Tower, then one of its type from Sheol."
+    - id: gm2
+      cue: card
+      text: "Find it in the game, link in the description."

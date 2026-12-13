@@ -9,6 +9,7 @@ import { interpolate } from "remotion";
 import { clamp } from "../lib";
 import type { Timeline } from "../types";
 import { ChanceStations, chanceCameraKeys, chanceGates, chanceSfx, chanceSky } from "./chance";
+import { imageCameraKeys, imageGates, imageSfx, imageSky, ImageStations } from "./image";
 import { EverydayStation, ForgeStation, GreekStation, HebrewStation, SkillWord, WordStation, type Ctx } from "./Stations";
 import { cameraKeys, gates, line, sfx } from "./storyboard";
 
@@ -47,6 +48,7 @@ const wisdomSky = (tl: Timeline, t: number): Sky => {
 const WORLDS: Record<string, World> = {
   wisdom: { Stations: WisdomStations, cameraKeys, gates, sfx, sky: wisdomSky },
   chance: { Stations: ChanceStations, cameraKeys: chanceCameraKeys, gates: chanceGates, sfx: chanceSfx, sky: chanceSky },
+  image: { Stations: ImageStations, cameraKeys: imageCameraKeys, gates: imageGates, sfx: imageSfx, sky: imageSky },
 };
 
 export const worldFor = (tl: Timeline): World => WORLDS[tl.id.replace(/^\d+-/, "")] ?? WORLDS.wisdom;

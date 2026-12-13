@@ -21,12 +21,16 @@ function clusters(text: string) {
   return out;
 }
 
-export function glyphRun(font: any, text: string, size: number, rtl: boolean): Run {
+/** The font that has this character: the main one, or the fallback (polytonic Greek such as εἰ, εἶ, ἀ lives in Noto's greek-ext file). */
+const pick = (font: any, fallback: any, ch: string) => (fallback && font.charToGlyphIndex(ch) === 0 && fallback.charToGlyphIndex(ch) !== 0 ? fallback : font);
+
+export function glyphRun(font: any, text: string, size: number, rtl: boolean, fallback?: any): Run {
   const scale = size / font.unitsPerEm;
   const baseline = Math.round(size * 0.95);
   const cl = clusters(text).map((parts) => {
-    const g = font.charToGlyph(parts[0]);
-    return { parts, g, w: (g.advanceWidth ?? 0) * scale };
+    const f = pick(font, fallback, parts[0]);
+    const g = f.charToGlyph(parts[0]);
+    return { parts, g, f, w: (g.advanceWidth ?? 0) * (size / f.unitsPerEm) };
   });
   const width = cl.reduce((a, c) => a + c.w, 0);
   let cursor = rtl ? width : 0;
@@ -35,9 +39,9 @@ export function glyphRun(font: any, text: string, size: number, rtl: boolean): R
     cursor = rtl ? cursor - c.w : cursor + c.w;
     const d = c.g.getPath(x, baseline, size).toPathData(1);
     const bb = c.g.getBoundingBox();
-    const baseMid = x + ((bb.x1 + bb.x2) / 2) * scale;
+    const baseMid = x + ((bb.x1 + bb.x2) / 2) * (size / c.f.unitsPerEm);
     const marks = c.parts.slice(1).map((m) => {
-      const mg = font.charToGlyph(m);
+      const mg = pick(font, fallback, m).charToGlyph(m);
       const mb = mg.getBoundingBox();
       const mx = baseMid - ((mb.x1 + mb.x2) / 2) * scale;
       return mg.getPath(mx, baseline, size).toPathData(1);
@@ -52,11 +56,12 @@ export function writeGlyphs(root: string, pub: string, words: Record<string, str
   const fdir = path.join(root, "node_modules/@fontsource");
   const he = opentype.loadSync(path.join(fdir, "noto-serif-hebrew/files/noto-serif-hebrew-hebrew-600-normal.woff"));
   const gr = opentype.loadSync(path.join(fdir, "noto-serif/files/noto-serif-greek-400-normal.woff"));
+  const grx = opentype.loadSync(path.join(fdir, "noto-serif/files/noto-serif-greek-ext-400-normal.woff"));
   const runs: Record<string, Run> = {};
   for (const [name, text] of Object.entries(words)) {
     if (!text) continue;
     const hebrew = /[\u0590-\u05ff]/.test(text);
-    runs[name] = glyphRun(hebrew ? he : gr, text, 300, hebrew);
+    runs[name] = hebrew ? glyphRun(he, text, 300, true) : glyphRun(gr, text, 300, false, grx);
   }
   fs.writeFileSync(path.join(pub, "glyphs.json"), JSON.stringify(runs));
   return runs;
