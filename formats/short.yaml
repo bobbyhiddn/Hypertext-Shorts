@@ -9,7 +9,8 @@ timing:
   lead_in: 0.4        # silence before the first line
   gap_line: 0.22      # pause between lines inside a segment
   gap_segment: 0.45   # pause between segments
-  warp: 1.0           # the jump into the hypertext, after the intro line
+  title_hold: 1.4     # after the intro line, hold on the HYPERTEXT title card (the wordmark lifted off the real card back)
+  warp: 1.0           # the jump into the hypertext, after the title card
   tail: 1.8           # hold on the last frame
 segments:
   - id: hook

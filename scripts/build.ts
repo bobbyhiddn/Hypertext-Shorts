@@ -118,6 +118,22 @@ async function main() {
     fs.copyFileSync(src, path.join(pub, "card", f));
     (card as any)[key] = `card/${f}`;
   }
+  // ---- the title card: lift the HYPERTEXT wordmark and the aleph-omega emblem off the real card back.
+  // Crops are fractions of the card back (x0, y0, x1, y1); the dark navy is keyed out, the gold kept.
+  // Made per build from the fetched art, so like the art itself it is never committed.
+  if (card.back_src) {
+    const marks: Record<string, number[]> = { wordmark: [0.195, 0.301, 0.815, 0.366], emblem: [0.354, 0.427, 0.649, 0.617], ...(spec.card?.back_marks ?? {}) };
+    // gold (red well above blue) or bright highlight; the emblem sits on a pale filigree, so it keys tighter
+    const key = (gold: number, bright: number) => `255*clip(max((r(X,Y)-b(X,Y)-${gold})/65,(0.3*r(X,Y)+0.59*g(X,Y)+0.11*b(X,Y)-${bright})/40),0,1)`;
+    const alphas: Record<string, string> = { wordmark: key(25, 175), emblem: key(35, 225) };
+    for (const [name, [x0, y0, x1, y1]] of Object.entries(marks)) {
+      const out = path.join(pub, "card", `${name}.png`);
+      const vf = `crop=iw*${x1 - x0}:ih*${y1 - y0}:iw*${x0}:ih*${y0},scale=iw*2:ih*2:flags=lanczos,unsharp=5:5:0.9,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='${alphas[name] ?? alphas.wordmark}'`;
+      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", path.join(pub, card.back_src), "-vf", vf, out]);
+      (card as any)[`${name}_src`] = `card/${name}.png`;
+    }
+    console.log("card: title card wordmark and emblem lifted from the card back");
+  }
 
   // ---- illustration plates: fetched once into episodes/<id>/art (npm run art), copied in here
   const plates: NonNullable<Timeline["illustrations"]> = [];

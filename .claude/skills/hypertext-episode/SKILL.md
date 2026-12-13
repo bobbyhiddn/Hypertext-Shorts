@@ -10,8 +10,9 @@ order of work. If the two ever differ, the guide wins.
 
 ## 1. Script (`episodes/<id>/spec.yaml`, `script:`)
 
-- Fill the segments of the format in order (`formats/short.yaml` for Shorts). The hook quotes the
-  verse word for word from a named translation; the intro line is always "We've read the text.
+- Fill the segments of the format in order (`formats/short.yaml` for Shorts). The cold open is always one
+  Old Testament verse (`ask`) then one New Testament verse (`verse`), each word for word from a
+  named translation, never both from one Testament, and never quoted again later (call back to it; 001 wisdom is the one kept exception); the intro line is always "We've read the text.
   Now let's jump into the hypertext."; the Short ends on the Hypertext Towerfall hook.
 - For each form (English, Hebrew, Aramaic, Greek): prefix, root and suffix, each with other words
   that share it. Add a `false_friend:` callout wherever a look-alike word misleads.
@@ -44,6 +45,10 @@ camera through hyperspace, kinetic type, every shot motivated by the words.
   and listen to the result.
 - Card art: `npm run card -- <id>` fetches the real card face and card back named in `card:` from
   the Hypertext repo. It is not committed here (CC BY-NC-SA 4.0, fetched per build).
+  The build also cuts the HYPERTEXT wordmark and the emblem out of the card back for the shared
+  title card (`src/short/TitleCard.tsx`), which shows the two marks alone in hyperspace, never the
+  card itself. Don't redraw them; if the marks sit elsewhere on a new
+  back, set `card.back_marks` and check the title frames (the seconds around "now" and "hypertext").
 - Quotes: when a line leans on a source, add a `design.pullquotes` entry (original with the key
   word, public-domain English, credit). Verify the text and line numbers at a real edition first.
 - Never retry a generation in a loop. Never write a signed link or a key into the repo.

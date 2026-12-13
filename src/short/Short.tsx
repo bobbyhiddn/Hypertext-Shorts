@@ -16,8 +16,9 @@ import { FONT } from "../fonts";
 import { clamp } from "../lib";
 import { PALETTES } from "../theme";
 import type { Timeline } from "../types";
-import { EverydayStation, ForgeStation, GreekStation, HebrewStation, SkillWord, TitleStation, VerseStation, WordStation } from "./Stations";
+import { EverydayStation, ForgeStation, GreekStation, HebrewStation, SkillWord, VerseStation, WordStation } from "./Stations";
 import { Illustrations, PlateRail } from "./Illustrations";
+import { TitleCard } from "./TitleCard";
 import { allLines, at, cameraKeys, gates, line, sfx } from "./storyboard";
 
 const win = (t: number, a: number, b: number, fi = 0.5, fo = 0.5) =>
@@ -70,7 +71,7 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
       <Stage cam={cam}>
         <Illustrations tl={tl} t={t} p={p} keys={keys} only="backdrop" />
         <VerseStation {...ctx} />
-        <TitleStation {...ctx} />
+        <TitleCard {...ctx} />
         <WordStation {...ctx} />
         <HebrewStation {...ctx} />
         <SkillWord {...ctx} />

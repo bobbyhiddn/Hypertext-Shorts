@@ -28,6 +28,8 @@ export type Card = {
   /** the real card art, when fetched (public-relative paths) */
   face_src?: string;
   back_src?: string;
+  wordmark_src?: string; // HYPERTEXT, lifted off the card back for the title card
+  emblem_src?: string;   // the aleph-omega emblem, lifted off the card back
   number: string;
   word: string;
   gloss: string;

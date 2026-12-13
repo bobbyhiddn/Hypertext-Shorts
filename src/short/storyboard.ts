@@ -74,9 +74,11 @@ export function cameraKeys(tl: Timeline) {
     { t: E("ask"), ease: "soft", pos: front(v, P + 180, 30, 10), look: pt(v), rz: -1 },
     // the answer lands under it; settle on "wisdom"
     { t: T("verse", /wisdom/), ease: "soft", pos: front(v, P + 200, 0, 40), look: [v.x, v.y + 40, v.z], rz: 0 },
-    // 2. "We've read the text": rise as the sun comes up over the floor.
-    { t: T("intro", /now/), ease: "inOut", pos: [0, -420, 1500], look: [0, -280, -1300] },
-    { t: warp.start, ease: "out", pos: [0, -400, 1750], look: [0, -360, -1300] },
+    // 2. "We've read the text": rise as the sun comes up; the real card back flips in on "now".
+    { t: T("intro", /now/), ease: "inOut", pos: [0, -400, 1500], look: [0, -360, -1300] },
+    // "...the hypertext": the wordmark lifts off the card toward us; ease in and hold on it (TitleCard.tsx)
+    { t: T("intro", /hypertext/), ease: "soft", pos: [0, -410, 1560], look: [0, -380, -1300], rz: -0.6 },
+    { t: warp.start, ease: "soft", pos: [0, -420, 1380], look: [0, -410, -1300], rz: 0.4 },
     // 3. The jump: dive through HYPERTEXT and the gates, rolling, arriving at the word.
     { t: (warp.start + warp.end) / 2, ease: "expoIn", pos: [0, -340, -3500], look: [0, -330, -9000], rz: 28 },
     { t: warp.end, ease: "expoOut", pos: front(w, P + 300), look: pt(w), rz: 0 },

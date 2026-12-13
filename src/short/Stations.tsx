@@ -50,7 +50,7 @@ export const VerseStation: React.FC<Ctx> = ({ tl, t, p }) => {
   const v = AT.verse;
   const ask = line(tl, "ask"), ans = line(tl, "verse");
   const gone = tl.warp.start - 0.1;
-  const o = 1 - k(t, at(tl, "intro", /now/), 0.8);
+  const o = 1 - k(t, at(tl, "intro", /text/), 0.7); // the verse dissolves on "we've read the text", before the card back flips in
   if (t > gone + 1) return null;
   const tr = tl.verse.translation ? ` · ${tl.verse.translation}` : "";
   return (
@@ -70,22 +70,6 @@ export const VerseStation: React.FC<Ctx> = ({ tl, t, p }) => {
         </div>
       </Place>
     </>
-  );
-};
-
-export const TitleStation: React.FC<Ctx> = ({ tl, t, p }) => {
-  const a = at(tl, "intro", /hypertext/) - 0.25;
-  const o = k(t, a, 0.2) * (1 - k(t, tl.warp.end - 0.2, 0.3));
-  if (o <= 0) return null;
-  const jit = t < a + 0.35 ? (random(`ht${Math.round(t * 30)}`) - 0.5) * 30 : 0;
-  return (
-    <Place x={AT.title.x} y={AT.title.y} z={AT.title.z} opacity={o}>
-      <div style={{ position: "relative", fontFamily: FONT.display, fontWeight: 900, fontSize: 150, letterSpacing: 14, whiteSpace: "nowrap" }}>
-        <span style={{ position: "absolute", left: jit, color: p.cyan, opacity: 0.7, mixBlendMode: "screen" }}>HYPERTEXT</span>
-        <span style={{ position: "absolute", left: -jit, color: p.grid, opacity: 0.7, mixBlendMode: "screen" }}>HYPERTEXT</span>
-        <span style={{ position: "relative", color: p.text, textShadow: glowText(p.grid, 1.4) }}>HYPERTEXT</span>
-      </div>
-    </Place>
   );
 };
 

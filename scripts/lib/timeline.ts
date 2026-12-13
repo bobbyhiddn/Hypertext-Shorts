@@ -58,10 +58,13 @@ export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub
   let heard: TakeWord[] = JSON.parse(fs.readFileSync(take.words, "utf8")).words.filter((w: TakeWord) => !isTag(w.text));
   // where each line starts in the take's words, so the spec's holds land on the right pause
   const extra = new Map<number, number>();
+  // the title card: after the intro line, hold on the HYPERTEXT wordmark before the warp (formats/*.yaml timing.title_hold)
+  const titleHold = o.format.timing?.title_hold ?? 0;
   {
     let n = 0;
     o.lines.forEach((l, li) => {
-      const before = (l.hold_before ?? 0) + (li > 0 ? o.lines[li - 1].hold_after ?? 0 : 0);
+      const prev = li > 0 ? o.lines[li - 1] : null;
+      const before = (l.hold_before ?? 0) + (prev?.hold_after ?? 0) + (prev?.cue === "intro" ? titleHold : 0);
       if (n > 0 && before > 0) extra.set(n, before);
       n += tokens(l.say ?? l.text).length;
     });
@@ -99,7 +102,10 @@ export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub
   let warp = { start: 0, end: 0 };
   if (intro) {
     const next = ordered[ordered.indexOf(intro) + 1];
-    warp = { start: +(intro.end + 0.05).toFixed(3), end: +Math.min(next ? next.start - 0.1 : intro.end + 1.2, intro.end + 1.3).toFixed(3) };
+    // the warp ends just before the next line; it lasts timing.warp, and the title card holds in the time before it
+    const wEnd = next ? next.start - 0.1 : intro.end + titleHold + 1.2;
+    const wLen = o.format.timing?.warp ?? 1.0;
+    warp = { start: +Math.max(intro.end + 0.05, wEnd - wLen).toFixed(3), end: +wEnd.toFixed(3) };
   }
   const total = ordered[ordered.length - 1].end + o.tail;
   const segments: Segment[] = o.format.segments.map((s: any) => {
@@ -146,7 +152,7 @@ export async function perLine(o: { lines: SpecLine[]; format: any; spec: any; ba
       const words: Word[] = rel.words.map((w) => ({ w: w.w, s: +(clock + w.s).toFixed(3), e: +(clock + w.e).toFixed(3) }));
       out.push({ id: l.id, text: l.text, cue: l.cue, chip: l.chip, quote: l.quote, false_friend: l.false_friend, start: +clock.toFixed(3), end: +(clock + v.duration).toFixed(3), audio: v.file, words, timing: rel.timing });
       clock += v.duration;
-      if (l.cue === "intro") { warp = { start: clock, end: clock + t.warp }; clock += t.warp; }
+      if (l.cue === "intro") { clock += t.title_hold ?? 0; warp = { start: clock, end: clock + t.warp }; clock += t.warp; }
     }
     segments.push({ id: seg.id, label: seg.label, start: +segStart.toFixed(3), end: +clock.toFixed(3), lines: out });
     const len = clock - segStart, [a, b] = seg.target;

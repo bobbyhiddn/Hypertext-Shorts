@@ -27,9 +27,16 @@ Full episode:
 7. The Forge (the word's card in Hypertext Towerfall).
 8. The Everyday.
 
-Short (about 100 to 110 seconds): hook verse and intro line, English, Hebrew with Aramaic, Greek
+Short (about 100 to 150 seconds): cold open, intro line, English, Hebrew with Aramaic, Greek
 via the Septuagint, The Everyday, and it always ends on a hook to Hypertext Towerfall (the card,
 what it does, where to find the game).
+
+Every episode, Short or full, opens on two verses: one Old Testament verse (`verse.ask`, line `ask`)
+then one New Testament verse (`verse`, line `verse`), each quoted word for word from a named
+translation. Never two from the same Testament. A verse used in the cold open is not quoted again
+later; the script calls back to it ("our opening verse") instead.
+Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20 and
+28:28) and stays that way by the author's choice. Every new episode follows the rule.
 
 ## Script
 
@@ -66,6 +73,14 @@ what it does, where to find the game).
   (`design.pullquotes` in the spec). Homer's carpenter, Iliad 15.410–412, is the model.
 - The Forge shows the real Hypertext Towerfall card and the real card backs, fetched from the
   Hypertext repo (`npm run card`), never a drawn stand-in.
+- The title card ("now let's jump into the hypertext") is the same in every episode, and it shows
+  no card: the emblem lights up cyan in hyperspace on "now", the gold HYPERTEXT wordmark lifts up
+  out of it with a glitch on "hypertext" and lands above it, and at the warp the wordmark parts
+  like doors and the camera dives through the emblem (`src/short/TitleCard.tsx`). The wordmark and
+  emblem are cut from the real Towerfall card back at build time, never redrawn and never
+  committed. `formats/short.yaml` `timing.title_hold` sets how long the title holds before the
+  warp (1.4 s). If a new card back moves the marks, set `card.back_marks` in the spec (fractions
+  of the image: `[x0, y0, x1, y1]`).
 - Section titles on screen are plain names: the language sections are titled "Hebrew" and
   "Greek".
 
