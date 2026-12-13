@@ -3,7 +3,7 @@
  *  fromTake: one recorded take of the whole script plus its word timings (the normal path).
  *  perLine:  one clip per line from a TTS backend or hand-made files, with gaps added between them.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { Line, Segment, Word } from "../../src/types";
@@ -31,6 +31,32 @@ export function findTake(epDir: string) {
  * and a function that moves a time in the take to the same moment in the edited audio.
  */
 type Piece = { a: number; b: number } | { silence: number };
+// The aligner's word times can stretch a word over the pause after it (a TTS take often ends a
+// sentence, then pauses, with the last word's end marked at the next word's start). Cutting or
+// holding at those times lands inside a word and leaves a stray syllable. So read the take's real
+// silences and move each word boundary onto the longest silence that lies between the two words.
+function snapToSilence(words: TakeWord[], audio: string) {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", audio, "-af", "silencedetect=n=-40dB:d=0.12", "-f", "null", "-"], { encoding: "utf8" });
+  const quiet: [number, number][] = [];
+  let open: number | null = null;
+  for (const m of (r.stderr ?? "").matchAll(/silence_(start|end): ([0-9.]+)/g)) {
+    if (m[1] === "start") open = +m[2];
+    else if (open !== null) { quiet.push([open, +m[2]]); open = null; }
+  }
+  let moved = 0;
+  for (let i = 1; i < words.length; i++) {
+    const a = words[i - 1], b = words[i];
+    const lo = a.start, hi = b.end - 0.05;
+    const fits = quiet.filter(([s, e]) => s >= lo && e <= hi && e >= a.end - 1.5 && s <= b.start + 0.3);
+    if (!fits.length) continue;
+    const [s, e] = fits.reduce((x, y) => (y[1] - y[0] > x[1] - x[0] ? y : x));
+    const end = Math.max(a.start + 0.05, s + 0.03), start = Math.max(end, e - 0.02);
+    if (Math.abs(end - a.end) > 0.05 || Math.abs(start - b.start) > 0.05) moved++;
+    a.end = end; b.start = start;
+  }
+  return moved;
+}
+
 function editPauses(words: TakeWord[], maxGap: number, total: number, extra: Map<number, number>) {
   const ops: { a: number; b: number; add: number }[] = []; // cut [a,b], then add `add` seconds of silence at b
   for (let i = 1; i < words.length; i++) {
@@ -72,6 +98,8 @@ export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub
   let keep: Piece[] | null = null;
   if ((o.maxGap || extra.size) && take.audio) {
     const total = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", take.audio], { encoding: "utf8" }));
+    const moved = snapToSilence(heard, take.audio);
+    if (moved) console.log(`take: ${moved} word boundaries moved onto the take's real pauses`);
     const tt = editPauses(heard, o.maxGap ?? 99, total, extra);
     heard = heard.map((w) => ({ ...w, start: tt.move(w.start), end: tt.move(w.end) }));
     keep = tt.pieces;

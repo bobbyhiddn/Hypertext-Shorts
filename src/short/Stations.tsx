@@ -50,25 +50,25 @@ export const VerseStation: React.FC<Ctx> = ({ tl, t, p }) => {
   const v = AT.verse;
   const ask = line(tl, "ask"), ans = line(tl, "verse");
   const gone = tl.warp.start - 0.1;
-  const o = 1 - k(t, at(tl, "intro", /text/), 0.7); // the verse dissolves on "we've read the text", before the card back flips in
+  const o = 1 - k(t, line(tl, "intro").start - 0.5, 0.5); // the verses are gone before the intro caption comes up under them
   if (t > gone + 1) return null;
   const tr = tl.verse.translation ? ` · ${tl.verse.translation}` : "";
-  // a long second verse (Luke 10:31 in 002) needs more room: both verses move apart and it is set a little smaller
+  // a long second verse (Luke 10:31 in 002) needs more room: it is set smaller and sits higher, so its last line ends above the plate band (BAND_TOP)
   const long = ans.text.length > 60;
   return (
     <>
-      <Place x={v.x} y={v.y - (long ? 520 : 330)} z={v.z} opacity={o}>
+      <Place x={v.x} y={v.y - (long ? 560 : 330)} z={v.z} opacity={o}>
         <div style={{ textAlign: "center" }}>
           <Label color={p.cyan} o={k(t, ask.start - 0.3)}>{(tl.verse.ask?.ref ?? "").toUpperCase()}{tr}</Label>
           <div style={{ height: 18 }} />
           <SpokenVerse l={ask} t={t} p={p} size={72} width={1000} highlight={tl.verse.highlight} color={p.dim} />
         </div>
       </Place>
-      <Place x={v.x} y={v.y + (long ? 500 : 230)} z={v.z + 40} opacity={o}>
+      <Place x={v.x} y={v.y + (long ? 345 : 230)} z={v.z + 40} opacity={o}>
         <div style={{ textAlign: "center" }}>
           <Label color={p.accent} o={k(t, ans.start - 0.2)}>{tl.verse.ref.toUpperCase()}{tr}</Label>
           <div style={{ height: 18 }} />
-          <SpokenVerse l={ans} t={t} p={p} size={long ? 78 : 90} width={1040} highlight={tl.verse.highlight} />
+          <SpokenVerse l={ans} t={t} p={p} size={long ? 60 : 90} width={1040} highlight={tl.verse.highlight} />
         </div>
       </Place>
     </>

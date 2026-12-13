@@ -181,13 +181,29 @@ export function sfx(tl: Timeline) {
 }
 
 /** When an illustration plate shows: from its word (or line start) until the next idea starts. */
-export function plateTimes(tl: Timeline, pl: Plate) {
+/** A plate is fully up for at least this long (it also takes 0.55 s to rise and 0.45 s to sink). */
+export const PLATE_MIN = 3.5;
+function rawPlate(tl: Timeline, pl: Plate) {
   const word = (w?: string) => (w ? new RegExp(`^${w.toLowerCase()}`) : undefined);
   const start = at(tl, pl.line, word(pl.from)) - 0.15;
   let end = line(tl, pl.line).end + 0.3;
   if (pl.until) {
     const [id, w] = pl.until.split(":");
-    end = at(tl, id, word(w)) - 0.05;
+    // `until: <its own line>` means through that line; `until: <a later line>` means until it starts
+    if (w || id !== pl.line) end = at(tl, id, word(w)) - 0.05;
   }
-  return { start, end: Math.max(end, start + 1.5) };
+  return { start, end };
+}
+export function plateTimes(tl: Timeline, pl: Plate) {
+  const { start, end } = rawPlate(tl, pl);
+  if (end >= start + PLATE_MIN) return { start, end };
+  // too short to see: hold it longer, but not into the next plate of the same kind
+  const band = pl.place ?? "upper";
+  const next = (tl.illustrations ?? [])
+    .filter((x) => x !== pl && (x.place ?? "upper") === band)
+    .map((x) => rawPlate(tl, x).start)
+    .filter((s) => s > start)
+    .sort((a, b) => a - b)[0];
+  const cap = next === undefined ? Infinity : next - 0.1;
+  return { start, end: Math.max(end, start + 1.5, Math.min(start + PLATE_MIN, cap)) };
 }

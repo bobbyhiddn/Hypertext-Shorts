@@ -66,7 +66,11 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 - Illustrations: one per spoken idea, in a linocut or engraving style tinted to the palette,
   timed to the words that introduce it, and laid along a timeline: a rail at the foot of the
   frame with a mark per illustration, each one rising out of its own mark, so they read as a sequence.
-- Captions never cover an illustration. No label ever covers a letter or another label. Check the
+- Every illustration stays up long enough to see: at least 3.5 s from rise to sink (the build
+  holds a shorter one longer, up to the next plate). `until: <its own line>` means through that
+  line; `until: <a later line>` means until that line starts.
+- Captions never cover an illustration, and neither does on-screen text: a verse, a label or a
+  quote ends above the plate band (y 1450). No label ever covers a letter or another label. Check the
   frames around every Hebrew and Greek letter animation before a full render.
 - When the script leans on a source, pull the quote up on screen while it is spoken: the original
   language first with the key word lit, then a public-domain English rendering, credited

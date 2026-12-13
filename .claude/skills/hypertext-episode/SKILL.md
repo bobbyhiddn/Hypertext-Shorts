@@ -37,6 +37,9 @@ Key every time with `at()` on the script's words as the spec spells them.
 - Narration: one take of the whole script in the creator's voice clone. `npm run take -- <id> --print`
   gives the text; generate with `eleven_v4` once (`generations_count` 1), transcribe it with
   Scribe for word timings, fetch with `npm run take -- <id> --audio-url ... --words-url ...`.
+  The build moves word boundaries onto the take's real silences before it shortens or holds a
+  pause, because Scribe can stretch a word over the pause after it. Listen to every section
+  break in the draft for a stray syllable or a cut word.
 - Illustrations: linocut or engraving style in the episode palette, from a model whose developer
   is in a NATO country (name it in the spec). One take each. Fetch with `npm run art`.
 - Music: one track from one of the two approved base sounds in the guide, varied for the episode,
