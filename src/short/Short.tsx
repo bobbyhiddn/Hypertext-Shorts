@@ -3,7 +3,7 @@
  * Stations (src/short/Stations.tsx) stand along the path; the storyboard (storyboard.ts) is the move.
  */
 import React, { useEffect, useMemo, useState } from "react";
-import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { PullQuote } from "../components/PullQuote";
 import { Captions, LowerThird } from "../components/Captions";
 import { Chip } from "../components/Text";
@@ -12,12 +12,14 @@ import { Floor, Gates, Sky, Stars } from "../engine/Backdrop";
 import { camAt } from "../engine/camera";
 import type { Run } from "../engine/Glyphs";
 import { Stage } from "../engine/Stage";
-import { FONT } from "../fonts";
 import { clamp } from "../lib";
 import { PALETTES } from "../theme";
 import type { Timeline } from "../types";
 import { VerseStation } from "./Stations";
 import { Illustrations, PlateRail } from "./Illustrations";
+import { DeepShort } from "./deep";
+import { EndCard } from "./EndCard";
+import { Sound } from "./Sound";
 import { TitleCard } from "./TitleCard";
 import { allLines, at, line } from "./storyboard";
 import { worldFor } from "./worlds";
@@ -37,7 +39,14 @@ function useGlyphs() {
   return g;
 }
 
-export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
+/** Episodes drawn by the neon renderer (src/neon) bring their own film; the earlier ones share the stage below. */
+const NEON: Record<string, React.FC<{ timeline: Timeline }>> = { deep: DeepShort };
+export const Short: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+  const Film = NEON[timeline.id.replace(/^\d+-/, "")] ?? StageShort;
+  return <Film timeline={timeline} />;
+};
+
+const StageShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -56,7 +65,6 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
   const beat = 60 / 100; // the music's 100 bpm
   const pulse = 0.5 + 0.5 * Math.cos(((t % beat) / beat) * Math.PI * 2);
   const flash = interpolate(t, [tl.warp.end - 0.25, tl.warp.end - 0.05, tl.warp.end + 0.35], [0, 0.85, 0], clamp);
-  const s = (sec: number) => Math.round(sec * fps);
   const lines = allLines(tl);
 
   return (
@@ -92,71 +100,8 @@ export const Short: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) => {
       <AbsoluteFill style={{ background: `radial-gradient(circle at 540px 1000px, #ffffff, ${p.cyan} 40%, transparent 75%)`, opacity: flash }} />
       <Overlay tl={tl} />
 
-      {/* sound */}
-      {tl.narration && (
-        <Sequence from={s(tl.narration.at)} layout="none">
-          <Audio src={staticFile(tl.narration.src)} />
-        </Sequence>
-      )}
-      {!tl.narration && lines.filter((l) => l.audio).map((l) => (
-        <Sequence key={l.id} from={s(l.start)} durationInFrames={s(l.end - l.start) + 2} layout="none">
-          <Audio src={staticFile(l.audio)} />
-        </Sequence>
-      ))}
-      {cues.map((x, i) => (
-        <Sequence key={`sfx${i}`} from={Math.max(0, s(x.at))} layout="none">
-          <Audio src={staticFile(x.src)} volume={x.gain} />
-        </Sequence>
-      ))}
-      {tl.music && (() => {
-        const m = tl.music!;
-        const m0 = m.start === "warp" ? tl.warp.start : m.start ?? 0; // the cold open can stay dry; the music comes in with the jump
-        return (
-          <>
-          {m.pre && m0 > 0 && (
-            // a soft bed under the cold open: the track's opening bars, quiet, fading out across the warp
-            // as the track proper starts from the top
-            <Sequence from={0} durationInFrames={s(m0 + 0.8)} layout="none">
-              <Audio src={staticFile(m.src)}
-                volume={(f) => {
-                  const tt = f / fps;
-                  const talk = Math.max(0, ...lines.map((l) => interpolate(tt, [l.start - 0.3, l.start, l.end, l.end + 0.6], [0, 1, 1, 0], clamp)));
-                  const duck = 1 - (1 - (m.duck ?? 0.4)) * talk;
-                  return m.pre! * duck * interpolate(tt, [0, 2, m0 - 0.6, m0 + 0.8], [0, 1, 1, 0], clamp);
-                }} />
-            </Sequence>
-          )}
-          <Sequence from={s(m0)} layout="none">
-            <Audio src={staticFile(m.src)}
-              volume={(f) => {
-                // duck under the narration: dip as a line starts, come back up in the gaps
-                const tt = m0 + f / fps;
-                const talk = Math.max(0, ...lines.map((l) => interpolate(tt, [l.start - 0.3, l.start, l.end, l.end + 0.6], [0, 1, 1, 0], clamp)));
-                const duck = 1 - (1 - (m.duck ?? 0.4)) * talk;
-                return m.gain * duck * interpolate(tt, [m0, m0 + 1.5, tl.duration - 2, tl.duration], [0, 1, 1, 0], clamp);
-              }} />
-          </Sequence>
-          </>
-        );
-      })()}
+      <Sound tl={tl} cues={cues} />
     </AbsoluteFill>
   );
 };
 
-/** The last beat: the game's name and where to find it, over the Tower. */
-const EndCard: React.FC<{ tl: Timeline; t: number; p: (typeof PALETTES)["dawn"] }> = ({ tl, t, p }) => {
-  const a = line(tl, "gm2").start;
-  const o = interpolate(t, [a, a + 0.5], [0, 1], clamp);
-  if (o <= 0) return null;
-  const name = tl.game.name.toUpperCase();
-  const [head, ...rest] = name.split(":");
-  return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 210, textAlign: "center", opacity: o, transform: `translateY(${(1 - o) * -30}px)` }}>
-      <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 92, letterSpacing: 10, color: p.text, textShadow: `0 0 12px ${p.grid}, 0 0 40px ${p.grid}` }}>{head}</div>
-      {rest.length > 0 && <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 64, letterSpacing: 16, color: p.accent, textShadow: `0 0 14px ${p.accent}` }}>{rest.join(":").trim()}</div>}
-      <div style={{ display: "inline-block", marginTop: 26, padding: "12px 30px", borderRadius: 999, border: `2px solid ${p.cyan}`, fontFamily: FONT.mono, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: p.cyan, background: "rgba(6,1,20,0.6)", opacity: interpolate(t, [a + 0.6, a + 1.0], [0, 1], clamp) }}>
-        LINK IN THE DESCRIPTION
-      </div>
-    </div>
-  );
-};

@@ -1,0 +1,259 @@
+# Episode spec: everything that makes this short different from the next one.
+# Build: npm run build -- 004-deep          (--voice placeholder until the take is recorded)
+# The first episode drawn in the neon renderer (src/neon): one dive and one climb, no slides.
+# Prose storyboard: docs/storyboard-004-deep.md. World: src/short/deep.tsx.
+id: 004-deep
+format: short
+title: "Deep: the text and the hypertext"
+
+card:
+  path: series/2026-Q1/cards/035-deep/card.json
+  face_image: series/2026-Q1/cards/035-deep/outputs/card_1024x1536.png
+  back_image: templates/card_back.png
+  number: "035"
+  word: DEEP
+  gloss: "Reaching far beneath the surface"
+  card_type: ADJECTIVE
+  rarity: UNCOMMON
+  stats: { lore: 3, context: 2, complexity: 3 }
+  ability: "Look at the bottom three cards of the Tower. Add up to two of those cards that each have LORE four or more to your hand and put the other cards into Sheol."
+  hebrew: "עָמֹק"
+  hebrew_translit: amoq
+  greek: "βαθύς"
+  greek_translit: bathys
+  ot_refs: "Prov 20:5 • Eccl 7:24 • Ps 64:6"
+  nt_refs: "John 4:11 • Rev 2:24 • Acts 20:9"
+
+verse:
+  ask:
+    ref: "Genesis 1:2"
+    text: "The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters."
+  ref: "Luke 5:4"
+  text: "And when he had finished speaking, he said to Simon, “Put out into the deep and let down your nets for a catch.”"
+  highlight: deep
+  translation: ESV
+
+design:
+  footnotes:
+    - { line: he2, text: "COUSINS, NOT MOTHER AND DAUGHTER: BOTH NAMES GO BACK TO AN OLDER SEMITIC WORD FOR THE SEA" }
+    - { line: gr6, text: "STRONG'S G1877 EPANAGO = EPI + G321 ANAGO. IN LUKE IT IS A SAILOR'S WORD" }
+  psalm: { ref: "PSALM 71:20", he: "וּמִתְּהֹמוֹת הָאָרֶץ תָּשׁוּב תַּעֲלֵנִי", key: "וּמִתְּהֹמוֹת" }
+  romans:
+    ref: "ROMANS 10:7"
+    greek: "τίς καταβήσεται εἰς τὴν ἄβυσσον;"
+    greek_key: "ἄβυσσον;"
+    english: "“Who shall descend into the deep?"
+    english2: "(that is, to bring up Christ again from the dead.)”"
+    credit: "KING JAMES VERSION, 1611"
+
+look:
+  palette: abyss
+  tunnel: grid
+  seed: 2004
+
+voice:
+  backend: take
+  elevenlabs_model: eleven_v4
+  elevenlabs_voice_name: "Micah Longmire"
+  take_pauses: true
+  take_max_gap: 0.7
+
+music:
+  # The first approved base sound (atmospheric synthwave, 95 bpm), a new track. Muffled while the camera is under water.
+  file: music/deep-bed.mp3
+  gain_db: -3
+  duck_db: -6
+  start: warp
+  pre_roll_db: -14
+  underwater: true
+  model: eleven_music_v2_5 (ElevenLabs)
+  duration_s: 170
+  instrumental: true
+  prompt: >-
+    Instrumental atmospheric synthwave at 95 bpm in a minor key: warm analog pads, a pulsing arpeggiated
+    bassline, soft gated drums, a mellow detuned saw lead and long cathedral reverb, contemplative but driving,
+    mysterious and restrained, no vocals, no choir. It opens wide and calm like a night sea, then sinks into a
+    darker, sparser middle where the bass leads and the drums thin out, slowly gathers again, and from about 120
+    seconds rises into a reverent, luminous climax as if breaking the surface at sunrise, never a drop, never
+    euphoric, anthemic or uplifting pop. It settles into a quiet resolved ending in the last ten seconds.
+
+illustrations:
+  model: flux-2-pro        # Black Forest Labs, Germany; through the ElevenLabs connector, 1 take each
+  style: >-
+    Hand-carved linocut relief print, bold gouged lines and fine cross-hatching, on solid near-black indigo
+    hex #070318, lines printed in cyan hex #62f2ff and magenta hex #ff3fd0 with gold hex #ffcf5c highlights,
+    the subject centered and fading into plain dark on every side, no border, no frame, no text.
+  plates:
+    - id: boat
+      line: verse
+      until: intro
+      caption: "Luke 5:4 · put out into the deep"
+      prompt: >-
+        A first-century fisherman pulling the oars of a small wooden boat on a calm lake before dawn, heavy nets
+        piled in the stern, seen from the side, wide water around him.
+    - id: fountains
+      line: he1
+      from: flood
+      until: he2
+      caption: "Genesis 7:11 · the fountains of the great deep"
+      prompt: >-
+        Great jets of water bursting upward through cracks in the sea floor, rock splitting apart, seen from the
+        side under water, enormous and violent.
+    - id: well
+      line: he4
+      from: well
+      until: "he4:god"
+      caption: "Proverbs 20:5 · deep water"
+      prompt: >-
+        Looking straight down a round stone well, a wet rope dropping away to a small bright coin of light on the
+        water far below.
+    - id: oldman
+      line: he5
+      until: he5
+      caption: "Psalm 71 · old age and gray hairs"
+      prompt: >-
+        An old man with a long white beard kneeling at the bottom of a deep rocky pit, his face and hands lifted
+        toward a thin shaft of light far above him.
+    - id: lake
+      line: gr3
+      from: lake
+      until: gr3
+      caption: "Luke 8:31–33 · the lake"
+      prompt: >-
+        A steep rocky bank dropping into a dark lake at night, wind tearing the water, a low moon, no people and
+        no animals.
+    - id: tomb
+      line: gr5
+      until: "gr5:god"
+      caption: "Romans 10:7 · up from the dead"
+      prompt: >-
+        The inside of an empty rock-cut tomb seen from the dark, the round stone rolled aside, strong light
+        pouring in through the low doorway across a bare stone bench, nobody there.
+    - id: feet
+      line: ev1
+      until: ev1
+      caption: "where our feet touch"
+      prompt: >-
+        Bare feet standing ankle deep in clear shallow water at the edge of a wide calm sea, ripples spreading,
+        sun low on the horizon, seen from behind and close to the water.
+
+game:
+  name: "Hypertext: Towerfall"
+  url: null
+
+# Script. `say` lines are what the voice reads (IPA between slashes for eleven_v4);
+# captions always show `text`. Pacing: hold before and after a turn (docs/GUIDE.md).
+script:
+  hook:
+    - id: ask
+      cue: verse
+      text: "The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters."
+      quote: { ref: "Genesis 1:2", translation: ESV }
+      hold_after: 0.4
+    - id: verse
+      cue: verse
+      text: "And when he had finished speaking, he said to Simon, “Put out into the deep and let down your nets for a catch.”"
+      quote: { ref: "Luke 5:4", translation: ESV }
+    - id: intro
+      cue: intro
+      text: "We've read the text. Now let's jump into the hypertext."
+  english:
+    - id: en1
+      cue: word
+      text: "How deep is the deep?"
+      hold_after: 0.9
+    - id: en2
+      cue: family
+      text: "Deep is Old English deop, kin to dive and dip. Add th, and a quality becomes a thing: wide, width. Deep, depth."
+      say: "Deep is Old English /ˈdeːop/, kin to dive and dip. Add T-H, and a quality becomes a thing: wide, width. Deep, depth."
+    - id: en3
+      cue: false-friend
+      text: "Steep is a false friend: Old English steap, high."
+      say: "Steep is a false friend: Old English /ˈstæɑp/, high."
+      hold_before: 0.3
+      false_friend: { looks_like: "deep", word: "STEEP", really: "Old English steap, high", from: "no kin to deep" }
+    - id: en4
+      cue: turn
+      text: "An English depth is something you can measure. Genesis gives no number. Only darkness."
+      hold_before: 0.5
+      hold_after: 1.6
+  hebrew:
+    - id: he1
+      cue: hebrew
+      text: "The Hebrew is tehom, the great water below. When the flood came, its fountains burst."
+      say: "The Hebrew is /təˈhoːm/, the great water below. When the flood came, its fountains burst."
+      chip: "Genesis 1:2 · Genesis 7:11"
+      hold_after: 0.5
+    - id: he2
+      cue: root
+      text: "Babylon had a cousin for that word: Tiamat, the sea as a goddess. Marduk kills her to build the world."
+      say: "Babylon had a cousin for that word: /ˈtiːəmɑːt/, the sea as a goddess. /ˈmɑːrdʊk/ kills her to build the world."
+    - id: he3
+      cue: turn
+      text: "In Genesis, no one fights the deep. The Spirit hovers over it, and God speaks."
+      hold_before: 0.8
+      hold_after: 1.1
+    - id: he4
+      cue: root
+      text: "Hebrew has a second depth, amoq, for a well, or a thought. Daniel says it in Aramaic: God reveals the amiqata, the deep things."
+      say: "Hebrew has a second depth, /ʕɑːˈmoːk/, for a well, or a thought. Daniel says it in Aramaic: God reveals the /ʕɑmiːkɑːˈtɑː/, the deep things."
+      chip: "Proverbs 20:5 · Daniel 2:22"
+    - id: he5
+      cue: turn
+      text: "And an old man in trouble prays: from the depths of the earth you will bring me up again. Depths, there, is tehom."
+      say: "And an old man in trouble prays: from the depths of the earth you will bring me up again. Depths, there, is /təˈhoːm/."
+      chip: "Psalm 71:20"
+      hold_before: 0.4
+      hold_after: 0.6
+  greek:
+    - id: gr1
+      cue: greek
+      text: "The Septuagint made tehom abyssos. A, without. Byssos, bottom."
+      say: "The Septuagint made /təˈhoːm/ /ˈɑːbysːos/. /ɑ/, without. /byˈsːos/, bottom."
+      chip: "Genesis 1:2 LXX"
+    - id: gr2
+      cue: turn
+      text: "How deep is the deep? There is no floor."
+      hold_before: 0.6
+      hold_after: 1.4
+    - id: gr3
+      cue: root
+      text: "Our second verse has another word, bathos, a depth your nets can reach. On that same lake, demons beg him not to send them into the abyssos."
+      say: "Our second verse has another word, /ˈbɑtʰos/, a depth your nets can reach. On that same lake, demons beg him not to send them into the /ˈɑːbysːos/."
+      chip: "Luke 5:4 · Luke 8:31"
+    - id: gr4
+      cue: quote
+      text: "And Paul asks, who will descend into the abyssos? That is, to bring Christ up from the dead."
+      say: "And Paul asks, who will descend into the /ˈɑːbysːos/? That is, to bring Christ up from the dead."
+    - id: gr5
+      cue: turn
+      text: "Christ went down where there is no floor. And God brought him up."
+      hold_before: 0.8
+      hold_after: 0.9
+    - id: gr6
+      cue: root
+      text: "That verb is anago, to bring up. It's in the old man's psalm. And it's inside our second verse: put out is epanago. The word that brings Christ up sends Simon out."
+      say: "That verb is /ɑˈnɑɡoː/, to bring up. It's in the old man's psalm. And it's inside our second verse: put out is /epɑˈnɑɡoː/. The word that brings Christ up sends Simon out."
+      hold_after: 1.4
+  everyday:
+    - id: ev1
+      cue: everyday
+      text: "Most of us like water where our feet touch."
+      hold_after: 0.4
+    - id: ev2
+      cue: everyday
+      text: "So how deep is the deep? Deeper than you can measure. Not deeper than he has gone."
+      hold_before: 0.4
+      hold_after: 0.9
+    - id: ev3
+      cue: everyday
+      text: "Put out."
+      hold_after: 1.4
+  game:
+    - id: gm1
+      cue: card
+      text: "Deep is a card in Hypertext: Towerfall. Look at the bottom three cards of the Tower. Keep up to two with lore four or more. The rest go down to Sheol."
+      say: "Deep is a card in Hypertext Towerfall. Look at the bottom three cards of the Tower. Keep up to two with lore four or more. The rest go down to Sheol."
+    - id: gm2
+      cue: card
+      text: "Find it in the game, link in the description."

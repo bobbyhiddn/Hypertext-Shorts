@@ -72,6 +72,10 @@ Key every time with `at()` on the script's words as the spec spells them.
 
 ## 4. Check frames, then render
 
+- Before the take exists, `--voice placeholder` times the words at the narrator's usual pace, silent, so
+  the whole picture can be built and checked first.
+- `npx tsx scripts/frames.ts <id> 30:60:2` (or a list of seconds) puts many frames of the last build on one
+  sheet in under a minute. Use it to check a whole section at a time.
 - `npm run build -- <id> --frames a,b,c` renders stills. Check: captions clear of the
   illustrations, no label over a letter (look around every Hebrew and Greek letter animation),
   illustrations fully on screen and moving along the rail.

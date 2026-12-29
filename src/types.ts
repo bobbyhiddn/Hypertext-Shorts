@@ -64,7 +64,7 @@ export type Timeline = {
   segments: Segment[];
   warp: { start: number; end: number };
   sfx: { src: string; at: number; gain: number }[];
-  music: { src: string; gain: number; duck?: number; start?: number | "warp"; pre?: number } | null; // start: seconds, or "warp" to come in with the jump into the hypertext
+  music: { src: string; gain: number; duck?: number; start?: number | "warp"; pre?: number; under?: string } | null; // start: seconds, or "warp" to come in with the jump into the hypertext
   card: Card;
   verse: { ref: string; text: string; highlight: string; translation?: string; ask?: { ref: string; text: string } };
   look: { palette: string; tunnel: string; seed: number };

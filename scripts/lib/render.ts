@@ -14,17 +14,20 @@ async function serveUrl(root: string, pub: string) {
 }
 
 /** Use REMOTION_BROWSER if set; in a sandbox that can't download Chrome, fall back to @sparticuz/chromium from npm. */
-async function browser(): Promise<string | undefined> {
+export async function browser(): Promise<string | undefined> {
   if (process.env.REMOTION_BROWSER) return process.env.REMOTION_BROWSER;
   if (process.env.HYPERTEXT_SPARTICUZ !== "1") return undefined;
   const mod: any = await import("@sparticuz/chromium");
   return mod.default.executablePath();
 }
 
+// The neon worlds need WebGL. HYPERTEXT_GL picks the backend: "angle" uses the GPU on a normal machine; "swangle" draws in software where there is none.
+export const GL = { gl: (process.env.HYPERTEXT_GL ?? (process.env.HYPERTEXT_SPARTICUZ === "1" ? "swangle" : "angle")) as "angle" | "swangle" | "angle-egl" };
+
 async function comp(root: string, pub: string, timeline: Timeline) {
   const serve = await serveUrl(root, pub);
   const browserExecutable = await browser();
-  const composition = await selectComposition({ serveUrl: serve, id: "Short", inputProps: { timeline }, browserExecutable });
+  const composition = await selectComposition({ serveUrl: serve, id: "Short", inputProps: { timeline }, browserExecutable, chromiumOptions: GL });
   return { serve, composition, browserExecutable };
 }
 
@@ -40,7 +43,7 @@ export async function renderContactSheet(root: string, pub: string, timeline: Ti
   fs.mkdirSync(tmp, { recursive: true });
   for (const [i, t] of beats.slice(0, 16).entries()) {
     await renderStill({
-      serveUrl: serve, composition, inputProps: { timeline }, browserExecutable,
+      serveUrl: serve, composition, inputProps: { timeline }, browserExecutable, chromiumOptions: GL,
       frame: Math.min(composition.durationInFrames - 1, Math.round(t * timeline.fps)),
       output: path.join(tmp, `s${String(i).padStart(2, "0")}.jpg`), imageFormat: "jpeg", jpegQuality: 85,
     });
@@ -112,7 +115,7 @@ export async function renderShort(root: string, pub: string, timeline: Timeline,
   console.log(`render: ${total} frames${opts.draft ? " (draft, 540x960)" : ""}; progress in ${opts.progressFile}`);
   try {
     await renderMedia({
-      serveUrl: serve, composition, inputProps: { timeline }, browserExecutable,
+      serveUrl: serve, composition, inputProps: { timeline }, browserExecutable, chromiumOptions: GL, timeoutInMilliseconds: 180000,
       codec: "h264", audioCodec: "aac", audioBitrate: "192k", outputLocation: out,
       crf: opts.draft ? 30 : 18,
       ...(opts.draft ? { scale: 0.5, x264Preset: "ultrafast" as const, jpegQuality: 70 } : {}),
@@ -136,7 +139,7 @@ export async function renderStills(root: string, pub: string, timeline: Timeline
   for (const t of at) {
     const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(t * timeline.fps)));
     const output = path.join(outDir, `t${t.toFixed(2).padStart(6, "0")}.png`);
-    await renderStill({ serveUrl: serve, composition, inputProps: { timeline }, browserExecutable, frame, output, imageFormat: "png" });
+    await renderStill({ serveUrl: serve, composition, inputProps: { timeline }, browserExecutable, chromiumOptions: GL, frame, output, imageFormat: "png" });
     files.push(output);
   }
   return files;

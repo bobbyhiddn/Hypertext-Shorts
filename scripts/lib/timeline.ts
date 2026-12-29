@@ -78,10 +78,24 @@ function editPauses(words: TakeWord[], maxGap: number, total: number, extra: Map
   return { pieces, move, saved: ops.reduce((s, o) => s + (o.b - o.a), 0), added: ops.reduce((s, o) => s + o.add, 0) };
 }
 
-export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub: string; lead: number; tail: number; maxGap?: number }) {
-  const take = findTake(o.epDir);
+/** Words timed at the narrator's measured pace (0.0587 s a letter over two episodes), with the spec's holds: a stand-in until the take is recorded. */
+export function placeholderWords(lines: SpecLine[], format: any): TakeWord[] {
+  const out: TakeWord[] = []; let at = 0;
+  lines.forEach((l, i) => {
+    const prev = i ? lines[i - 1] : null;
+    if (prev) at += 0.7 + (l.hold_before ?? 0) + (prev.hold_after ?? 0) + (prev.cue === "intro" ? (format.timing?.title_hold ?? 0) + 0.4 : 0);
+    tokens(l.text).forEach((w, k, all) => {
+      const d = 0.0587 * Math.max(2.4, norm(w).length + 0.9);
+      out.push({ text: tokens(l.say ?? l.text)[k] ?? w, start: at, end: at + d }); at += d + 0.012 + (k === all.length - 1 ? 0 : /[.?!]”?$/.test(w) ? 0.55 : /[,:;]$/.test(w) ? 0.24 : 0);
+    });
+  });
+  return out;
+}
+
+export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub: string; lead: number; tail: number; maxGap?: number; words?: TakeWord[] }) {
+  const take = o.words ? { audio: undefined, words: "placeholder" } : findTake(o.epDir);
   if (!take.words) throw new Error("voice.backend is take: run `npm run take -- <episode>` first (needs narration/take.words.json)");
-  let heard: TakeWord[] = JSON.parse(fs.readFileSync(take.words, "utf8")).words.filter((w: TakeWord) => !isTag(w.text));
+  let heard: TakeWord[] = o.words ?? JSON.parse(fs.readFileSync(take.words, "utf8")).words.filter((w: TakeWord) => !isTag(w.text));
   // where each line starts in the take's words, so the spec's holds land on the right pause
   const extra = new Map<number, number>();
   // the title card: after the intro line, hold on the HYPERTEXT wordmark before the warp (formats/*.yaml timing.title_hold)
@@ -159,7 +173,7 @@ export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub
       execFileSync("ffmpeg", ["-y", "-v", "error", "-i", take.audio, "-filter_complex", parts.join(";"), "-map", "[out]", "-ar", "44100", "-ac", "1", dst]);
     } else execFileSync("ffmpeg", ["-y", "-v", "error", "-i", take.audio, "-af", norm, "-ar", "44100", "-ac", "1", dst]);
     narration = { src: "voice-take.wav", at: o.lead };
-  } else console.warn("warning: narration/take.words.json found but no take audio; rendering without the voice");
+  } else if (!o.words) console.warn("warning: narration/take.words.json found but no take audio; rendering without the voice");
   return { segments, warp, total, narration };
 }
 

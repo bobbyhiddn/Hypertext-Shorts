@@ -68,6 +68,14 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   sitting under the words, a boxed quote, a title in the corner. Give the shot a place instead:
   neon light, a horizon or walls that move past, type that stands in that place as a solid object,
   and an illustration that belongs to the scene. The rules below still hold.
+- The neon renderer (`src/neon`, first used in 004) draws an episode as one real 3D place in WebGL: sea,
+  sun, trench, letters with depth and reflections, glow. An episode opts in with a film of its own in
+  `src/short/<word>.tsx`, listed under `NEON` in `src/short/Short.tsx`; `deep.tsx` is the example.
+  In these episodes an illustration is light inside the scene, with no frame around it; the timeline is an
+  upright line at the left with a lamp per illustration; section titles are signs in the scene.
+- YouTube lays its own title and buttons over the bottom of a Short (roughly the last 290 to 380 pixels)
+  and a button column at the lower right. Neon episodes keep letters and illustrations above y 1250 and
+  captions between 1300 and 1500.
 - "Not a PowerPoint": every episode is storyboarded shot by shot before anything renders
   (`docs/storyboard-<id>.md` with key frames), with a continuous camera through hyperspace and
   kinetic type.

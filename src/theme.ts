@@ -12,6 +12,7 @@ export const PALETTES: Record<string, Palette> = {
   orchid: { skyTop: "#0b0118", skyMid: "#30063f", horizon: "#9b2d8f", floor: "#10011c", sunA: "#ff9bf2", sunB: "#8a3dff", grid: "#d94fff", grid2: "#ff7ac8", accent: "#ffb0f5", cyan: "#e0b5ff", text: "#fdf0ff", dim: "#c9a6d8" },
   jade:   { skyTop: "#010d09", skyMid: "#06301f", horizon: "#13684a", floor: "#010e08", sunA: "#d6ff8a", sunB: "#1fd19a", grid: "#26f0a8", grid2: "#c4ff5e", accent: "#c8ff7a", cyan: "#8affd8", text: "#efffef", dim: "#a6d6bd" },
   frost:  { skyTop: "#04060f", skyMid: "#1a2140", horizon: "#4b5a8f", floor: "#05070f", sunA: "#ffffff", sunB: "#8fb4ff", grid: "#a9c4ff", grid2: "#ffffff", accent: "#e6eeff", cyan: "#bfe3ff", text: "#f4f7ff", dim: "#a9b3cc" },
+  abyss:  { skyTop: "#0b0426", skyMid: "#42076b", horizon: "#ff2a76", floor: "#070318", sunA: "#ffd64d", sunB: "#ff1480", grid: "#ff3fd0", grid2: "#62f2ff", accent: "#ffcf5c", cyan: "#62f2ff", text: "#fdf6ff", dim: "#b9a6d8" },
   gilt:   { skyTop: "#03041a", skyMid: "#0f1748", horizon: "#3b3f8f", floor: "#040620", sunA: "#ffe39a", sunB: "#ffb03a", grid: "#ffcf5c", grid2: "#62f2ff", accent: "#ffcf5c", cyan: "#62f2ff", text: "#fbf6ff", dim: "#a9b0d8" },
 };
 

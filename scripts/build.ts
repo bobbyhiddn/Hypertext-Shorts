@@ -18,7 +18,7 @@ import YAML from "yaml";
 import type { Card, Line, Segment, Timeline, Word } from "../src/types";
 import { renderShort, renderContactSheet, renderStills } from "./lib/render";
 import { writeGlyphs } from "./lib/glyphs";
-import { fromTake, perLine } from "./lib/timeline";
+import { fromTake, perLine, placeholderWords } from "./lib/timeline";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
@@ -85,7 +85,10 @@ async function main() {
   const backend: string = opt("voice") ?? spec.voice?.backend ?? "pocket";
   const lines: (SpecLine & { seg: string })[] = format.segments.flatMap((s: any) => spec.script[s.id].map((l: SpecLine) => ({ ...l, seg: s.id })));
   const t = format.timing;
-  const { segments, warp, total, narration } = backend === "take"
+  const { segments, warp, total, narration } = backend === "placeholder"
+    // no voice yet: words timed at the narrator's usual pace, silent, so the picture can be built before the take
+    ? fromTake({ lines, format, epDir, pub, lead: t.lead_in, tail: t.tail, words: placeholderWords(lines, format) })
+    : backend === "take"
     ? fromTake({ lines, format, epDir, pub, lead: t.lead_in, tail: t.tail, maxGap: spec.voice?.take_max_gap })
     : await perLine({ lines, format, spec, backend, epDir, cache, pub });
 
@@ -103,7 +106,7 @@ async function main() {
   sh("python3", [path.join(ROOT, "tools/sfx.py"), pub, String(Math.ceil(total + 2))]);
   const sfx: Timeline["sfx"] = []; // cues live in src/short/storyboard.ts
   let music: Timeline["music"] = null;
-  if (spec.music?.file) {
+  if (spec.music?.file && fs.existsSync(path.resolve(epDir, spec.music.file))) {
     const src = path.resolve(epDir, spec.music.file);
     let ext = path.extname(src);
     const rp = spec.music.repeat as { from: number; to: number; times?: number } | undefined;
@@ -120,7 +123,9 @@ async function main() {
       sh("ffmpeg", ["-y", "-loglevel", "error", "-i", src, "-filter_complex", parts.join(";"), "-map", `[${last}]`, path.join(pub, `music${ext}`)]);
       console.log(`music: bars ${rp.from}-${rp.to}s played ${n + 1} times (+${((rp.to - rp.from) * n).toFixed(1)}s)`);
     } else fs.copyFileSync(src, path.join(pub, `music${ext}`));
-    music = { src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20), duck: Math.pow(10, (spec.music.duck_db ?? -8) / 20), start: spec.music.start ?? 0, pre: spec.music.pre_roll_db == null ? undefined : Math.pow(10, spec.music.pre_roll_db / 20) };
+    // under water the track plays through a muffled copy of itself
+    if (spec.music.underwater) sh("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(pub, `music${ext}`), "-af", "lowpass=f=520,lowpass=f=900,aecho=0.8:0.7:90|170:0.35|0.22", "-c:a", "pcm_s16le", path.join(pub, "music-under.wav")]);
+    music = { under: spec.music.underwater ? "music-under.wav" : undefined, src: `music${ext}`, gain: Math.pow(10, (spec.music.gain_db ?? -18) / 20), duck: Math.pow(10, (spec.music.duck_db ?? -8) / 20), start: spec.music.start ?? 0, pre: spec.music.pre_roll_db == null ? undefined : Math.pow(10, spec.music.pre_roll_db / 20) };
   } else {
     music = { src: "pad.wav", gain: Math.pow(10, ((spec.music?.gain_db ?? -20) - 4) / 20) };
   }
@@ -173,8 +178,10 @@ async function main() {
 
   const outDir = path.join(ROOT, "out");
   fs.mkdirSync(outDir, { recursive: true });
+  if (!flag("no-sheet")) {
   const sheet = await renderContactSheet(ROOT, pub, timeline, path.join(outDir, `${epId}-contact.jpg`));
   console.log(`contact sheet: ${sheet}`);
+  }
   if (opt("frames")) {
     const at = opt("frames")!.split(",").map(Number);
     const files = await renderStills(ROOT, pub, timeline, at, path.join(outDir, `${epId}-frames`));

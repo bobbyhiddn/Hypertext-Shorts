@@ -1,13 +1,13 @@
 """Makes the sound effects and the placeholder music pad, deterministically.
 
 Usage: python3 tools/sfx.py <out_dir> <music_seconds>
-Writes pop.wav, crush.wav, whoosh.wav, sting.wav and pad.wav (44.1 kHz).
+Writes pop, crush, whoosh, sting, splash, boom, off, rise and pad.wav (44.1 kHz).
 """
 import sys
+import wave
 from pathlib import Path
 
 import numpy as np
-import scipy.io.wavfile as wav
 
 SR = 44100
 rng = np.random.default_rng(1009)
@@ -15,7 +15,11 @@ rng = np.random.default_rng(1009)
 
 def write(path, x):
     x = x / max(1e-9, np.max(np.abs(x))) * 0.9
-    wav.write(path, SR, (x * 32767).astype(np.int16))
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(SR)
+        f.writeframes((x * 32767).astype("<i2").tobytes())
 
 
 def env(n, attack, release):
@@ -65,6 +69,45 @@ def sting():
     return x * env(n, 0.01, 0.5)
 
 
+def splash():
+    n = int(SR * 1.8)
+    t = np.arange(n) / SR
+    f = np.fft.rfft(rng.normal(0, 1, n))
+    k = np.fft.rfftfreq(n, 1 / SR)
+    hiss = np.fft.irfft(f * (k > 300) * (k < 9000) / np.sqrt(np.maximum(k, 60)), n)
+    body = np.fft.irfft(f * (k > 50) * (k < 900) / np.sqrt(np.maximum(k, 60)), n)
+    hiss, body = hiss / np.abs(hiss).max(), body / np.abs(body).max()
+    return hiss * np.clip(t / 0.02, 0, 1) * np.exp(-t / 0.42) + body * np.clip(t / 0.01, 0, 1) * np.exp(-t / 0.7)
+
+
+def boom():
+    t = np.arange(int(SR * 2.6)) / SR
+    x = np.sin(2 * np.pi * (36 * t + 16 * (1 - np.exp(-3.5 * t)))) * np.exp(-t * 1.5)
+    return x * np.clip(t / 0.006, 0, 1)
+
+
+def off():
+    """A neon sign losing its power: a buzz that stutters and falls."""
+    t = np.arange(int(SR * 0.95)) / SR
+    x = np.sign(np.sin(2 * np.pi * (120 * t - 45 * t ** 2))) * 0.5 + np.sin(2 * np.pi * 60 * t)
+    gate = np.where(np.sin(t * 47) + np.sin(t * 83) > 0.2, 1.0, 0.15)
+    y = np.convolve(x * gate, np.ones(24) / 24, mode="same")
+    return y * np.exp(-t * 2.6)
+
+
+def rise():
+    """A long climb: noise and a chord that open up toward the surface."""
+    n = int(SR * 3.6)
+    t = np.arange(n) / SR
+    u = t / t[-1]
+    x = sum(np.sin(2 * np.pi * f * (t + 0.12 * t * u ** 2)) for f in (110.0, 164.81, 220.0, 329.63)) * 0.25
+    lp, noise, out = 0.0, rng.normal(0, 1, n), np.zeros(n)
+    for i in range(n):
+        lp += (0.01 + 0.45 * u[i] ** 3) * (noise[i] - lp)
+        out[i] = lp
+    return (x * u ** 1.6 + out * u ** 2 * 1.2) * np.clip((t[-1] - t) / 0.05, 0, 1)
+
+
 def pad(seconds):
     n = int(SR * seconds)
     t = np.arange(n) / SR
@@ -105,6 +148,8 @@ def main():
     write(out / "crush.wav", crush())
     write(out / "whoosh.wav", whoosh())
     write(out / "sting.wav", sting())
+    for f in (splash, boom, off, rise):
+        write(out / f"{f.__name__}.wav", f())
     write(out / "pad.wav", pad(float(sys.argv[2])))
 
 
