@@ -9,6 +9,12 @@ Read `docs/GUIDE.md` first. It holds the series rules in the creator's words; th
 order of work. If the two ever differ, the guide wins. Then read `docs/VOICE.md`: every script is
 written in the creator's own voice, by its rules.
 
+## 0. Check the model first
+
+"We need to run our video generation through an opus 5.6 led process since it's much better at
+videos." Before any storyboard, direction, scene code or frame review, check that this session runs
+on Opus 5.6. If it doesn't, stop, say which model it is, and make nothing.
+
 ## 1. Script (`episodes/<id>/spec.yaml`, `script:`)
 
 - Fill the segments of the format in order (`formats/short.yaml` for Shorts). The cold open is always one
@@ -30,6 +36,9 @@ written in the creator's own voice, by its rules.
 Write `docs/storyboard-<id>.md`: the shot list with camera moves, one illustration per spoken idea
 with its prompt and the words it lands on, and the music plan. "Not a PowerPoint": continuous
 camera through hyperspace, kinetic type, every shot motivated by the words.
+Test every shot against the creator's direction: "I want to improve it throughout to be more
+synthwave and less PowerPoint plus." If a frame could be a slide (flat type on an empty dark ground,
+a framed picture under the words, a boxed quote), redesign it as a place the camera moves through.
 Then build the episode's world in `src/short/<word>.tsx` (stations, camera keys, gates, sound
 cues, sky) and register it in `src/short/worlds.tsx`; `src/short/chance.tsx` is a full example.
 Key every time with `at()` on the script's words as the spec spells them.

@@ -62,6 +62,12 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 
 ## Picture
 
+- "More synthwave and less PowerPoint plus", throughout: "I want to improve it throughout to be more
+  synthwave and less PowerPoint plus." This is the test for every shot from episode 004 on. A shot
+  fails it when it could be a slide: flat type centred on an empty dark ground, a framed picture
+  sitting under the words, a boxed quote, a title in the corner. Give the shot a place instead:
+  neon light, a horizon or walls that move past, type that stands in that place as a solid object,
+  and an illustration that belongs to the scene. The rules below still hold.
 - "Not a PowerPoint": every episode is storyboarded shot by shot before anything renders
   (`docs/storyboard-<id>.md` with key frames), with a continuous camera through hyperspace and
   kinetic type.
@@ -121,6 +127,10 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 
 ## Making things
 
+- Opus 5.6 leads the video work: "We need to run our video generation through an opus 5.6 led
+  process since it's much better at videos." Storyboard, direction, scene code and frame review are
+  done in a session running on Opus 5.6. Check the session's model before starting; if it is
+  another model, stop and say so, and make nothing.
 - Rendering is never a blind timeline: every render reports its stage, percent and projected
   finish to a progress file, and anyone can check it with `npm run progress -- <id>`.
 - Check layout with a fast draft render (`--draft`, or `--range` for a stretch) before spending a
