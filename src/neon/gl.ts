@@ -65,6 +65,8 @@ export type Air = {
   day?: number; sunY?: number; dim?: number; swell?: number; shaft?: number; below?: number;
   light?: [number, number, number, number]; peak?: [number, number, number, number]; ripples?: [number, number, number, number][];
   open?: [number, number, number]; walls?: boolean; dust?: number; ca?: number; smear?: number; flash?: number; flashCol?: V3; fade?: number;
+  /** 0 to 1: keep pictures and letters out of the caption area; and whether a caption is showing (the water behind it goes calm). */
+  shelf?: number; caption?: number;
 };
 export type Tex = { tex: WebGLTexture; w: number; h: number; asp: number };
 type Prog = { p: WebGLProgram; u: (n: string) => WebGLUniformLocation | null };
@@ -184,7 +186,7 @@ export class Neon {
   private common(p: Prog) {
     const a = this.air, c = a.cam;
     this.f(p, { uT: a.t, uBeat: a.beat, uCam: [c.x, c.y, c.z], uUnder: this.under ? 1 : 0, uDay: a.day ?? 0, uSunY: a.sunY ?? 0.055, uDim: a.dim ?? 0, uSwell: a.swell ?? 1, uShaft: a.shaft ?? 0, uBelow: a.below ?? 0, uDeep: a.deep,
-      uLight: a.light ?? [0, 0, 1, 0], uPeak: a.peak ?? [0, 0, 1, 0], clipY: this.pass === "mirror" ? 1 : 0 });
+      uLight: a.light ?? [0, 0, 1, 0], uPeak: a.peak ?? [0, 0, 1, 0], uCap: this.pass === "mirror" ? [0, this.H, 0, 0] : [a.shelf ?? 0, this.H, a.caption ?? 0, 0], clipY: this.pass === "mirror" ? 1 : 0 });
     const r = p.u("uRip[0]"); if (r) { const v = new Float32Array(16).fill(-99); (a.ripples ?? []).slice(-4).forEach((x, i) => v.set(x, i * 4)); for (let i = (a.ripples ?? []).length; i < 4; i++) v.set([0, 0, 1e6, 0], i * 4); this.gl.uniform4fv(r, v); }
     this.gl.uniformMatrix4fv(p.u("VP"), false, this.VP);
   }

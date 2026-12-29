@@ -75,7 +75,9 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   upright line at the left with a lamp per illustration; section titles are signs in the scene.
 - YouTube lays its own title and buttons over the bottom of a Short (roughly the last 290 to 380 pixels)
   and a button column at the lower right. Neon episodes keep letters and illustrations above y 1250 and
-  captions between 1300 and 1500.
+  captions between 1300 and 1500. The renderer enforces it: `shelf` fades pictures and letters out at the caption
+  area's edge, and `caption` calms the water's reflections behind the words while one is showing. Move things in
+  and out from above or behind, never up through the caption.
 - "Not a PowerPoint": every episode is storyboarded shot by shot before anything renders
   (`docs/storyboard-<id>.md` with key frames), with a continuous camera through hyperspace and
   kinetic type.

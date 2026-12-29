@@ -176,6 +176,7 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
       ...(t > breach && t < S("gm1") ? [[0, 30, breach, 2.2]] : []),
       ...(t > S("gm1") ? [[0, -95, T("gm1", /^rest$/) + 1.1, 1.4]] : []),
     ] as [number, number, number, number][],
+    shelf: smooth(t, b.w0, b.w1), caption: Math.max(0, ...tl.segments.flatMap((s) => s.lines).filter((l) => !l.quote).map((l) => win(l.start - 0.4, l.end + 0.5, 0.35, 0.35))),
     smear: Math.min(1.25, Math.max(0, (speed - 26) / 62)) * (t < b.w0 || t > b.w1 + 0.3 ? 1 : 0.9),
     flash: 0.9 * Math.exp(-Math.abs(t - b.w1) * 8) + 0.95 * Math.exp(-Math.abs(t - plunge) * 9) + 1.0 * Math.exp(-Math.abs(t - breach) * 7) + 0.5 * win(T("he2", /kills/) - 0.03, T("he2", /kills/) + 0.3, 0.03, 0.27),
     flashCol: t > breach - 0.6 && t < breach + 1 ? [1, 0.86, 0.66] : [0.55, 0.95, 1], fade: smooth(t, 0, 0.7) * (1 - smooth(t, tl.duration - 0.45, tl.duration)),
@@ -304,7 +305,7 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         const te = T("he1", /tehom/); sign("t1", [mono("TEHOM · GENESIS 1:2", CYAN, 34)], ride(spot(te + 1.3, 540, 860, 24), te + 1.3, 0.55), wide(te, 760, 24), win(te + 0.4, T("he1", /came/), 0.35, 0.4), { gain: 1.4 });
         holo("fountains", T("he1", /flood/) - 0.1, T("he2", /that/), spot(T("he1", /flood/) + 1.7, 540, 800, 32), wide(E("he1"), 1080, 32), { rx: -7 });
         // Tiamat's footnote, and the stroke that kills her
-        const ti = T("he2", /tiamat/), kill = T("he2", /kills/); sign("fn2", [mono(footnote(tl, "he2"), "#efe4ff", 34)], ride(spot(ti + 2.6, 540, 1130, 15), ti + 2.6, 0.94), wide(ti, 760, 15), win(ti + 1.2, E("he2") + 0.2));
+        const ti = T("he2", /tiamat/), kill = T("he2", /kills/); sign("fn2", [mono(footnote(tl, "he2"), "#efe4ff", 34)], ride(spot(ti + 2.6, 540, 1130, 15), ti + 2.6, 0.94), wide(ti, 760, 15), win(ti + 1.7, E("he2") + 0.2));
         const ks = t - kill; if (ks > -0.05 && ks < 0.6) { const q0 = spot(kill, 980, 420, 24), q1 = spot(kill, 100, 1180, 24), k = easeOut(ks / 0.18), e: V3 = [lerp(q0[0], q1[0], k), lerp(q0[1], q1[1], k), q0[2]], a = 1 - sat(ks / 0.6); n.tris([q0[0], q0[1], q0[2], q0[0] + 0.25, q0[1] + 0.25, q0[2], ...e, q0[0], q0[1], q0[2], ...e, e[0] - 0.12, e[1] - 0.12, e[2]], [4 * a, 3.4 * a, 2.6 * a]); }
         const hv = T("he3", /hovers/); tag("t3", "MERACHEFET · HOVERING", E("he3"), 800, 26, hv + 0.3, T("he4", /second/), GOLD);
         const sp = T("he3", /speaks/), sq = spot(sp + 0.3, 540, 420, 40); n.glow([sq[0], sq[1] + 6, sq[2]], 26 * easeOut((t - sp + 0.1) / 0.8), [1, 0.92, 0.75], win(sp - 0.1, sp + 2, 0.2, 1.6) * 0.4);
@@ -346,12 +347,12 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
     for (let i = N - 1; i >= 0; i--) {
       const lit = i < 3 ? smooth(t, look + i * 0.16, look + i * 0.16 + 0.3) : 0; let pos: V3 = [0, 3.4 + i * 2.7 - (1 - rise) * 44, Z], ry = i * 33 + t * 11, h = H, rz = 0, amt = 0.8 + 0.3 * lit;
       if (i < 3) { const k = easeIO((t - keep - i * 0.14) / 0.9), hand: V3 = [(i - 1) * 6.6, 9.4 + 0.3 * Math.sin(t * 1.7 + i), Z + 22]; pos = [lerp(pos[0], hand[0], k), lerp(pos[1], hand[1], k), lerp(pos[2], hand[2], k)]; ry = lerp(((ry + 180) % 360) - 180, (i - 1) * -9, k); h = lerp(H, 8.4, k);
-        if (i === 1) { const s = easeIn((t - rest) / 1.5); pos = [pos[0], pos[1] - s * 17, pos[2] - 1]; rz = s * 10; } else { pos = [pos[0] * (1 + fly * 0.12), pos[1] - fly * 2.2, pos[2] - fly * 3]; } }
+        if (i === 1) { const s = easeIn((t - rest) / 1.5); pos = [pos[0], pos[1] - s * 17, pos[2] - 1 - s * 26]; rz = s * 10; } else { pos = [pos[0] * (1 + fly * 0.12), pos[1] - fly * 2.2, pos[2] - fly * 3]; } }
       if (pos[1] < -6) continue; n.card(tex.back, pos, h, { ry, rz, amt, lit: Math.max(lit, 0.28), cE: lit > 0.3 ? GO : MG });
     }
     if (tex.face) {
-      if (show > 0.01) n.card(tex.face, [0, 9.6 - (1 - show) * 17, Z + 25], 15, { ry: (1 - show) * 60 + 3 * Math.sin(t), lit: 0.35, amt: 1.0 });
-      if (fly > 0.001) n.card(tex.face, [0, 8.2 - (1 - fly) * 18, Z + 27], 10.9, { ry: (1 - fly) * -70 + 3 * Math.sin(t * 0.9), lit: 0.4, cE: CY, amt: 1.0 });
+      if (show > 0.01) n.card(tex.face, [0, lerp(21, 9.6, show), lerp(Z, Z + 25, show)], lerp(5, 15, show), { ry: (1 - show) * 170 + 3 * Math.sin(t), lit: 0.35, amt: 1.0 });
+      if (fly > 0.001) n.card(tex.face, [0, lerp(21, 8.2, fly), lerp(Z, Z + 27, fly)], lerp(5, 10.9, fly), { ry: (1 - fly) * -170 + 3 * Math.sin(t * 0.9), lit: 0.4, cE: CY, amt: 1.0 });
     }
   };
 

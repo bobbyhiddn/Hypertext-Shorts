@@ -20,6 +20,12 @@ float wave(vec2 p){float t=uT; float w=uSwell*(.55*sin(p.x*.22+t*.9)+.42*sin(p.y
 /** Shared by everything that needs the colour of the air or the water. */
 const ATMOS = NOISE + `
 uniform float uDay,uUnder,uBeat,uSunY,uDim,uShaft,uBelow,uDeep; uniform vec3 uCam; uniform vec4 uLight; uniform vec4 uRip[4];
+// The part of the frame kept for captions (y 1300 to 1500 of 1920). uCap: how firmly things stay out of it,
+// canvas height, whether a caption is showing. shelf() is 1 below its edge, still() is the calm patch behind the words.
+uniform vec4 uCap;
+float shelf(){ return uCap.x*smoothstep(.640,.672,1.-gl_FragCoord.y/uCap.y); }
+float still(){ float y=1.-gl_FragCoord.y/uCap.y; return uCap.z*smoothstep(.635,.680,y)*(1.-smoothstep(.80,.93,y)); }
+bool gone(){ return h2(floor(gl_FragCoord.xy/uCap.y*960.))<shelf()*1.01; }
 vec3 sky(vec3 d){
   float y=max(d.y,0.);
   vec3 a=mix(vec3(1.,.16,.46),vec3(1.,.55,.30),uDay);
@@ -91,7 +97,7 @@ void main(){
   float on=mix(1.,.10,uDim); vec2 lq=wp.xz-uLight.xy; float li=uLight.w*exp(-dot(lq,lq)/(uLight.z*uLight.z));
   if(uUnder<.5){
     vec2 suv=gl_FragCoord.xy/res; suv+=n.xz*vec2(.10,.16)*smoothstep(2.,30.,d);
-    vec3 rf=texture(refl,clamp(suv,.002,.998)).rgb; float fr=mix(.30,1.,pow(1.-max(dot(-dir,n),0.),3.));
+    vec3 rf=texture(refl,clamp(suv,.002,.998)).rgb*(1.-.9*still()); on*=1.-.45*still(); float fr=mix(.30,1.,pow(1.-max(dot(-dir,n),0.),3.));
     float cliff=smoothstep(1.2,4.,wp.y); vec3 c=vec3(.012,.006,.05)+rf*fr*.82*(1.-cliff);
     c+=gc*(g*1.15+hot)*(.55+.9*ring+.25*uBeat+1.2*cliff)*exp(-d*.010)*on;
     c+=vec3(.55,.95,1.)*rip*(1.6*g+.35);
@@ -125,7 +131,7 @@ void main(){ vec3 n=normalize(cross(dFdx(wp),dFdy(wp))), v=wp-uCam; if(dot(n,v)>
   // solid letters: a stack of slices; slice 0 is a chrome face with a lit edge
   letter: [MODEL, H + ATMOS + `
 in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float layer,amt,draw,chrome,clipY; uniform vec3 cA,cB,cE;
-void main(){ vec4 s=texture(tx,uv); if(clipY>.5&&wp.y<-.8)discard; if(s.r<.5||uv.x>draw)discard; vec3 c; float v=uv.y;
+void main(){ vec4 s=texture(tx,uv); if(clipY>.5&&wp.y<-.8)discard; if(s.r<.5||uv.x>draw||gone())discard; vec3 c; float v=uv.y;
   if(layer<.001){ float hz=.48+.05*sin(uv.x*9.+uT*.7);
     vec3 top=mix(vec3(1.,.95,1.),cA,smoothstep(.95,hz,v)), bot=mix(cB*1.25,vec3(.10,.02,.22),smoothstep(.05,hz,v));
     c=mix(cA*.42,v>hz?top:bot,chrome); float sw=exp(-pow((uv.x+uv.y*.35-mod(uT*.42,2.2)+.3)*9.,2.)); c+=sw*.8*chrome; c=mix(c,cE*2.6,s.g);
@@ -141,17 +147,17 @@ void main(){ if(clipY>.5&&wp.y<0.)discard; vec3 s=texture(tx,vec2(uv.x,1.-uv.y))
   float y=1.-uv.y, on=smoothstep(reveal+.02,reveal-.10,y+.05*n2(uv*30.)), edge=exp(-pow((y-reveal)*26.,2.));
   vec3 c=pow(s,vec3(.95))*k*1.25*(.86+.14*sin(uv.y*900.))*on+edge*vec3(.3,1.,1.)*.45*e*step(slice,.5);
   float dark=e*smoothstep(.0,.9,on)*step(slice,.5)*.72*min(amt,1.); // quiet the scene behind it so the cuts read
-  o=vec4(c*e*amt*exp(-length(wp-uCam)*.006),dark);}`],
+  o=vec4(c*e*amt*exp(-length(wp-uCam)*.006),dark)*(1.-shelf());}`],
 
   // written light: verses, quotes and signs, typed in place (premultiplied canvas)
   text: [MODEL, H + ATMOS + `
 in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float amt,gain,clipY;
-void main(){ if(clipY>.5&&wp.y<0.)discard; vec4 s=texture(tx,vec2(uv.x,1.-uv.y)); float f=amt*exp(-length(wp-uCam)*(uUnder>.5?.004:.001)); o=vec4(s.rgb*gain*f,s.a*f);}`],
+void main(){ if(clipY>.5&&wp.y<0.)discard; vec4 s=texture(tx,vec2(uv.x,1.-uv.y)); float f=amt*exp(-length(wp-uCam)*(uUnder>.5?.004:.001)); o=vec4(s.rgb*gain*f,s.a*f)*(1.-shelf());}`],
 
   // a real card, front or back
   card: [MODEL, H + ATMOS + `
 in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float amt,lit,clipY; uniform vec3 cE;
-void main(){ if(clipY>.5&&wp.y<0.)discard; vec2 a=abs(uv-.5); vec2 q=max(a-vec2(.5-.045,.5-.030),0.)/vec2(.045,.030); float r=length(q); if(r>1.)discard;
+void main(){ if(clipY>.5&&wp.y<0.)discard; vec2 a=abs(uv-.5); vec2 q=max(a-vec2(.5-.045,.5-.030),0.)/vec2(.045,.030); float r=length(q); if(r>1.||gone())discard;
   vec3 s=pow(texture(tx,vec2(uv.x,1.-uv.y)).rgb,vec3(1.25)); float ed=max(smoothstep(.482,.5,a.x),smoothstep(.488,.5,a.y));
   o=vec4(fogit((s*amt+cE*ed*lit*2.2+cE*lit*.10),wp),1.);}`],
 
@@ -183,7 +189,7 @@ void main(){ float u=p.x*.5+.5; vec3 a=c(u), T=normalize(c(u+.004)-c(u-.004)), N
  float r=1.75*smoothstep(-.02,.10,u)*(1.-smoothstep(.45,1.,u)*.93)+.03; nn=N*cos(th)+B*sin(th); wp=a+nn*r; q=vec2(u*64.,(p.y*.5+.5)*10.); gl_Position=VP*vec4(wp,1.);}`,
   H + ATMOS + `
 in vec2 q; in vec3 wp; in vec3 nn; out vec4 o; uniform float amt,grow;
-void main(){ if(q.x/64.>grow)discard; vec3 v=normalize(uCam-wp); float f=pow(1.-max(dot(v,normalize(nn)),0.),2.);
+void main(){ if(q.x/64.>grow||gone())discard; vec3 v=normalize(uCam-wp); float f=pow(1.-max(dot(v,normalize(nn)),0.),2.);
  vec2 s=vec2(q.x,q.y+.5*mod(floor(q.x),2.)); vec2 w=fract(s)-vec2(0.,.5); float sc=length(vec2(w.x*.9,w.y*1.5)); float e=smoothstep(.10,.02,abs(sc-.70));
  float tip=exp(-pow((q.x/64.-grow)*40.,2.)); vec3 c=vec3(.012,.03,.10)+(vec3(1.,.10,.62)*f*1.5+e*mix(vec3(.15,1.6,1.35),vec3(2.4,1.5,.45),step(.72,fract(q.y*.1+.12)))*(1.5+.7*uBeat)+tip*vec3(2.))*amt; o=vec4(mix(fogit(c,wp),c,.45*amt),1.);}`],
 
@@ -202,11 +208,11 @@ void main(){ vec2 s=vec2(q.x+.5*mod(floor(q.y),2.),q.y); float g=max(gl(s.x,.025
 in vec2 p; uniform mat4 VP; uniform vec3 org; uniform float haul; out vec2 q; out vec3 wp;
 void main(){ q=p; float r=length(p); float sag=(1.-r*r*.55); vec3 l=vec3(p.x*7.*(1.-.35*haul),-sag*8.*(.7+.5*haul)+.5*sin(p.x*5.+uT*1.3)*(1.-r),p.y*7.*(1.-.35*haul)); wp=org+l; gl_Position=VP*vec4(wp,1.);}`,
   H + ATMOS + `
-in vec2 q; in vec3 wp; out vec4 o; uniform float amt; void main(){ if(length(q)>1.)discard; vec2 s=vec2(q.x+q.y,q.x-q.y)*7.; float g=max(gl(s.x,.06),gl(s.y,.06)); float rim=smoothstep(.95,.985,length(q));
+in vec2 q; in vec3 wp; out vec4 o; uniform float amt; void main(){ if(length(q)>1.||gone())discard; vec2 s=vec2(q.x+q.y,q.x-q.y)*7.; float g=max(gl(s.x,.06),gl(s.y,.06)); float rim=smoothstep(.95,.985,length(q));
  vec2 id=floor(s); float fish=step(.62,h2(id+2.))*exp(-dot(fract(s)-.5,fract(s)-.5)*26.)*(.6+.4*sin(uT*5.+h2(id)*30.));
  o=vec4((vec3(1.,.80,.42)*(g*.8+rim*1.5)+vec3(.55,.95,1.)*fish*1.7)*amt*exp(-length(wp-uCam)*.012),0.);}`],
 
-  line: [H + "in vec3 p; uniform mat4 VP; out vec3 wp; void main(){wp=p; gl_Position=VP*vec4(p,1.);}", H + ATMOS + "in vec3 wp; out vec4 o; uniform vec3 col; void main(){o=vec4(fogit(col,wp)*step(.001,col.r+col.g),0.);}"],
+  line: [H + "in vec3 p; uniform mat4 VP; out vec3 wp; void main(){wp=p; gl_Position=VP*vec4(p,1.);}", H + ATMOS + "in vec3 wp; out vec4 o; uniform vec3 col; void main(){o=vec4(fogit(col,wp)*step(.001,col.r+col.g)*(1.-.8*still()),0.);}"],
 
   down: [FULL, H + "in vec2 uv; out vec4 o; uniform sampler2D s; uniform float thr; uniform vec2 px; void main(){vec3 c=vec3(0.);for(int i=-1;i<=1;i+=2)for(int j=-1;j<=1;j+=2)c+=texture(s,uv+px*vec2(float(i),float(j))*.5).rgb*.25; float l=max(c.r,max(c.g,c.b)); c*=smoothstep(thr,thr+.7,l); o=vec4(min(c,vec3(6.)),1.);}"],
   blur: [FULL, H + "in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 d; void main(){vec3 c=texture(s,uv).rgb*.227; c+=(texture(s,uv+d*1.385).rgb+texture(s,uv-d*1.385).rgb)*.316; c+=(texture(s,uv+d*3.231).rgb+texture(s,uv-d*3.231).rgb)*.0703; o=vec4(c,1.);}"],
