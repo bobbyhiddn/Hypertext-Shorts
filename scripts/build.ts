@@ -163,7 +163,7 @@ async function main() {
     if (!fs.existsSync(src)) { console.warn(`art: no ${art}.jpg yet, skipping (npm run art -- ${epId})`); continue; }
     fs.mkdirSync(path.join(pub, "art"), { recursive: true });
     fs.copyFileSync(src, path.join(pub, "art", `${art}.jpg`));
-    plates.push({ id: pl.id, src: `art/${art}.jpg`, line: pl.line, from: pl.from, until: pl.until, place: pl.place ?? "upper", caption: pl.caption, echo: pl.art });
+    plates.push({ id: pl.id, src: `art/${art}.jpg`, line: pl.line, from: pl.from, until: pl.until, place: pl.place ?? "upper", caption: pl.caption, echo: pl.art, focus: pl.focus });
   }
 
   const timeline: Timeline = {

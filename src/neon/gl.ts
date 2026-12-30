@@ -247,7 +247,7 @@ export class Neon {
     });
     { const [, b] = this.bl[0]; gl.bindFramebuffer(gl.FRAMEBUFFER, b.fb); gl.viewport(0, 0, b.w, b.h); const p = this.use("glowsum"); this.bl.forEach(([a], i) => this.bind(p, `b${i}`, a.tex, i)); this.run("full"); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.W, this.H); const p = this.use("comp"); this.bind(p, "s", this.hdr.tex, 0); this.bind(p, "g", this.bl[0][1].tex, 1);
-    const sm = air.smear ?? 0; this.f(p, { uT: air.t, ca: air.ca ?? 0.0035 + 0.012 * sm, smear: sm, flash: air.flash ?? 0, flashCol: air.flashCol ?? [0.55, 0.95, 1], fade: air.fade ?? 1 }); this.run("full"); gl.activeTexture(gl.TEXTURE0); gl.finish();
+    const sm = air.smear ?? 0; this.f(p, { uT: air.t, calm: 0.5 * (air.caption ?? 0), ca: air.ca ?? 0.0035 + 0.012 * sm, smear: sm, flash: air.flash ?? 0, flashCol: air.flashCol ?? [0.55, 0.95, 1], fade: air.fade ?? 1 }); this.run("full"); gl.activeTexture(gl.TEXTURE0); gl.finish();
   }
 }
 type Target = { tex: WebGLTexture; fb: WebGLFramebuffer; w: number; h: number };

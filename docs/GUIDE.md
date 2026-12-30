@@ -78,6 +78,11 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   captions between 1300 and 1500. The renderer enforces it: `shelf` fades pictures and letters out at the caption
   area's edge, and `caption` calms the water's reflections behind the words while one is showing. Move things in
   and out from above or behind, never up through the caption.
+- Illustrations in a neon episode are prompted "on solid near-black indigo ... fading into plain dark on every
+  side"; the renderer takes the paper colour out so only the lit lines show, and rounds off the edges. Use
+  `focus: [left, top, right, bottom]` on a plate to show the part that matters, large.
+- Line the music's biggest moment up with the picture's: find it in the track, then set `music.start` so it lands
+  on the word (004: the track goes silent, then returns as the camera breaks the surface).
 - "Not a PowerPoint": every episode is storyboarded shot by shot before anything renders
   (`docs/storyboard-<id>.md` with key frames), with a continuous camera through hyperspace and
   kinetic type.

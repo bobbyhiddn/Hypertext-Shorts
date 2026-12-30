@@ -84,4 +84,5 @@ export type Plate = {
   until?: string; // "line" or "line:word": hidden as that starts; default the end of `line`
   place: "upper" | "backdrop";
   caption?: string;
+  focus?: [number, number, number, number]; // neon episodes: the part of the picture to show, as left, top, right, bottom from 0 to 1 (past the edge adds dark)
 };

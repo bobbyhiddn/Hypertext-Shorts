@@ -63,19 +63,23 @@ music:
   file: music/deep-bed.mp3
   gain_db: -3
   duck_db: -6
-  start: warp
+  # The track falls silent and comes back at 118.735 s. Starting it at 18.585 puts that return on the word "out",
+  # where the camera breaks the surface (137.32 s in this take). A new take needs a new start.
+  start: 18.585
+  repeat: { from: 126.32, to: 131.37 }   # two bars of the return, once more, so the ending lands with the last line
   pre_roll_db: -14
   underwater: true
   model: eleven_music_v2_5 (ElevenLabs)
-  duration_s: 170
+  duration_s: 150
   instrumental: true
   prompt: >-
     Instrumental atmospheric synthwave at 95 bpm in a minor key: warm analog pads, a pulsing arpeggiated
     bassline, soft gated drums, a mellow detuned saw lead and long cathedral reverb, contemplative but driving,
-    mysterious and restrained, no vocals, no choir. It opens wide and calm like a night sea, then sinks into a
-    darker, sparser middle where the bass leads and the drums thin out, slowly gathers again, and from about 120
-    seconds rises into a reverent, luminous climax as if breaking the surface at sunrise, never a drop, never
-    euphoric, anthemic or uplifting pop. It settles into a quiet resolved ending in the last ten seconds.
+    mysterious and restrained, no vocals, no choir. It opens wide and calm like a night sea. At about 27 seconds
+    it sinks into a darker, sparser middle where the bass leads and the drums thin out, then slowly gathers
+    again. From about 105 seconds it rises, and at about 117 seconds it opens into a reverent, luminous climax,
+    as if breaking the surface at sunrise, never a drop, never euphoric, anthemic or uplifting pop. It settles
+    into a quiet resolved ending in the last ten seconds.
 
 illustrations:
   model: flux-2-pro        # Black Forest Labs, Germany; through the ElevenLabs connector, 1 take each
@@ -92,6 +96,7 @@ illustrations:
         A first-century fisherman pulling the oars of a small wooden boat on a calm lake before dawn, heavy nets
         piled in the stern, seen from the side, wide water around him.
     - id: fountains
+      focus: [0.08, -0.08, 0.92, 1.0]
       line: he1
       from: flood
       until: he2
@@ -100,6 +105,7 @@ illustrations:
         Great jets of water bursting upward through cracks in the sea floor, rock splitting apart, seen from the
         side under water, enormous and violent.
     - id: well
+      focus: [0.19, -0.06, 0.81, 1.06]
       line: he4
       from: well
       until: "he4:god"
@@ -108,6 +114,7 @@ illustrations:
         Looking straight down a round stone well, a wet rope dropping away to a small bright coin of light on the
         water far below.
     - id: oldman
+      focus: [0.2, -0.05, 0.8, 1.12]
       line: he5
       until: he5
       caption: "Psalm 71 · old age and gray hairs"
@@ -115,6 +122,7 @@ illustrations:
         An old man with a long white beard kneeling at the bottom of a deep rocky pit, his face and hands lifted
         toward a thin shaft of light far above him.
     - id: lake
+      focus: [0.2, 0.04, 0.79, 0.945]
       line: gr3
       from: lake
       until: gr3
@@ -123,6 +131,7 @@ illustrations:
         A steep rocky bank dropping into a dark lake at night, wind tearing the water, a low moon, no people and
         no animals.
     - id: tomb
+      focus: [0, -0.06, 1, 1.06]
       line: gr5
       until: "gr5:god"
       caption: "Romans 10:7 · up from the dead"

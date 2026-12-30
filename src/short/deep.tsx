@@ -168,7 +168,7 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
     dim: t < S("intro") ? 0.62 * (1 - smooth(t, E("ask") - 0.3, E("verse"))) : Math.max(smooth(t, b.dark, E("en4")) * 0.72 * (1 - smooth(t, plunge, plunge + 0.8)), 0),
     light: [lx, 128, 13, 1.05 * win(spirit - 0.5, S("verse") + 0.7, 0.9, 0.8)],
     peak: [2.5, -12, 11, 17 * steep],
-    shaft: win(T("he3", /spirit/) - 0.2, T("he4", /amoq/), 1.4, 1) * 0.3 + win(T("he5", /old/), E("he5") + 0.4, 0.8, 0.8) * 0.16 + smooth(t, T("gr6", /anago/), T("gr6", /sends/)) * 0.5 * (t < breach ? 1 : 0),
+    shaft: win(T("he3", /spirit/) - 0.2, T("he4", /amoq/), 1.4, 1) * 0.3 + win(T("he5", /prays/), E("he5"), 0.9, 0.8) * -0.32 + smooth(t, T("gr6", /anago/), T("gr6", /sends/)) * 0.5 * (t < breach ? 1 : 0),
     below, dust: t > E("gr5") && t < breach ? -4 : 1,
     open: t < S("he5") ? [-212, 13, 52] : t < S("gr2") ? [-300, 3, 30] : [-500, 4, 60],
     ripples: [
@@ -238,7 +238,7 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         const fl = t < off ? 1 : t < off + 0.75 ? (Math.sin(t * 47) + Math.sin(t * 83) > 0.2 ? 0.85 : 0.08) * (1 - (t - off) / 0.9) : 0, cut = smooth(t, T("he2", /kills/), T("he2", /kills/) + 0.12) * 0.35 * (1 - smooth(t, T("he2", /kills/) + 0.12, T("he2", /kills/) + 0.7));
         const drop = easeIn((t - off - 0.7) / 1.5), sq = spot(tia + 1.6, 540, 900, 46); // dead, it sinks out of sight
         if (drop < 1) n.serpent([sq[0], sq[1] - drop * 75, sq[2]], easeIO((t - S("he2") - 0.2) / 2.8) * 1.05, Math.max(0.02, fl - cut));
-        const tq = spot(tia + 1.8, 540, 1040, 27); if (t > tia - 0.1 && drop < 1) n.letter(g("TIAMAT", "TIAMAT"), [tq[0], tq[1] - drop * 40, tq[2]], 3.0, { rz: -drop * 14, rx: -drop * 40, cA: [1, 0.82, 0.45], cB: [0.1, 0.3, 0.9], cE: fl > 0.3 ? GO : [0.2, 0.15, 0.3], amt: 0.12 + fl * 0.95 * easeOut((t - tia + 0.1) / 0.4), depth: 1, n: 10 });
+        const tq = spot(tia + 1.8, 530, 1000, 27); if (t > tia - 0.1 && drop < 1) n.letter(g("TIAMAT", "TIAMAT"), [tq[0], tq[1] - drop * 40, tq[2]], 2.6, { rz: -drop * 14, rx: -drop * 40, cA: [1, 0.82, 0.45], cB: [0.1, 0.3, 0.9], cE: fl > 0.3 ? GO : [0.2, 0.15, 0.3], amt: 0.12 + fl * 0.95 * easeOut((t - tia + 0.1) / 0.4), depth: 1, n: 10 });
       }
       if (t > T("he3", /hovers/) - 0.3 && t < T("he4", /amoq/) + 0.3) deepWord(["מְ", "רַ", "חֶ", "פֶ", "ת"], "מְרַחֶפֶת", E("he3"), 620, 5.0, 27, { from: T("he3", /hovers/) - 0.25, until: T("he4", /amoq/) + 0.3, cols: [GO, [1, 0.95, 0.8]], gap: 0.12 });
       // the well
@@ -280,9 +280,9 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         sign("verse", [{ ...mono(`${tl.verse.ref} · ${tl.verse.translation}`.toUpperCase()), gap: 14 }, { runs: run(lv, 58, /^deep$/) }], spot(lerp(lv.start, lv.end, 0.75), 540, 560, 50), 27, win(lv.start - 0.2, S("intro") + 0.5, 0.4, 0.6));
         n.glow([lx, 1.5, 128], 9, [0.5, 0.85, 1], (air.light?.[3] ?? 0) * 0.35);
       }
-      const holo = (id: string, a: number, z: number, pos: V3, w: number, o: { ry?: number; rx?: number } = {}) => { const im = tex[`plate:${id}`]; if (!im || t < a || t > z) return; n.holo(im, pos, w, easeIO((t - a) / 1.3) * 1.2, (1 - easeIO((t - z + 0.6) / 0.6)) * 1.35, o); };
+      const holo = (id: string, a: number, z: number, pos: V3, w: number, o: { ry?: number; rx?: number; amt?: number } = {}) => { const im = tex[`plate:${id}`]; if (!im || t < a || t > z) return; n.holo(im, pos, w, easeIO((t - a) / 1.3) * 1.2, (1 - easeIO((t - z + 0.6) / 0.6)) * (o.amt ?? 0.92), o); };
       if (above && t < plunge) {
-        holo("boat", S("verse") + 0.3, S("intro") + 0.7, [0.4, 5.0, 74], 19);
+        holo("boat", S("verse") + 0.3, S("intro") + 0.7, [0.4, 5.6, 74], 24, { amt: 1.5 });
         const d = T("en2", /deop/); sign("deop", [{ runs: [{ text: "dēop", font: ITALIC, px: 96, color: GOLD }] }, mono("OLD ENGLISH", PALE, 28)], [0, 10.6, 2], 22, win(d - 0.15, T("en2", /dive/) + 0.25));
         const wd = T("en2", /wide/), wh = T("en2", /width/); sign("wide", [{ runs: [{ text: "WIDE", font: DISPLAY, px: 76, color: PALE }, { text: "·", font: DISPLAY, px: 60, color: ROSE, on: sat((t - wh) / 0.2) }, { text: "WIDTH", font: DISPLAY, px: 76, color: GOLD, on: sat((t - wh) / 0.2) }] }], [0, 18, 0], 27, win(wd - 0.1, T("en2", /^deep$/, 1) + 0.2));
         const f = T("en3", /false/); sign("steep", [{ runs: [{ text: "FALSE FRIEND", font: DISPLAY, px: 58, color: "#ff8a9a" }], gap: 8 }, { runs: [{ text: "stēap", font: ITALIC, px: 74, color: PALE, on: sat((t - T("en3", /steap/)) / 0.2) }, { text: "=", font: SERIF, px: 60, color: PALE, on: sat((t - T("en3", /high/)) / 0.2) }, { text: "high", font: SERIF, px: 66, color: GOLD, on: sat((t - T("en3", /high/)) / 0.2) }] }], [-4.5, 20.2, -2], 24, win(f - 0.05, E("en3") + 0.35, 0.2, 0.3));
@@ -303,23 +303,23 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         wall("wallH", "HEBREW", S("he1") + 1.0); wall("wallG", "GREEK", S("gr1") + 0.9);
         const tag = (slot: string, s: string, tm: number, sy: number, d: number, a: number, z: number, col = CYAN, w = 760) => sign(slot, [mono(s, col, 34)], ride(spot(tm, 540, sy, d), tm, 0), wide(tm, w, d), win(a, z, 0.35, 0.4), { gain: 1.4 });
         const te = T("he1", /tehom/); sign("t1", [mono("TEHOM · GENESIS 1:2", CYAN, 34)], ride(spot(te + 1.3, 540, 860, 24), te + 1.3, 0.55), wide(te, 760, 24), win(te + 0.4, T("he1", /came/), 0.35, 0.4), { gain: 1.4 });
-        holo("fountains", T("he1", /flood/) - 0.1, T("he2", /that/), spot(T("he1", /flood/) + 1.7, 540, 800, 32), wide(E("he1"), 1080, 32), { rx: -7 });
+        holo("fountains", T("he1", /flood/) - 0.1, T("he2", /that/), ride(spot(T("he1", /flood/) + 1.7, 540, 780, 32), T("he1", /flood/) + 1.7, 0.4), wide(E("he1"), 1080, 32), { rx: -7 });
         // Tiamat's footnote, and the stroke that kills her
         const ti = T("he2", /tiamat/), kill = T("he2", /kills/); sign("fn2", [mono(footnote(tl, "he2"), "#efe4ff", 34)], ride(spot(ti + 2.6, 540, 1130, 15), ti + 2.6, 0.94), wide(ti, 760, 15), win(ti + 1.7, E("he2") + 0.2));
         const ks = t - kill; if (ks > -0.05 && ks < 0.6) { const q0 = spot(kill, 980, 420, 24), q1 = spot(kill, 100, 1180, 24), k = easeOut(ks / 0.18), e: V3 = [lerp(q0[0], q1[0], k), lerp(q0[1], q1[1], k), q0[2]], a = 1 - sat(ks / 0.6); n.tris([q0[0], q0[1], q0[2], q0[0] + 0.25, q0[1] + 0.25, q0[2], ...e, q0[0], q0[1], q0[2], ...e, e[0] - 0.12, e[1] - 0.12, e[2]], [4 * a, 3.4 * a, 2.6 * a]); }
         const hv = T("he3", /hovers/); tag("t3", "MERACHEFET · HOVERING", E("he3"), 800, 26, hv + 0.3, T("he4", /second/), GOLD);
         const sp = T("he3", /speaks/), sq = spot(sp + 0.3, 540, 420, 40); n.glow([sq[0], sq[1] + 6, sq[2]], 26 * easeOut((t - sp + 0.1) / 0.8), [1, 0.92, 0.75], win(sp - 0.1, sp + 2, 0.2, 1.6) * 0.4);
         const am = T("he4", /amoq/); tag("t4", "AMOQ · DEEP, OF A WELL OR A THOUGHT", am + 0.9, 850, 24, am + 0.3, T("he4", /daniel/) - 0.2, CYAN, 900);
-        holo("well", T("he4", /well/) - 0.2, T("he4", /amiqata/) + 0.1, spot(T("he4", /daniel/) + 0.1, 540, 870, 24), wide(am, 1000, 24), { rx: -12 });
+        holo("well", T("he4", /well/) - 0.2, T("he4", /amiqata/) + 0.1, ride(spot(T("he4", /thought/) + 0.4, 540, 850, 24), T("he4", /thought/) + 0.4, 0.62), wide(am, 860, 24), { rx: -12 });
         const aq = T("he4", /amiqata/); tag("t5", "ARAMAIC · DANIEL 2:22", aq + 1.1, 850, 21, aq + 0.2, S("he5") + 0.2, GOLD);
         // the psalm, and the gold thread that will be the way up
-        holo("oldman", S("he5") + 0.2, T("he5", /^there$/) + 0.6, spot(T("he5", /^from$/), 560, 900, 27), wide(S("he5"), 1060, 27));
-        const fr = T("he5", /^from$/), ps = tl.design.psalm; sign("psalm", [{ ...mono(ps.ref, CYAN, 30), gap: 6 }, { runs: words(ps.he).map((w: string, i: number) => ({ text: w, font: HEB, px: 74, rtl: true, color: w === ps.key ? GOLD : PALE, on: sat((t - fr + 0.1 - i * 0.55) / 0.3) })) }], spot(T("he5", /bring/), 540, 470, 26), wide(fr, 960, 26), win(fr - 0.2, S("gr1") + 0.4), { gain: 1.4 });
+        holo("oldman", S("he5") + 0.2, T("he5", /^there$/) + 0.6, spot(T("he5", /^from$/), 550, 930, 27), wide(S("he5"), 830, 27));
+        const fr = T("he5", /^from$/), ps = tl.design.psalm; sign("psalm", [{ ...mono(ps.ref, CYAN, 30), gap: 6 }, { runs: words(ps.he).map((w: string, i: number) => ({ text: w, font: HEB, px: 74, rtl: true, color: w === ps.key ? GOLD : PALE, on: sat((t - fr + 0.1 - i * 0.55) / 0.3) })) }], spot(T("he5", /bring/), 540, 415, 26), wide(fr, 960, 26), win(fr - 0.2, S("gr1") + 0.4), { gain: 1.4 });
         // Greek
         const a1 = T("gr1", /^a$/), by = T("gr1", /byssos/, 1); sign("ab", [{ runs: [{ text: "A · WITHOUT", font: MONO, px: 36, color: GOLD, on: sat((t - a1) / 0.2) }, { text: "   ", font: MONO, px: 36, color: PALE }, { text: "BYSSOS · BOTTOM", font: MONO, px: 36, color: ROSE, on: sat((t - by) / 0.2) }] }], ride(spot(by + 0.2, 560, 960, 26), by + 0.2, 0.85 * (1 - smooth(t, by + 0.2, by + 1.2))), wide(by, 900, 26), win(a1 - 0.1, T("gr2", /^no$/) + 0.3), { gain: 1.4 });
         const ne = T("gr3", /nets/), nq = ride(spot(ne + 0.3, 540, 830, 29), ne + 0.3, 0.6); if (t > T("gr3", /bathos/) - 0.2 && t < T("gr3", /demons/) + 0.2) n.net([nq[0], nq[1] + easeIO((t - ne) / 1.6) * 3 - 1, nq[2]], easeIO((t - ne) / 1.6), win(T("gr3", /bathos/), T("gr3", /demons/), 0.8, 0.5) * 1.1);
         const ba = T("gr3", /bathos/); sign("t6", [mono("BATHOS · LUKE 5:4", CYAN, 34)], ride(spot(ba + 1.2, 540, 660, 26), ba + 1.2, 0.8), wide(ba, 760, 26), win(ba + 0.3, T("gr3", /^on$/) + 0.4, 0.35, 0.4), { gain: 1.4 });
-        holo("lake", T("gr3", /same/), S("gr4") + 0.3, spot(T("gr3", /beg/), 540, 780, 30), wide(ba, 1060, 30));
+        holo("lake", T("gr3", /same/), S("gr4") + 0.3, ride(spot(T("gr3", /beg/), 540, 760, 30), T("gr3", /beg/), 0.4), wide(ba, 900, 30));
         // who shall descend
         const r = tl.design.romans, p4 = T("gr4", /^who$/), to = T("gr4", /^that$/), q4 = spot(T("gr4", /abyssos/) + 0.6, 540, 700, 26);
         sign("rom", [{ ...mono(r.ref, CYAN, 30), gap: 10 }, { runs: words(r.greek).map((w: string, i: number) => ({ text: w, font: SERIF, px: 76, color: w === r.greek_key ? GOLD : PALE, on: sat((t - p4 + 0.1 - i * 0.26) / 0.25) })), gap: 26 },
@@ -356,7 +356,7 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
     }
   };
 
-  const images = useMemo(() => { const o: Record<string, string> = {}; for (const pl of tl.illustrations ?? []) o[`plate:${pl.id}`] = staticFile(pl.src); if (tl.card.face_src) o.face = staticFile(tl.card.face_src); if (tl.card.back_src) o.back = staticFile(tl.card.back_src); return o; }, [tl]);
+  const images = useMemo(() => { const o: Record<string, string | { src: string; focus?: number[] }> = {}; for (const pl of tl.illustrations ?? []) o[`plate:${pl.id}`] = { src: staticFile(pl.src), focus: pl.focus }; if (tl.card.face_src) o.face = staticFile(tl.card.face_src); if (tl.card.back_src) o.back = staticFile(tl.card.back_src); return o; }, [tl]);
   const cues = useMemo(() => sfx(tl, b), [tl, b]);
   const tcam = camAt(titleKeys, t), ctx = { tl, t, p, g: {} };
   return (

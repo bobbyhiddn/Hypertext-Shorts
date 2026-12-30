@@ -61,7 +61,7 @@ vec3 deepcol(vec3 d,float depth){
   c+=sh*vec3(.35,.85,1.)*smoothstep(-.35,.95,u)*mix(.85,.16,k);
   c+=vec3(1.,.35,.62)*pow(u,mix(10.,120.,near))*mix(.38,1.5,near)*(1.-uBelow);
   // one shaft of light coming down the middle
-  float sf=exp(-pow(d.x/.055,2.))+.35*exp(-pow(d.x/.16,2.)); c+=uShaft*sf*vec3(.75,.95,1.)*(.55+.45*smoothstep(-.8,.7,d.y))*.8;
+  float sf=exp(-pow(d.x/.055,2.))+.35*exp(-pow(d.x/.16,2.)); c=max(c+uShaft*sf*vec3(.75,.95,1.)*(.55+.45*smoothstep(-.8,.7,d.y))*.8,vec3(.03,.03,.12)); // below 0 the middle goes darker, for words that cross it
   // light from underneath, where there should be none
   float b=max(dot(d,normalize(vec3(0.,-1.,-.55))),0.); c+=uBelow*(vec3(1.,.72,.30)*pow(b,5.)*.75+vec3(1.,.93,.74)*pow(b,40.)*1.5+vec3(.55,.16,.10)*smoothstep(.5,-.7,d.y)*.35);
   return c*mix(1.,.30,uDim);
@@ -97,7 +97,7 @@ void main(){
   float on=mix(1.,.10,uDim); vec2 lq=wp.xz-uLight.xy; float li=uLight.w*exp(-dot(lq,lq)/(uLight.z*uLight.z));
   if(uUnder<.5){
     vec2 suv=gl_FragCoord.xy/res; suv+=n.xz*vec2(.10,.16)*smoothstep(2.,30.,d);
-    vec3 rf=texture(refl,clamp(suv,.002,.998)).rgb*(1.-.9*still()); on*=1.-.45*still(); float fr=mix(.30,1.,pow(1.-max(dot(-dir,n),0.),3.));
+    vec3 rf=texture(refl,clamp(suv,.002,.998)).rgb*(1.-.9*still()); float fr=mix(.30,1.,pow(1.-max(dot(-dir,n),0.),3.));
     float cliff=smoothstep(1.2,4.,wp.y); vec3 c=vec3(.012,.006,.05)+rf*fr*.82*(1.-cliff);
     c+=gc*(g*1.15+hot)*(.55+.9*ring+.25*uBeat+1.2*cliff)*exp(-d*.010)*on;
     c+=vec3(.55,.95,1.)*rip*(1.6*g+.35);
@@ -143,7 +143,7 @@ void main(){ vec4 s=texture(tx,uv); if(clipY>.5&&wp.y<-.8)discard; if(s.r<.5||uv
 in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float slice,reveal,amt; uniform float clipY;
 void main(){ if(clipY>.5&&wp.y<0.)discard; vec3 s=texture(tx,vec2(uv.x,1.-uv.y)).rgb; float l=max(s.r,max(s.g,s.b));
   float lo=slice<.5?.10:.30+slice*.13, k=smoothstep(lo,lo+.14,l)*(slice<.5?.95:.42);
-  float e=smoothstep(0.,.16,uv.x)*smoothstep(1.,.84,uv.x)*smoothstep(0.,.16,uv.y)*smoothstep(1.,.84,uv.y);
+  vec2 qe=abs(uv-.5)*2.; float e=1.-smoothstep(.66,1.,pow(pow(qe.x,3.5)+pow(qe.y,3.5),1./3.5)); // no straight edges, so it never reads as a framed picture
   float y=1.-uv.y, on=smoothstep(reveal+.02,reveal-.10,y+.05*n2(uv*30.)), edge=exp(-pow((y-reveal)*26.,2.));
   vec3 c=pow(s,vec3(.95))*k*1.25*(.86+.14*sin(uv.y*900.))*on+edge*vec3(.3,1.,1.)*.45*e*step(slice,.5);
   float dark=e*smoothstep(.0,.9,on)*step(slice,.5)*.72*min(amt,1.); // quiet the scene behind it so the cuts read
@@ -220,9 +220,9 @@ in vec2 q; in vec3 wp; out vec4 o; uniform float amt; void main(){ if(length(q)>
   glowsum: [FULL, H + "in vec2 uv; out vec4 o; uniform sampler2D b0,b1,b2,b3; void main(){o=vec4(texture(b0,uv).rgb*.55+texture(b1,uv).rgb*.50+texture(b2,uv).rgb*.42+texture(b3,uv).rgb*.34,1.);}"],
   comp: [FULL, H + `
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-in vec2 uv; out vec4 o; uniform sampler2D s,g; uniform float uT,ca,flash,smear,fade; uniform vec3 flashCol;
-void main(){ vec2 c=uv-.5; float r=dot(c,c); vec2 k=c*(ca*(.4+r*3.)); vec3 col=vec3(texture(s,uv+k).r,texture(s,uv).g,texture(s,uv-k).b)+texture(g,uv).rgb;
+in vec2 uv; out vec4 o; uniform sampler2D s,g; uniform float uT,ca,flash,smear,fade,calm; uniform vec3 flashCol;
+void main(){ vec2 c=uv-.5; float r=dot(c,c); vec2 k=c*(ca*(.4+r*3.)); vec3 col=vec3(texture(s,uv+k).r,texture(s,uv).g,texture(s,uv-k).b)+texture(g,uv).rgb; float cy=1.-uv.y; // a quieter band behind the caption
   if(smear>.01){ vec3 a=vec3(0.); for(int i=1;i<=7;i++){ vec2 u=.5+c*(1.-smear*float(i)*.020); a+=texture(s,u).rgb+texture(g,u).rgb; } col=mix(col,a/7.,min(.65,smear*.65)); }
-  col+=flash*flashCol; col=col*(1.+col*.10)/(1.+col*.52); col=pow(max(col,0.),vec3(.88));
+  col*=1.-calm*(1.-min(flash,1.))*smoothstep(.635,.690,cy)*(1.-smoothstep(.79,.90,cy)); col+=flash*flashCol; col=col*(1.+col*.10)/(1.+col*.52); col=pow(max(col,0.),vec3(.88));
   col=mix(vec3(dot(col,vec3(.3,.55,.15))),col,1.16); col*=1.-r*.62; col*=.965+.035*sin(gl_FragCoord.y*2.0944); col+=(h2(gl_FragCoord.xy+fract(uT)*91.)-.5)*.028; o=vec4(col*fade,1.);}`],
 };
