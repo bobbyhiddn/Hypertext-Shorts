@@ -152,6 +152,8 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
   /** Metres that `px` pixels cover at distance d. */
   const wide = (tm: number, px: number, d: number) => px * (Math.tan((cam(tm).fov * Math.PI) / 360) / 960) * d;
   const ride = (q: V3, tm: number, k: number): V3 => { const a = cam(tm); return [q[0], q[1] + (c.y - a.y) * k, q[2] + (c.z - a.z) * k]; };
+  /** Once a verse is up, it moves back with the camera, so it is never cropped as we fly on. */
+  const hold = (q: V3, tm: number): V3 => (t > tm ? ride(q, tm, 0.85) : q);
   const win = (a: number, z: number, fi = 0.5, fo = 0.5) => Math.min(smooth(t, a, a + fi), 1 - smooth(t, z - fo, z));
 
   // ---- the air: dark at first, sunset for English, sunrise after the climb
@@ -276,8 +278,8 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
       const mono = (text: string, color = CYAN, px = 30): Row => ({ runs: words(text).map((x) => ({ text: x, font: MONO, px, color })) });
       if (above && t < S("intro") + 0.8) {
         const la = line(tl, "ask"), lv = line(tl, "verse");
-        sign("ask", [{ ...mono(`${tl.verse.ask!.ref} · ${tl.verse.translation}`.toUpperCase()), gap: 14 }, { runs: run(la, 60, /^deep$/) }], spot(lerp(la.start, la.end, 0.7), 540, 640, 50), 27, win(la.start - 0.3, S("verse") - 0.1, 0.4, 0.6));
-        sign("verse", [{ ...mono(`${tl.verse.ref} · ${tl.verse.translation}`.toUpperCase()), gap: 14 }, { runs: run(lv, 58, /^deep$/) }], spot(lerp(lv.start, lv.end, 0.75), 540, 560, 50), 27, win(lv.start - 0.2, S("intro") + 0.5, 0.4, 0.6));
+        sign("ask", [{ ...mono(`${tl.verse.ask!.ref} · ${tl.verse.translation}`.toUpperCase()), gap: 14 }, { runs: run(la, 60, /^deep$/) }], hold(spot(lerp(la.start, la.end, 0.7), 540, 640, 50), lerp(la.start, la.end, 0.7)), 27, win(la.start - 0.3, S("verse") - 0.1, 0.4, 0.6));
+        sign("verse", [{ ...mono(`${tl.verse.ref} · ${tl.verse.translation}`.toUpperCase()), gap: 14 }, { runs: run(lv, 58, /^deep$/) }], hold(spot(lerp(lv.start, lv.end, 0.75), 540, 560, 50), lerp(lv.start, lv.end, 0.75)), 27, win(lv.start - 0.2, S("intro") + 0.5, 0.4, 0.6));
         n.glow([lx, 1.5, 128], 9, [0.5, 0.85, 1], (air.light?.[3] ?? 0) * 0.35);
       }
       const holo = (id: string, a: number, z: number, pos: V3, w: number, o: { ry?: number; rx?: number; amt?: number } = {}) => { const im = tex[`plate:${id}`]; if (!im || t < a || t > z) return; n.holo(im, pos, w, easeIO((t - a) / 1.3) * 1.2, (1 - easeIO((t - z + 0.6) / 0.6)) * (o.amt ?? 0.92), o); };
