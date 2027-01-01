@@ -4,7 +4,7 @@ export type Line = {
   id: string;
   text: string;
   cue: string;
-  chip?: string;
+  chip?: string; caption_break?: string;
   /** A verse shown on screen while the line plays. */
   quote?: { ref: string; translation?: string; text?: string };
   /** "Looks related, isn't": the reusable false-friend callout. */

@@ -19,8 +19,12 @@ on Opus 5.6. If it doesn't, stop, say which model it is, and make nothing.
 
 - Fill the segments of the format in order (`formats/short.yaml` for Shorts). The cold open is always one
   Old Testament verse (`ask`) then one New Testament verse (`verse`), each word for word from a
-  named translation, never both from one Testament, and never quoted again later (call back to it; 001 wisdom is the one kept exception); the intro line is always "We've read the text.
-  Now let's jump into the hypertext."; the Short ends on the Hypertext Towerfall hook.
+  named public-domain translation (WEB or KJV), never both from one Testament, and never quoted again later (call back to it; 001 wisdom is the one kept exception); the intro line is always "We've read the text.
+  Now let's jump into the hypertext."; the Short ends on the Hypertext Towerfall hook,
+  and its last line is "Find it in the game, link on our channel."
+- Translations: verses read by the AI voice come from a public-domain translation (World English Bible,
+  King James Version, or your own from the Hebrew, Aramaic or Greek), never the ESV. Before the take,
+  compare every quotation in the script with the ESV, half verses inside a line included.
 - For each form (English, Hebrew, Aramaic, Greek): prefix, root and suffix, each with other words
   that share it. Add a `false_friend:` callout wherever a look-alike word misleads.
 - Look for a parallel across languages (Bezalel's skill and Homer's carpenter) and give it its own

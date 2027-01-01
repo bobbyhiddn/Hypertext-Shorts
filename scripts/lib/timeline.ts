@@ -10,7 +10,7 @@ import type { Line, Segment, Word } from "../../src/types";
 import { wordTimes } from "./align";
 import { narrate } from "./voice";
 
-type SpecLine = { id: string; cue: string; text: string; say?: string; hold_before?: number; hold_after?: number; chip?: string; quote?: Line["quote"]; false_friend?: Line["false_friend"]; seg: string };
+type SpecLine = { id: string; cue: string; text: string; say?: string; hold_before?: number; hold_after?: number; chip?: string; caption_break?: string; quote?: Line["quote"]; false_friend?: Line["false_friend"]; seg: string };
 type TakeWord = { text: string; start: number; end: number };
 
 const tokens = (s: string) => s.replace(/\[[^\]]*\]/g, " ").split(/\s+/).filter(Boolean);
@@ -135,7 +135,7 @@ export function fromTake(o: { lines: SpecLine[]; format: any; epDir: string; pub
       const s0 = got[0].start, e0 = got[got.length - 1].end;
       words = shown.map((w, i) => ({ w, s: +(o.lead + s0 + ((e0 - s0) * i) / shown.length).toFixed(3), e: +(o.lead + s0 + ((e0 - s0) * (i + 0.9)) / shown.length).toFixed(3) }));
     }
-    timed.set(l.id, { id: l.id, text: l.text, cue: l.cue, chip: l.chip, quote: l.quote, false_friend: l.false_friend, start: words[0].s, end: words[words.length - 1].e, audio: "", words, timing: "aligned" });
+    timed.set(l.id, { id: l.id, text: l.text, cue: l.cue, chip: l.chip, caption_break: l.caption_break, quote: l.quote, false_friend: l.false_friend, start: words[0].s, end: words[words.length - 1].e, audio: "", words, timing: "aligned" });
   }
   if (k < heard.length) console.warn(`warning: the take has ${heard.length - k} more word(s) than the script`);
 

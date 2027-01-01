@@ -79,8 +79,8 @@ function path(b: B, dur: number): CamKey[] {
     { t: E("he4"), y: -240, z: 22, pitch: -9, roll: 0 },
     // the old man looks up, and we keep falling
     { t: S("he5") + 0.6, y: -286, z: 23, pitch: -7, roll: 1, fov: 60 },
-    { t: T("he5", /^from$/), y: -297, z: 23, pitch: -1 },
-    { t: T("he5", /^again$/), y: -303, z: 23, pitch: 9, roll: -0.8 },
+    { t: T("he5", /^you$/), y: -297, z: 23, pitch: -1 },
+    { t: T("he5", /^depths$/), y: -303, z: 23, pitch: 9, roll: -0.8 },
     { t: E("he5") + 0.3, y: -309, z: 23, pitch: 3, roll: 0 },
     // the floor, and no floor
     { t: T("gr1", /abyssos/), y: -372, z: 24, pitch: -16, roll: 1, fov: 64 },
@@ -315,8 +315,9 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         holo("well", T("he4", /well/) - 0.2, T("he4", /amiqata/) + 0.1, ride(spot(T("he4", /thought/) + 0.4, 540, 850, 24), T("he4", /thought/) + 0.4, 0.62), wide(am, 860, 24), { rx: -12 });
         const aq = T("he4", /amiqata/); tag("t5", "ARAMAIC · DANIEL 2:22", aq + 1.1, 850, 21, aq + 0.2, S("he5") + 0.2, GOLD);
         // the psalm, and the gold thread that will be the way up
-        holo("oldman", S("he5") + 0.2, T("he5", /^there$/) + 0.6, spot(T("he5", /^from$/), 550, 930, 27), wide(S("he5"), 830, 27));
-        const fr = T("he5", /^from$/), ps = tl.design.psalm; sign("psalm", [{ ...mono(ps.ref, CYAN, 30), gap: 6 }, { runs: words(ps.he).map((w: string, i: number) => ({ text: w, font: HEB, px: 74, rtl: true, color: w === ps.key ? GOLD : PALE, on: sat((t - fr + 0.1 - i * 0.55) / 0.3) })) }], spot(T("he5", /bring/), 540, 415, 26), wide(fr, 960, 26), win(fr - 0.2, S("gr1") + 0.4), { gain: 1.4 });
+        holo("oldman", S("he5") + 0.2, T("he5", /^there$/) + 0.6, spot(T("he5", /^you$/), 550, 930, 27), wide(S("he5"), 830, 27));
+        const fr = T("he5", /^you$/), ps = tl.design.psalm, heard = [/^depths$/, /^earth$/, /^again$/, /^bring$/].map((re) => T("he5", re)); // each Hebrew word lights as its English is spoken
+        sign("psalm", [{ ...mono(ps.ref, CYAN, 30), gap: 6 }, { runs: words(ps.he).map((w: string, i: number) => ({ text: w, font: HEB, px: 74, rtl: true, color: w === ps.key ? GOLD : PALE, on: lerp(0.3, 1, sat((t - heard[i] + 0.1) / 0.3)) })) }], spot(T("he5", /^from$/), 540, 415, 26), wide(fr, 960, 26), win(fr - 0.2, S("gr1") + 0.4), { gain: 1.4 });
         // Greek
         const a1 = T("gr1", /^a$/), by = T("gr1", /byssos/, 1); sign("ab", [{ runs: [{ text: "A · WITHOUT", font: MONO, px: 36, color: GOLD, on: sat((t - a1) / 0.2) }, { text: "   ", font: MONO, px: 36, color: PALE }, { text: "BYSSOS · BOTTOM", font: MONO, px: 36, color: ROSE, on: sat((t - by) / 0.2) }] }], ride(spot(by + 0.2, 560, 960, 26), by + 0.2, 0.85 * (1 - smooth(t, by + 0.2, by + 1.2))), wide(by, 900, 26), win(a1 - 0.1, T("gr2", /^no$/) + 0.3), { gain: 1.4 });
         const ne = T("gr3", /nets/), nq = ride(spot(ne + 0.3, 540, 830, 29), ne + 0.3, 0.6); if (t > T("gr3", /bathos/) - 0.2 && t < T("gr3", /demons/) + 0.2) n.net([nq[0], nq[1] + easeIO((t - ne) / 1.6) * 3 - 1, nq[2]], easeIO((t - ne) / 1.6), win(T("gr3", /bathos/), T("gr3", /demons/), 0.8, 0.5) * 1.1);

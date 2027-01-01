@@ -27,11 +27,11 @@ card:
 verse:
   ask:
     ref: "Genesis 1:2"
-    text: "The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters."
+    text: "Now the earth was formless and empty. Darkness was on the surface of the deep. God’s Spirit was hovering over the surface of the waters."
   ref: "Luke 5:4"
-  text: "And when he had finished speaking, he said to Simon, “Put out into the deep and let down your nets for a catch.”"
+  text: "When he had finished speaking, he said to Simon, “Put out into the deep and let down your nets for a catch.”"
   highlight: deep
-  translation: ESV
+  translation: WEB
 
 design:
   footnotes:
@@ -117,7 +117,7 @@ illustrations:
       focus: [0.2, -0.05, 0.8, 1.12]
       line: he5
       until: he5
-      caption: "Psalm 71 · old age and gray hairs"
+      caption: "Psalm 71:18 · old and gray-haired"
       prompt: >-
         An old man with a long white beard kneeling at the bottom of a deep rocky pit, his face and hands lifted
         toward a thin shaft of light far above him.
@@ -156,13 +156,13 @@ script:
   hook:
     - id: ask
       cue: verse
-      text: "The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters."
-      quote: { ref: "Genesis 1:2", translation: ESV }
-      hold_after: 0.4
+      text: "Now the earth was formless and empty. Darkness was on the surface of the deep. God’s Spirit was hovering over the surface of the waters."
+      quote: { ref: "Genesis 1:2", translation: WEB }
+      hold_after: 0.123
     - id: verse
       cue: verse
-      text: "And when he had finished speaking, he said to Simon, “Put out into the deep and let down your nets for a catch.”"
-      quote: { ref: "Luke 5:4", translation: ESV }
+      text: "When he had finished speaking, he said to Simon, “Put out into the deep and let down your nets for a catch.”"
+      quote: { ref: "Luke 5:4", translation: WEB }
     - id: intro
       cue: intro
       text: "We've read the text. Now let's jump into the hypertext."
@@ -209,11 +209,12 @@ script:
       chip: "Proverbs 20:5 · Daniel 2:22"
     - id: he5
       cue: turn
-      text: "And an old man in trouble prays: from the depths of the earth you will bring me up again. Depths, there, is tehom."
-      say: "And an old man in trouble prays: from the depths of the earth you will bring me up again. Depths, there, is /təˈhoːm/."
+      text: "And an old man in trouble prays: you will bring me up again, from the depths of the earth. Depths, there, is tehom."
+      say: "And an old man in trouble prays: you will bring me up again, from the depths of the earth. Depths, there, is /təˈhoːm/."
       chip: "Psalm 71:20"
-      hold_before: 0.4
-      hold_after: 0.6
+      caption_break: from   # the caption starts a new line at this word
+      hold_before: 0.24
+      hold_after: 0.386
   greek:
     - id: gr1
       cue: greek
@@ -265,4 +266,4 @@ script:
       say: "Deep is a card in Hypertext Towerfall. Look at the bottom three cards of the Tower. Keep up to two with lore four or more. The rest go down to Sheol."
     - id: gm2
       cue: card
-      text: "Find it in the game, link in the description."
+      text: "Find it in the game, link on our channel."

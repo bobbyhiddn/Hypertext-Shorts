@@ -29,11 +29,13 @@ Full episode:
 
 Short (about 100 to 150 seconds): cold open, intro line, English, Hebrew with Aramaic, Greek
 via the Septuagint, The Everyday, and it always ends on a hook to Hypertext Towerfall (the card,
-what it does, where to find the game).
+what it does, where to find the game). The last line is always "Find it in the game, link on our
+channel.", never "link in the description": links in a Short's description can't be tapped. The end
+card's chip repeats whatever the voice says there.
 
 Every episode, Short or full, opens on two verses: one Old Testament verse (`verse.ask`, line `ask`)
 then one New Testament verse (`verse`, line `verse`), each quoted word for word from a named
-translation. Never two from the same Testament. A verse used in the cold open is not quoted again
+public-domain translation (see Translations below). Never two from the same Testament. A verse used in the cold open is not quoted again
 later; the script calls back to it ("our opening verse") instead.
 Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20 and
 28:28) and stays that way by the author's choice. Every new episode follows the rule.
@@ -55,6 +57,12 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   - No rushed transitions between segments.
   - No flat signpost lines that state the obvious ("The Bible means more"). Show the turn instead:
     a question, a contrast, a callback to the opening verse.
+- Translations: a verse read by the AI voice comes from a public-domain translation, never the ESV.
+  Crossway doesn't allow ESV text in AI voices. Use the World English Bible (shown as WEB) or the King
+  James Version, or translate the Hebrew, Aramaic or Greek yourself. This covers every quotation in the
+  script, half a verse inside a narrated line included, and on-screen verses too. Compare each one with
+  the ESV before the take. Keep the WEB's words exactly as they stand, because a changed text may not
+  carry its name. Episodes 001 to 003 were made before this rule.
 - Verses: quote the verse itself, word for word, from a named translation, and give the
   reference. Check every reference and quotation at a source before it goes in. Non-biblical
   sources (Homer and the like) get an exact citation too.
@@ -115,6 +123,9 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 
 - Narration: the creator's own ElevenLabs voice clone, one continuous take of the whole script
   (`npm run take`). The voice ID and key come from env vars, never the repo.
+- To change a line after the take, record only that line, splice it in at the take's silences and set
+  `hold_before` and `hold_after` so the lines after it keep their times. Then only the changed stretch
+  needs a new render (004: three lines, `--range` for three stretches).
 - Music: instrumental, no vocals, no choir. Two approved base sounds; build each episode's track from one of them:
   1. Atmospheric synthwave, 95 bpm: "instrumental atmospheric synthwave, 95 bpm, minor key, warm
      analog pads, pulsing arpeggiated bassline, soft gated drums, mellow detuned saw lead, distant

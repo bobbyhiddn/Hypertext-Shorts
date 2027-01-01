@@ -10,8 +10,8 @@ Motif: a sounding line. It is let down to measure the deep, finds no bottom, and
 
 | # | Line | What you see | Camera |
 |---|------|--------------|--------|
-| 1 | ask | A night sea with no sun. Genesis 1:2 (ESV) written in the sky, *deep* lit; on "Spirit" a light passes over the water. No figure | skims the swell |
-| 2 | verse | Luke 5:4 (ESV), *deep* lit; the sun comes up behind; plate: Simon at the oars | on across the water |
+| 1 | ask | A night sea with no sun. Genesis 1:2 (WEB) written in the sky, *deep* lit; on "Spirit" a light passes over the water. No figure | skims the swell |
+| 2 | verse | Luke 5:4 (WEB), *deep* lit; the sun comes up behind; plate: Simon at the oars | on across the water |
 | 3 | intro | The shared title card over the sea | dives through the emblem |
 | 4 | en1 | DEEP in chrome, standing in the water with its reflection | glides up to it |
 | 5 | en2 | *dēop*; DIVE and DIP leap off the word into the sea; TH drops in, WIDE · WIDTH, and DEEP becomes DEPTH | swings left and right |
@@ -21,7 +21,7 @@ Motif: a sounding line. It is let down to measure the deep, finds no bottom, and
 | 9 | he2 | Tiamat, a neon serpent the height of the frame; footnote on the shared Semitic word; a stroke of light on "kills" | passes along her |
 | 10 | he3 | On "no one fights" she goes out like a sign switched off, and sinks. One shaft of light; מְרַחֶפֶת, hovering | almost still |
 | 11 | he4 | עָמֹק over the rim of a stone well; plate: the well; then עַמִּיקָתָא inside it (Daniel 2:22) | down the well |
-| 12 | he5 | Plate: the old man; Psalm 71:20 in Hebrew, *from the depths* lit; the sounding line turns gold on "bring me up"; תְּהוֹם comes back | looks up, still falling |
+| 12 | he5 | Plate: the old man; Psalm 71:20 in Hebrew, each word lighting as its English is spoken, *from the depths* in gold; the sounding line turns gold on "bring me up"; תְּהוֹם comes back | looks up, still falling |
 | 13 | gr1 | A lit floor at last. ἄβυσσος; the ἄ slides off: A · WITHOUT, BYSSOS · BOTTOM | lands |
 | 14 | gr2 | "There is no floor": the floor breaks up and falls away, and βυσσος with it | drops through it |
 | 15 | gr3 | βάθος over a net that fills; plate: the lake; ἄβυσσος flickers red on the demons' plea | sinks past them |
@@ -37,6 +37,9 @@ Kept from the guide: captions never over an illustration or a letter, plates up 
 around turns, one verse from each Testament, the shared title card, the real card at the end.
 Changed for the neon look: the timeline rail is the sounding line, hung upright at the left with a lamp per
 plate, and the section titles HEBREW and GREEK are signs on the trench wall.
+
+The English of Psalm 71:20 is our own, from the Hebrew and in the King James order. Romans 10:7 is spoken in the
+World English Bible's words, with *abyssos* kept in Greek, and shown in the King James.
 
 *Anago* and *epanago* really are one verb with a prefix. That Luke meant the echo is not claimed.
 Seven plates, flux-2-pro (Black Forest Labs), one take each, prompts in `episodes/004-deep/spec.yaml`. No

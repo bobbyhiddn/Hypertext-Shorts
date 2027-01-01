@@ -12,7 +12,7 @@ export const NeonCaptions: React.FC<{ tl: Timeline; t: number; hot?: RegExp }> =
   const l = tl.segments.flatMap((s) => s.lines).find((x) => t >= x.start - 0.08 && t <= x.end + 0.25 && !x.quote);
   if (!l) return null;
   const chunks: typeof l.words[] = [];
-  for (const w of l.words) { const cur = chunks[chunks.length - 1]; if (!cur || cur.length >= 8 || /[.:;?!]$/.test(cur[cur.length - 1].w)) chunks.push([w]); else cur.push(w); }
+  for (const w of l.words) { const cur = chunks[chunks.length - 1]; if (!cur || cur.length >= 8 || w.w === l.caption_break || /[.:;?!]$/.test(cur[cur.length - 1].w)) chunks.push([w]); else cur.push(w); }
   // one or two words left over at the end of a sentence read better with the words before them
   for (let i = 1; i < chunks.length; i++) if (chunks[i].length <= 2 && !/[.?!]$/.test(chunks[i - 1][chunks[i - 1].length - 1].w)) { chunks[i - 1].push(...chunks[i]); chunks.splice(i--, 1); }
   const i = Math.max(0, chunks.findIndex((c, k) => t < (chunks[k + 1]?.[0].s ?? Infinity) - 0.06)), c = chunks[i];
