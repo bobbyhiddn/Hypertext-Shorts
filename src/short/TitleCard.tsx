@@ -69,21 +69,28 @@ export const TitleCard: React.FC<Ctx> = (ctx) => {
   const jit = t > word && t < word + 0.35 ? (random(`tc${Math.round(t * 30)}`) - 0.5) * 26 : 0;
 
   const src = staticFile(c.wordmark_src);
+  const cut = (side: 0 | 1) => (side === 0 ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)");
+  const door = (side: 0 | 1): React.CSSProperties => ({
+    position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H,
+    transform: `translateX(${(side === 0 ? -1 : 1) * part * WM_W * 0.75}px) rotateY(${(side === 0 ? 1 : -1) * part * 40}deg)`,
+  });
+  // The glow: blurred gold copies cut to the letters (a CSS drop-shadow here draws a box in the 3D layer). Nothing may clip
+  // it after the blur, or it ends in a straight edge, so each door's letters are cut first and blurred second.
+  const glow = (key: string, style: React.CSSProperties, clip?: string) => (
+    <div key={key} style={style}>
+      {([[16, 0.6, p.accent], [4, 0.55, "#ffe6a0"]] as const).map(([px, o, color]) => (
+        <div key={px} style={{ position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H, opacity: o * lift, filter: `blur(${px}px)` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H, clipPath: clip }}>
+            <Masked src={src} w={WM_W} h={WM_H} style={{ background: color }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
   const half = (side: 0 | 1) => (
-    <div key={side} style={{
-      position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H,
-      clipPath: side === 0 ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)",
-      transform: `translateX(${(side === 0 ? -1 : 1) * part * WM_W * 0.75}px) rotateY(${(side === 0 ? 1 : -1) * part * 40}deg)`,
-    }}>
+    <div key={side} style={{ ...door(side), clipPath: cut(side) }}>
       <Masked src={src} w={WM_W} h={WM_H} style={{ background: p.cyan, opacity: jit ? 0.7 : 0, transform: `translateX(${jit}px)`, mixBlendMode: "screen" }} />
       <Masked src={src} w={WM_W} h={WM_H} style={{ background: p.grid, opacity: jit ? 0.7 : 0, transform: `translateX(${-jit}px)`, mixBlendMode: "screen" }} />
-      {/* glow: blurred gold copies cut to the letters (a CSS drop-shadow here draws a box in the 3D layer) */}
-      <div style={{ position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H, opacity: 0.6 * lift, filter: "blur(16px)" }}>
-        <Masked src={src} w={WM_W} h={WM_H} style={{ background: p.accent }} />
-      </div>
-      <div style={{ position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H, opacity: 0.55 * lift, filter: "blur(4px)" }}>
-        <Masked src={src} w={WM_W} h={WM_H} style={{ background: "#ffe6a0" }} />
-      </div>
       <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H }} />
       {[s1, s2].map((s, i) => s > -0.4 && s < 1.4 && (
         <Masked key={i} src={src} w={WM_W} h={WM_H} style={{
@@ -119,7 +126,7 @@ export const TitleCard: React.FC<Ctx> = (ctx) => {
       {wmO > 0 && (
         <Place x={0} y={wy + bob * (1 - lift)} z={wz} opacity={wmO}>
           {/* scale inside Place: Place scales before its -50% centring, which would pull a scaled title off centre */}
-          <div style={{ position: "relative", width: WM_W, height: WM_H, transform: `scale(${ws})` }}>{half(0)}{half(1)}</div>
+          <div style={{ position: "relative", width: WM_W, height: WM_H, transform: `scale(${ws})` }}>{part > 0 ? [glow("g0", door(0), cut(0)), glow("g1", door(1), cut(1))] : glow("g", { position: "absolute", left: 0, top: 0, width: WM_W, height: WM_H })}{half(0)}{half(1)}</div>
         </Place>
       )}
       {/* the gold breaks into pixel blocks as the doors part */}

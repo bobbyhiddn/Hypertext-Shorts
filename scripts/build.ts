@@ -147,7 +147,7 @@ async function main() {
     delete marks.emblem;
     // gold (red well above blue) or bright highlight
     const key = (gold: number, bright: number) => `255*clip(max((r(X,Y)-b(X,Y)-${gold})/65,(0.3*r(X,Y)+0.59*g(X,Y)+0.11*b(X,Y)-${bright})/40),0,1)`;
-    const alphas: Record<string, string> = { wordmark: key(25, 175) };
+    const alphas: Record<string, string> = { wordmark: `${key(25, 175)}*clip(Y/7,0,1)` }; // the curls nearly touch the crop's top edge: fade their halo out before it
     for (const [name, [x0, y0, x1, y1]] of Object.entries(marks)) {
       const out = path.join(pub, "card", `${name}.png`);
       const vf = `crop=iw*${x1 - x0}:ih*${y1 - y0}:iw*${x0}:ih*${y0},scale=iw*2:ih*2:flags=lanczos,unsharp=5:5:0.9,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='${alphas[name] ?? alphas.wordmark}'`;
