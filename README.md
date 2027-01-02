@@ -117,7 +117,7 @@ Lettering is never generated: Hebrew, Aramaic and Greek are drawn from font outl
 
 ### Card data
 
-`npm run card -- <id>` fetches the real card face and card back (`card.face_image`, `card.back_image`, paths in the Hypertext repo) into `episodes/<id>/card/`, from a local checkout when `HYPERTEXT_REPO` is set, otherwise from GitHub. The art is CC BY-NC-SA 4.0 (Hypertext's LICENSE-CONTENT.md), so it is fetched per build and not committed here. Without it the build draws a stand-in.
+`npm run card -- <id>` fetches the real card face and card back (`card.face_image`, `card.back_image`) into `episodes/<id>/card/`. Paths that start with `brand/cards/` are the current 5:7 card layout in the private site repo (`HYPERTEXT_SITE_REPO`, or GitHub with `GITHUB_TOKEN`); other paths are older art in the Hypertext repo (`HYPERTEXT_REPO`, or GitHub). `card.wordmark_image` is the older back that the title card's wordmark is cut from. The art is CC BY-NC-SA 4.0 (Hypertext's LICENSE-CONTENT.md), so it is fetched per build and not committed here. Without it the build draws a stand-in.
 
 ### Pull quotes
 

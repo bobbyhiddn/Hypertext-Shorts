@@ -66,12 +66,20 @@ Key every time with `at()` on the script's words as the spec spells them.
   sound: if it doesn't match the approved prompt, ask before making another.
 - Mix: music must be clearly audible under the voice. Start around `gain_db: -3`, `duck_db: -6`,
   and listen to the result.
-- Card art: `npm run card -- <id>` fetches the real card face and card back named in `card:` from
-  the Hypertext repo. It is not committed here (CC BY-NC-SA 4.0, fetched per build).
+- Card art: always the current card layout (poker size, 5:7). It lives in the private site repo under
+  `brand/cards/`, and the spec names it:
+  `face_image: brand/cards/<word>-face.png`, `back_image: brand/cards/card-back.png`,
+  `wordmark_image: templates/card_back.png` (the older back, used only to cut the title wordmark).
+  `npm run card -- <id>` fetches all three (set `HYPERTEXT_SITE_REPO` and `HYPERTEXT_REPO` to
+  checkouts, or `GITHUB_TOKEN`) and trims the flat print strip off the back. Never commit card art here.
+  No face for the word there yet: ask for it, don't use an old layout. Episodes 001 to 003 were made
+  with the old one; if one is rendered again, move its spec to the new layout first.
+  Look at the card full size in several frames: nothing stretched, a clean bottom edge above the
+  captions, and the large ability text dark and easy to read (the GUIDE has the details).
   The same command fetches the clean aleph-omega mark to `brand/`, and the build cuts the HYPERTEXT
-  wordmark out of the card back, for the shared title card (`src/short/TitleCard.tsx`), which shows the two marks alone in hyperspace, never the
-  card itself. Don't redraw them; if the wordmark sits elsewhere on a new
-  back, set `card.back_marks` and check the title frames (the seconds around "now" and "hypertext").
+  wordmark out of `wordmark_image`, for the shared title card (`src/short/TitleCard.tsx`), which shows the two marks alone in hyperspace, never the
+  card itself. Don't redraw them, and check the title frames (the seconds around
+  "now" and "hypertext").
 - Quotes: when a line leans on a source, add a `design.pullquotes` entry (original with the key
   word, public-domain English, credit). Verify the text and line numbers at a real edition first.
 - Never retry a generation in a loop. Never write a signed link or a key into the repo.

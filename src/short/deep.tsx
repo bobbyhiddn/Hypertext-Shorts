@@ -349,12 +349,12 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
     for (let i = N - 1; i >= 0; i--) {
       const lit = i < 3 ? smooth(t, look + i * 0.16, look + i * 0.16 + 0.3) : 0; let pos: V3 = [0, 3.4 + i * 2.7 - (1 - rise) * 44, Z], ry = i * 33 + t * 11, h = H, rz = 0, amt = 0.8 + 0.3 * lit;
       if (i < 3) { const k = easeIO((t - keep - i * 0.14) / 0.9), hand: V3 = [(i - 1) * 6.6, 9.4 + 0.3 * Math.sin(t * 1.7 + i), Z + 22]; pos = [lerp(pos[0], hand[0], k), lerp(pos[1], hand[1], k), lerp(pos[2], hand[2], k)]; ry = lerp(((ry + 180) % 360) - 180, (i - 1) * -9, k); h = lerp(H, 8.4, k);
-        if (i === 1) { const s = easeIn((t - rest) / 1.5); pos = [pos[0], pos[1] - s * 17, pos[2] - 1 - s * 26]; rz = s * 10; } else { pos = [pos[0] * (1 + fly * 0.12), pos[1] - fly * 2.2, pos[2] - fly * 3]; } }
+        if (i === 1) { const s = easeIn((t - rest) / 1.5); pos = [pos[0], pos[1] - s * 17, pos[2] - 1 - s * 26]; rz = s * 10; } else { pos = [pos[0] * (1 + fly * 0.14), pos[1] - fly * 2.2, pos[2] - fly * 3]; } }
       if (pos[1] < -6) continue; n.card(tex.back, pos, h, { ry, rz, amt, lit: Math.max(lit, 0.28), cE: lit > 0.3 ? GO : MG });
     }
     if (tex.face) {
-      if (show > 0.01) n.card(tex.face, [0, lerp(21, 9.6, show), lerp(Z, Z + 25, show)], lerp(5, 15, show), { ry: (1 - show) * 170 + 3 * Math.sin(t), lit: 0.35, amt: 1.0 });
-      if (fly > 0.001) n.card(tex.face, [0, lerp(21, 8.2, fly), lerp(Z, Z + 27, fly)], lerp(5, 10.9, fly), { ry: (1 - fly) * -170 + 3 * Math.sin(t * 0.9), lit: 0.4, cE: CY, amt: 1.0 });
+      if (show > 0.01) n.card(tex.face, [0, lerp(21, 9.8, show), lerp(Z, Z + 25, show)], lerp(5, 15, show), { ry: (1 - show) * 170 + 3 * Math.sin(t), lit: 0.28, amt: 0.78 });
+      if (fly > 0.001) n.card(tex.face, [0, lerp(21, 8.6, fly), lerp(Z, Z + 27, fly)], lerp(5, 10.9, fly), { ry: (1 - fly) * -170 + 3 * Math.sin(t * 0.9), lit: 0.34, cE: CY, amt: 0.78 });
     }
   };
 

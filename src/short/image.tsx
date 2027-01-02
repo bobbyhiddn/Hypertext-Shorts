@@ -734,7 +734,7 @@ const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
       {/* the Tower: a stack of card backs */}
       {Array.from({ length: 12 }).map((_, i) => (
         <Place key={`s${i}`} x={tw.x - 360} y={tw.y + 330 - i * 14} z={tw.z - 120} rx={75} opacity={k(t, s - 0.5, 0.5)}>
-          <CardBack w={190} p={p} src={back} />
+          <CardBack w={190} p={p} src={back} asp={tl.card.back_asp} />
         </Place>
       ))}
       <Place x={tw.x - 360} y={tw.y + 140} z={tw.z - 120} opacity={k(t, s - 0.3, 0.5) * (1 - shrink)}>
@@ -743,7 +743,7 @@ const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
       {/* Sheol: a pile of spent cards on the right */}
       {Array.from({ length: 7 }).map((_, i) => (
         <Place key={`sh${i}`} x={tw.x + 360 + (random(`shx${i}`) - 0.5) * 80} y={tw.y + 360 - i * 10} z={tw.z - 80} rx={78} rz={(random(`shr${i}`) - 0.5) * 50} opacity={k(t, s - 0.2, 0.5) * 0.85}>
-          <CardBack w={170} p={p} src={back} />
+          <CardBack w={170} p={p} src={back} asp={tl.card.back_asp} />
         </Place>
       ))}
       <Place x={tw.x + 360} y={tw.y + 170} z={tw.z - 80} opacity={k(t, s - 0.1, 0.5) * (1 - shrink)}>
@@ -756,12 +756,12 @@ const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
       {/* the top card of the Tower to the hand, then one of its type up out of Sheol beside it */}
       {lift > 0 && (
         <Place x={tw.x - 360 + (hand.x - 90 - (tw.x - 360)) * lift} y={tw.y + 170 + (hand.y - tw.y - 170) * lift - 260 * Math.sin(lift * Math.PI)} z={tw.z + 160} rz={-8 * lift} opacity={1 - k(t, find, 0.5)}>
-          <CardBack w={150} p={p} glow={lift} src={back} />
+          <CardBack w={150} p={p} glow={lift} src={back} asp={tl.card.back_asp} />
         </Place>
       )}
       {raise > 0 && (
         <Place x={tw.x + 360 + (hand.x + 90 - (tw.x + 360)) * raise} y={tw.y + 300 + (hand.y - tw.y - 300) * raise - 300 * Math.sin(raise * Math.PI)} z={tw.z + 170} rz={8 * raise} opacity={1 - k(t, find, 0.5)}>
-          <CardBack w={150} p={p} glow={raise} src={back} />
+          <CardBack w={150} p={p} glow={raise} src={back} asp={tl.card.back_asp} />
         </Place>
       )}
     </>

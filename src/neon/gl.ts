@@ -209,7 +209,7 @@ export class Neon {
     this.gl.uniformMatrix4fv(p.u("M"), false, chain(move(...pos), turn("y", o.ry ?? 0), turn("x", o.rx ?? 0), size(w, w / t.asp, 1))); this.run("quad");
   }
   card(t: Tex, pos: V3, h: number, o: { ry?: number; rx?: number; rz?: number; amt?: number; lit?: number; cE?: V3 } = {}) {
-    const p = this.use("card"); this.common(p); this.bind(p, "tx", t.tex); this.f(p, { amt: o.amt ?? 1, lit: o.lit ?? 0, cE: o.cE ?? GO });
+    const p = this.use("card"); this.common(p); this.bind(p, "tx", t.tex); this.f(p, { amt: o.amt ?? 1, lit: o.lit ?? 0, cE: o.cE ?? GO, asp: t.asp });
     this.gl.uniformMatrix4fv(p.u("M"), false, chain(move(...pos), turn("y", o.ry ?? 0), turn("x", o.rx ?? 0), turn("z", o.rz ?? 0), size(h * t.asp, h, 1))); this.run("quad");
   }
   glow(pos: V3, r: number, col: V3, amt = 1) {

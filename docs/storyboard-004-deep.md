@@ -31,7 +31,7 @@ Motif: a sounding line. It is let down to measure the deep, finds no bottom, and
 | 19 | ev1 | Sunrise; plate: feet in shallow water | low over the water |
 | 20 | ev2 | ἀνάγω rises out of the sea in front of the sun | slow push |
 | 21 | ev3 | The boat puts out toward the sun | follows |
-| 22 | gm1, gm2 | The Tower of card backs stands in the sea; the real Deep card (035); the bottom three light, come to hand, and one sinks to Sheol; shared end card | settles |
+| 22 | gm1, gm2 | The Tower of card backs stands in the sea; the real Deep card (035) in the current 5:7 layout; the bottom three light, come to hand, and one sinks to Sheol; shared end card | settles |
 
 Kept from the guide: captions never over an illustration or a letter, plates up for 3.5 s or more, pauses
 around turns, one verse from each Testament, the shared title card, the real card at the end.

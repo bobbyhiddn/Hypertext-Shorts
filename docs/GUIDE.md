@@ -117,17 +117,28 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 - When the script leans on a source, pull the quote up on screen while it is spoken: the original
   language first with the key word lit, then a public-domain English rendering, credited
   (`design.pullquotes` in the spec). Homer's carpenter, Iliad 15.410–412, is the model.
-- The Forge shows the real Hypertext Towerfall card and the real card backs, fetched from the
-  Hypertext repo (`npm run card`), never a drawn stand-in.
+- The Forge shows the real Hypertext Towerfall card and the real card backs (`npm run card`), never a
+  drawn stand-in, and always in the **current card layout**: poker size, 5:7, with the ability as the
+  large text in the middle. The art lives in the private site repo under `brand/cards/`
+  (`<word>-face.png` and `card-back.png`) and never goes into this public one. If the word's card isn't
+  there yet, ask for it before the card scene is built; don't fall back to an older layout.
+  - A card keeps the shape of its own picture. Don't stretch it, crop its art, or show it much larger
+    than its real size (750 x 1050).
+  - The print file of the back has a flat near-black strip on its edges that reads as a mistake on
+    screen. `npm run card` trims that strip and nothing else.
+  - The bottom edge stays solid and clear of the caption shelf (canvas y 1250). The neon renderer used
+    to dissolve cards into the shelf, which left the edge speckled.
+  - The face is bright: keep its light low enough (about `amt: 0.78` in the neon renderer) that the glow
+    doesn't turn the ability text grey. Check it at full size.
 - The title card ("now let's jump into the hypertext") is the same in every episode, and it shows
   no card: the emblem lights up cyan in hyperspace on "now", the gold HYPERTEXT wordmark lifts up
   out of it with a glitch on "hypertext" and lands above it, and at the warp the wordmark parts
   like doors and the camera dives through the emblem (`src/short/TitleCard.tsx`). The wordmark is
-  cut from the real Towerfall card back at build time, and the emblem is the clean mark that
+  cut at build time from the card back it was approved from (`card.wordmark_image`, kept apart from
+  the back the card scene shows, so a new card layout never changes the title), and the emblem is the clean mark that
   `npm run card` fetches from the private site repo to `brand/hypertext-mark.png` (an emblem cut from
-  the card back comes out ragged). Neither is ever redrawn or committed. `formats/short.yaml` `timing.title_hold` sets how long the title holds before the
-  warp (1.4 s). If a new card back moves the wordmark, set `card.back_marks` in the spec (fractions
-  of the image: `[x0, y0, x1, y1]`).
+  the card back comes out ragged). Neither is ever redrawn or committed. `formats/short.yaml`
+  `timing.title_hold` sets how long the title holds before the warp (1.4 s).
 - Section titles on screen are plain names: the language sections are titled "Hebrew" and
   "Greek".
 

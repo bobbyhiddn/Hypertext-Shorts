@@ -36,8 +36,8 @@ const Pillars: React.FC = () => (
 
 export const CardFace: React.FC<{ card: Card; width: number }> = ({ card, width }) => {
   if (card.face_src) {
-    // the real card from the Hypertext repo (848 x 1264)
-    return <Img src={staticFile(card.face_src)} style={{ width, height: width * 1264 / 848, borderRadius: width * 0.045, display: "block" }} />;
+    // the real card, in the shape of its own picture (the current layout is 5:7)
+    return <Img src={staticFile(card.face_src)} style={{ width, height: width / (card.face_asp ?? 5 / 7), borderRadius: width * 0.045, display: "block" }} />;
   }
   const s = width / 600;
   return (

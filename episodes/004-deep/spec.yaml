@@ -8,8 +8,11 @@ title: "Deep: the text and the hypertext"
 
 card:
   path: series/2026-Q1/cards/035-deep/card.json
-  face_image: series/2026-Q1/cards/035-deep/outputs/card_1024x1536.png
-  back_image: templates/card_back.png
+  # the current card layout (5:7), from the private site repo (npm run card); never committed here
+  face_image: brand/cards/deep-face.png
+  back_image: brand/cards/card-back.png
+  # the older back, used only to lift the title card's gold HYPERTEXT
+  wordmark_image: templates/card_back.png
   number: "035"
   word: DEEP
   gloss: "Reaching far beneath the surface"

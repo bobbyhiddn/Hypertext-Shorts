@@ -137,12 +137,17 @@ async function main() {
     fs.mkdirSync(path.join(pub, "card"), { recursive: true });
     fs.copyFileSync(src, path.join(pub, "card", f));
     (card as any)[key] = `card/${f}`;
+    const head = fs.readFileSync(src).subarray(16, 24); (card as any)[key.replace("_src", "_asp")] = head.readUInt32BE(0) / head.readUInt32BE(4);
   }
-  // ---- the title card: lift the HYPERTEXT wordmark off the real card back; the aleph-omega emblem is the clean
+  // ---- the title card: lift the HYPERTEXT wordmark off the card back it was approved from
+  // (card/wordmark-source.png, kept apart so that a new card layout never changes the title card); the aleph-omega emblem is the clean
   // mark (brand/hypertext-mark.png, npm run card), because cutting it out of the card back leaves it ragged.
   // Crops are fractions of the card back (x0, y0, x1, y1); the dark navy is keyed out, the gold kept.
   // Made per build from the fetched art, so like the art itself it is never committed.
-  if (card.back_src) {
+  const wmSrc = ["wordmark-source.png", "back.png"].map((f) => path.join(epDir, "card", f)).find((f) => fs.existsSync(f));
+  if (String(spec.card?.back_image ?? "").startsWith("brand/") && wmSrc && !wmSrc.endsWith("wordmark-source.png"))
+    throw new Error(`title card: card/wordmark-source.png is missing; set card.wordmark_image in the spec and run npm run card -- ${epId}`);
+  if (card.back_src && wmSrc) {
     const marks: Record<string, number[]> = { wordmark: [0.195, 0.301, 0.815, 0.366], ...(spec.card?.back_marks ?? {}) };
     delete marks.emblem;
     // gold (red well above blue) or bright highlight
@@ -151,7 +156,7 @@ async function main() {
     for (const [name, [x0, y0, x1, y1]] of Object.entries(marks)) {
       const out = path.join(pub, "card", `${name}.png`);
       const vf = `crop=iw*${x1 - x0}:ih*${y1 - y0}:iw*${x0}:ih*${y0},scale=iw*2:ih*2:flags=lanczos,unsharp=5:5:0.9,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='${alphas[name] ?? alphas.wordmark}'`;
-      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", path.join(pub, card.back_src), "-vf", vf, out]);
+      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", wmSrc, "-vf", vf, out]);
       (card as any)[`${name}_src`] = `card/${name}.png`;
     }
     const mark = path.join(ROOT, "brand", "hypertext-mark.png");

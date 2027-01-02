@@ -154,10 +154,11 @@ void main(){ if(clipY>.5&&wp.y<0.)discard; vec3 s=texture(tx,vec2(uv.x,1.-uv.y))
 in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float amt,gain,clipY;
 void main(){ if(clipY>.5&&wp.y<0.)discard; vec4 s=texture(tx,vec2(uv.x,1.-uv.y)); float f=amt*exp(-length(wp-uCam)*(uUnder>.5?.004:.001)); o=vec4(s.rgb*gain*f,s.a*f)*(1.-shelf());}`],
 
-  // a real card, front or back
+  // a real card, front or back, in the shape of its own picture. It is solid down to its bottom edge: it never dissolves
+  // into the caption shelf (that left the edge speckled), so scenes stand their cards clear of the words.
   card: [MODEL, H + ATMOS + `
-in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float amt,lit,clipY; uniform vec3 cE;
-void main(){ if(clipY>.5&&wp.y<0.)discard; vec2 a=abs(uv-.5); vec2 q=max(a-vec2(.5-.045,.5-.030),0.)/vec2(.045,.030); float r=length(q); if(r>1.||gone())discard;
+in vec2 uv; in vec3 wp; out vec4 o; uniform sampler2D tx; uniform float amt,lit,clipY,asp; uniform vec3 cE;
+void main(){ if(clipY>.5&&wp.y<0.)discard; vec2 a=abs(uv-.5); vec2 R=vec2(.045,.045*asp); vec2 q=max(a-(.5-R),0.)/R; if(length(q)>1.)discard;
   vec3 s=pow(texture(tx,vec2(uv.x,1.-uv.y)).rgb,vec3(1.25)); float ed=max(smoothstep(.482,.5,a.x),smoothstep(.488,.5,a.y));
   o=vec4(fogit((s*amt+cE*ed*lit*2.2+cE*lit*.10),wp),1.);}`],
 

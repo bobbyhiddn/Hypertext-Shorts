@@ -577,7 +577,7 @@ const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
       {/* the Tower: a stack of card backs */}
       {Array.from({ length: 12 }).map((_, i) => (
         <Place key={`s${i}`} x={tw.x - 360} y={tw.y + 330 - i * 14} z={tw.z - 120} rx={75} opacity={k(t, s - 0.5, 0.5)}>
-          <CardBack w={190} p={p} src={back} />
+          <CardBack w={190} p={p} src={back} asp={tl.card.back_asp} />
         </Place>
       ))}
       <Place x={tw.x - 360} y={tw.y + 140} z={tw.z - 120} opacity={k(t, s - 0.3, 0.5) * (1 - shrink)}>
@@ -586,7 +586,7 @@ const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
       {/* Sheol: a pile of spent cards on the right */}
       {Array.from({ length: 7 }).map((_, i) => (
         <Place key={`sh${i}`} x={tw.x + 360 + (random(`shx${i}`) - 0.5) * 80} y={tw.y + 360 - i * 10} z={tw.z - 80} rx={78} rz={(random(`shr${i}`) - 0.5) * 50} opacity={k(t, s - 0.2, 0.5) * 0.85}>
-          <CardBack w={170} p={p} src={back} />
+          <CardBack w={170} p={p} src={back} asp={tl.card.back_asp} />
         </Place>
       ))}
       <Place x={tw.x + 360} y={tw.y + 170} z={tw.z - 80} opacity={k(t, s - 0.1, 0.5) * (1 - shrink)}>
@@ -605,7 +605,7 @@ const ForgeStation: React.FC<Ctx> = ({ tl, t, p }) => {
         const y = tw.y + 340 - u * 640;
         return (
           <Place key={`r${i}`} x={x} y={y} z={tw.z + 180 + i * 8} rz={(i - 1.5) * 9 * u} opacity={u * (1 - k(t, find, 0.5))}>
-            <CardBack w={140} p={p} glow={u} src={back} />
+            <CardBack w={140} p={p} glow={u} src={back} asp={tl.card.back_asp} />
           </Place>
         );
       })}
