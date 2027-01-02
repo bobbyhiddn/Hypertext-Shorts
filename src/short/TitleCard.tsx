@@ -8,8 +8,8 @@
  * the wordmark parts like doors, its gold breaks into pixel blocks, and the camera dives through
  * the emblem into the hypertext.
  *
- * Both marks are keyed out of the fetched Towerfall card back at build time (scripts/build.ts,
- * card.back_marks), so the art never enters this repo. With no wordmark, the drawn title stands in.
+ * The wordmark is keyed out of the fetched Towerfall card back at build time (scripts/build.ts,
+ * card.back_marks) and the emblem is the clean mark in brand/ (npm run card); neither enters this repo. With no wordmark, the drawn title stands in.
  */
 import React from "react";
 import { Img, random, staticFile } from "remotion";

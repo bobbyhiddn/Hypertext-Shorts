@@ -36,7 +36,6 @@ verse:
 design:
   footnotes:
     - { line: he2, text: "COUSINS, NOT MOTHER AND DAUGHTER: BOTH NAMES GO BACK TO AN OLDER SEMITIC WORD FOR THE SEA" }
-    - { line: gr6, text: "STRONG'S G1877 EPANAGO = EPI + G321 ANAGO. IN LUKE IT IS A SAILOR'S WORD" }
   psalm: { ref: "PSALM 71:20", he: "וּמִתְּהֹמוֹת הָאָרֶץ תָּשׁוּב תַּעֲלֵנִי", key: "וּמִתְּהֹמוֹת" }
   romans:
     ref: "ROMANS 10:7"

@@ -18,16 +18,16 @@ Motif: a sounding line. It is let down to measure the deep, finds no bottom, and
 | 6 | en3 | The sea pushes up a cliff and STEEP climbs it, goes red on "false"; *stēap* = high | tilts up the cliff |
 | 7 | en4 | Simon's boat lets down a line; the count runs, then NO NUMBER GIVEN; the light goes and DEEP sinks | tips over the edge and plunges |
 | 8 | he1 | תְּהוֹם hangs at four depths and lines up; plate: the fountains of the deep | falls through the trench |
-| 9 | he2 | Tiamat, a neon serpent the height of the frame; footnote on the shared Semitic word; a stroke of light on "kills" | passes along her |
+| 9 | he2 | Tiamat, a neon serpent the height of the frame; footnote on the shared Semitic word, up 7 s, until she goes dark; a stroke of light on "kills" | passes along her |
 | 10 | he3 | On "no one fights" she goes out like a sign switched off, and sinks. One shaft of light; מְרַחֶפֶת, hovering | almost still |
 | 11 | he4 | עָמֹק over the rim of a stone well; plate: the well; then עַמִּיקָתָא inside it (Daniel 2:22) | down the well |
 | 12 | he5 | Plate: the old man; Psalm 71:20 in Hebrew, each word lighting as its English is spoken, *from the depths* in gold; the sounding line turns gold on "bring me up"; תְּהוֹם comes back | looks up, still falling |
 | 13 | gr1 | A lit floor at last. ἄβυσσος; the ἄ slides off: A · WITHOUT, BYSSOS · BOTTOM | lands |
 | 14 | gr2 | "There is no floor": the floor breaks up and falls away, and βυσσος with it | drops through it |
 | 15 | gr3 | βάθος over a net that fills; plate: the lake; ἄβυσσος flickers red on the demons' plea | sinks past them |
-| 16 | gr4 | Romans 10:7 in Greek, then the King James, *the deep* and *up* lit | hangs |
+| 16 | gr4 | Romans 10:7 in Greek, then the King James, *the deep* and *up* lit, riding with the camera so there is time to read it | hangs |
 | 17 | gr5 | Plate: the empty tomb, and a light below where there should be nothing; on "brought him up" it rises past us | looks down, then up |
-| 18 | gr6 | ἀνάγω, ἀνήγαγές με (Psalm 71:20 LXX), Ἐπανάγαγε (Luke 5:4); footnote: Strong's G1877 = epi + G321 | climbs, faster and faster, and breaks the surface on "out" |
+| 18 | gr6 | ἀνάγω, ἀνήγαγές με (Psalm 71:20 LXX), Ἐπανάγαγε (Luke 5:4) | climbs, faster and faster, and breaks the surface on "out" |
 | 19 | ev1 | Sunrise; plate: feet in shallow water | low over the water |
 | 20 | ev2 | ἀνάγω rises out of the sea in front of the sun | slow push |
 | 21 | ev3 | The boat puts out toward the sun | follows |

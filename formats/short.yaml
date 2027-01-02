@@ -1,6 +1,6 @@
 # Shorts template. Every short fills these segments in this order.
 # Segment lengths come from the narration; `target` is the planned window in
-# seconds (Shorts can run up to 3 minutes; these aim for about 100), and the build warns when a segment runs well past it.
+# seconds (a Short runs 2:00 at most, end card included; these aim for about 100), and the build warns when a segment runs well past it.
 name: short
 width: 1080
 height: 1920
@@ -20,7 +20,7 @@ segments:
   - id: english
     label: "The Word"
     target: [12, 28]
-    notes: The English word, its parts (prefix, root, suffix) with other words that share them, and any false friend.
+    notes: The English word, its parts (prefix, root, suffix) with other words that share them, and a false friend only if it is relevant to the study.
   - id: hebrew
     label: "Hebrew"
     target: [28, 56]

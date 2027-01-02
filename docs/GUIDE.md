@@ -27,7 +27,12 @@ Full episode:
 7. The Forge (the word's card in Hypertext Towerfall).
 8. The Everyday.
 
-Short (about 100 to 150 seconds): cold open, intro line, English, Hebrew with Aramaic, Greek
+Length: "They should be 2 minutes max and highly comprehensible, with beautiful graphics." A Short runs 2:00
+at most, end card included. Count it in the script: lines, pauses, title card and the 1.8 s tail (about
+230 spoken words). When it runs over, cut a whole thread of the study, not the pauses or the reading time,
+so that what stays is easy to follow. Episodes 001 to 004 are longer, from before this rule.
+
+Short: cold open, intro line, English, Hebrew with Aramaic, Greek
 via the Septuagint, The Everyday, and it always ends on a hook to Hypertext Towerfall (the card,
 what it does, where to find the game). The last line is always "Find it in the game, link on our
 channel.", never "link in the description": links in a Short's description can't be tapped. The end
@@ -46,8 +51,9 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
   essays (openings, sentence shapes, how he glosses a word, how he hedges, how he closes).
 - Dig into the parts of every form: prefix, root, suffix. Explain each part with other words that
   share it ("explaining 'dom' a bit more through words like kingdom and domain").
-- False friends: "False links are common and we will hit those often." Name them plainly with the
-  shared false-friend callout (`false_friend:` on a line): what it looks like, what it really is.
+- False friends: only when one is relevant to the study. "Every video doesn't need a false friend. Only
+  if it is relevant to the study." Most episodes may have none. When one does earn its place ("False
+  links are common and we will hit those often"), name it plainly with the shared false-friend callout (`false_friend:` on a line): what it looks like, what it really is.
 - Pair parallel ideas across languages and say the point out loud. Example: Bezalel's skill in
   Exodus 31 and the carpenter's sophia in Iliad 15.410–412 both show wisdom starting as a
   craftsman's skill. Bring the earlier illustration back beside the new one when the pair lands.
@@ -100,6 +106,11 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 - Every illustration stays up long enough to see: at least 3.5 s from rise to sink (the build
   holds a shorter one longer, up to the next plate). `until: <its own line>` means through that
   line; `until: <a later line>` means until that line starts.
+- Reading speed: "We need average reading speed on all of our videos." On-screen text that matters
+  (a verse, a quotation, a footnote, a callout) stays up, readable, for at least its word count
+  divided by 3, plus 1 second, and never under 2 seconds, counted from when it appears.
+  A 16-word verse needs 6.3 s. Make room by starting it earlier, letting it ride with the camera, or
+  adding a hold; if there's no room for it, cut it. Captions follow the voice and aren't counted.
 - Captions never cover an illustration, and neither does on-screen text: a verse, a label or a
   quote ends above the plate band (y 1450). No label ever covers a letter or another label. Check the
   frames around every Hebrew and Greek letter animation before a full render.
@@ -111,10 +122,11 @@ Known exception for now: 001 wisdom opens on two Old Testament verses (Job 28:20
 - The title card ("now let's jump into the hypertext") is the same in every episode, and it shows
   no card: the emblem lights up cyan in hyperspace on "now", the gold HYPERTEXT wordmark lifts up
   out of it with a glitch on "hypertext" and lands above it, and at the warp the wordmark parts
-  like doors and the camera dives through the emblem (`src/short/TitleCard.tsx`). The wordmark and
-  emblem are cut from the real Towerfall card back at build time, never redrawn and never
-  committed. `formats/short.yaml` `timing.title_hold` sets how long the title holds before the
-  warp (1.4 s). If a new card back moves the marks, set `card.back_marks` in the spec (fractions
+  like doors and the camera dives through the emblem (`src/short/TitleCard.tsx`). The wordmark is
+  cut from the real Towerfall card back at build time, and the emblem is the clean mark that
+  `npm run card` fetches from the private site repo to `brand/hypertext-mark.png` (an emblem cut from
+  the card back comes out ragged). Neither is ever redrawn or committed. `formats/short.yaml` `timing.title_hold` sets how long the title holds before the
+  warp (1.4 s). If a new card back moves the wordmark, set `card.back_marks` in the spec (fractions
   of the image: `[x0, y0, x1, y1]`).
 - Section titles on screen are plain names: the language sections are titled "Hebrew" and
   "Greek".

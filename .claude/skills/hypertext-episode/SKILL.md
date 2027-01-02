@@ -26,9 +26,11 @@ on Opus 5.6. If it doesn't, stop, say which model it is, and make nothing.
   King James Version, or your own from the Hebrew, Aramaic or Greek), never the ESV. Before the take,
   compare every quotation in the script with the ESV, half verses inside a line included.
 - For each form (English, Hebrew, Aramaic, Greek): prefix, root and suffix, each with other words
-  that share it. Add a `false_friend:` callout wherever a look-alike word misleads.
+  that share it. Add a `false_friend:` callout only when a look-alike word is relevant to the study; many episodes have none.
 - Look for a parallel across languages (Bezalel's skill and Homer's carpenter) and give it its own
   line, with the earlier illustration brought back (`art: <plate>`).
+- Length: 2:00 at most, end card included (about 230 spoken words), and easy to follow on one hearing.
+  Time it with `--voice placeholder` before any credits are spent, and cut a whole thread if it runs over.
 - Pacing check, line by line: every turn or reveal gets `hold_before` / `hold_after`; cut any line
   that only announces what comes next; no transition rushed.
 - Voice pass: run the quick check at the end of `docs/VOICE.md` on the whole script before the take.
@@ -66,9 +68,9 @@ Key every time with `at()` on the script's words as the spec spells them.
   and listen to the result.
 - Card art: `npm run card -- <id>` fetches the real card face and card back named in `card:` from
   the Hypertext repo. It is not committed here (CC BY-NC-SA 4.0, fetched per build).
-  The build also cuts the HYPERTEXT wordmark and the emblem out of the card back for the shared
-  title card (`src/short/TitleCard.tsx`), which shows the two marks alone in hyperspace, never the
-  card itself. Don't redraw them; if the marks sit elsewhere on a new
+  The same command fetches the clean aleph-omega mark to `brand/`, and the build cuts the HYPERTEXT
+  wordmark out of the card back, for the shared title card (`src/short/TitleCard.tsx`), which shows the two marks alone in hyperspace, never the
+  card itself. Don't redraw them; if the wordmark sits elsewhere on a new
   back, set `card.back_marks` and check the title frames (the seconds around "now" and "hypertext").
 - Quotes: when a line leans on a source, add a `design.pullquotes` entry (original with the key
   word, public-domain English, credit). Verify the text and line numbers at a real edition first.
@@ -83,6 +85,8 @@ Key every time with `at()` on the script's words as the spec spells them.
 - `npm run build -- <id> --frames a,b,c` renders stills. Check: captions clear of the
   illustrations, no label over a letter (look around every Hebrew and Greek letter animation),
   illustrations fully on screen and moving along the rail.
+- Reading speed: list every verse, quotation, footnote and callout with the seconds it is on screen,
+  and check each against words / 3 + 1 s, at least 2 s (the guide's rule). Fix or cut any that falls short.
 - `npm run build -- <id> --draft` renders the whole video at half size with a fast encoder
   (about 2.5 minutes for a two-minute Short in the cloud). Watch it for layout, timing and
   motion before the full render. `--range 70,95` renders only those seconds; it combines with

@@ -9,3 +9,5 @@ episodes/*/narration/take.mp3
 links.json
 # real card art: fetched by npm run card from the Hypertext repo (CC BY-NC-SA 4.0), not committed here
 episodes/*/card/
+# the clean aleph-omega mark: fetched by npm run card, never committed here
+brand/

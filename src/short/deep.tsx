@@ -307,7 +307,7 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         const te = T("he1", /tehom/); sign("t1", [mono("TEHOM · GENESIS 1:2", CYAN, 34)], ride(spot(te + 1.3, 540, 860, 24), te + 1.3, 0.55), wide(te, 760, 24), win(te + 0.4, T("he1", /came/), 0.35, 0.4), { gain: 1.4 });
         holo("fountains", T("he1", /flood/) - 0.1, T("he2", /that/), ride(spot(T("he1", /flood/) + 1.7, 540, 780, 32), T("he1", /flood/) + 1.7, 0.4), wide(E("he1"), 1080, 32), { rx: -7 });
         // Tiamat's footnote, and the stroke that kills her
-        const ti = T("he2", /tiamat/), kill = T("he2", /kills/); sign("fn2", [mono(footnote(tl, "he2"), "#efe4ff", 34)], ride(spot(ti + 2.6, 540, 1130, 15), ti + 2.6, 0.94), wide(ti, 760, 15), win(ti + 1.7, E("he2") + 0.2));
+        const ti = T("he2", /tiamat/), kill = T("he2", /kills/); sign("fn2", [mono(footnote(tl, "he2"), "#efe4ff", 34)], spot(t, 540, lerp(1200, 1130, smooth(t, ti + 1.2, ti + 5)), 15), wide(t, 760, 15), win(ti + 1.15, T("he3", /fights/) + 0.55, 0.3, 0.4)); // up 6.7 s: 17 words at reading speed
         const ks = t - kill; if (ks > -0.05 && ks < 0.6) { const q0 = spot(kill, 980, 420, 24), q1 = spot(kill, 100, 1180, 24), k = easeOut(ks / 0.18), e: V3 = [lerp(q0[0], q1[0], k), lerp(q0[1], q1[1], k), q0[2]], a = 1 - sat(ks / 0.6); n.tris([q0[0], q0[1], q0[2], q0[0] + 0.25, q0[1] + 0.25, q0[2], ...e, q0[0], q0[1], q0[2], ...e, e[0] - 0.12, e[1] - 0.12, e[2]], [4 * a, 3.4 * a, 2.6 * a]); }
         const hv = T("he3", /hovers/); tag("t3", "MERACHEFET · HOVERING", E("he3"), 800, 26, hv + 0.3, T("he4", /second/), GOLD);
         const sp = T("he3", /speaks/), sq = spot(sp + 0.3, 540, 420, 40); n.glow([sq[0], sq[1] + 6, sq[2]], 26 * easeOut((t - sp + 0.1) / 0.8), [1, 0.92, 0.75], win(sp - 0.1, sp + 2, 0.2, 1.6) * 0.4);
@@ -324,9 +324,9 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         const ba = T("gr3", /bathos/); sign("t6", [mono("BATHOS · LUKE 5:4", CYAN, 34)], ride(spot(ba + 1.2, 540, 660, 26), ba + 1.2, 0.8), wide(ba, 760, 26), win(ba + 0.3, T("gr3", /^on$/) + 0.4, 0.35, 0.4), { gain: 1.4 });
         holo("lake", T("gr3", /same/), S("gr4") + 0.3, ride(spot(T("gr3", /beg/), 540, 760, 30), T("gr3", /beg/), 0.4), wide(ba, 900, 30));
         // who shall descend
-        const r = tl.design.romans, p4 = T("gr4", /^who$/), to = T("gr4", /^that$/), q4 = spot(T("gr4", /abyssos/) + 0.6, 540, 700, 26);
-        sign("rom", [{ ...mono(r.ref, CYAN, 30), gap: 10 }, { runs: words(r.greek).map((w: string, i: number) => ({ text: w, font: SERIF, px: 76, color: w === r.greek_key ? GOLD : PALE, on: sat((t - p4 + 0.1 - i * 0.26) / 0.25) })), gap: 26 },
-          { runs: words(r.english).map((w: string, i: number) => ({ text: w, font: ITALIC, px: 54, color: /^deep/.test(w) || (w === "the") ? GOLD : PALE, on: sat((t - p4 - 0.9 - i * 0.12) / 0.25) })) }, { runs: words(r.english2).map((w: string, i: number) => ({ text: w, font: ITALIC, px: 54, color: /^up$/.test(w) ? GOLD : PALE, on: sat((t - to - i * 0.16) / 0.25) })), gap: 18 }, mono(r.credit, "#b9a6d8", 24)], q4, wide(p4, 960, 26), win(p4 - 0.3, S("gr5") + 0.3), { gain: 1.45 });
+        const r = tl.design.romans, p4 = S("gr4") + 0.2, en = p4 + 0.55, q4 = ride(spot(p4 + 1, 565, 700, 26), p4 + 1, 1); // it rides with the camera: 16 words of English need 6.3 s
+        sign("rom", [{ ...mono(r.ref, CYAN, 30), gap: 10 }, { runs: words(r.greek).map((w: string, i: number) => ({ text: w, font: SERIF, px: 76, color: w === r.greek_key ? GOLD : PALE, on: sat((t - p4 - i * 0.1) / 0.25) })), gap: 26 },
+          { runs: words(r.english).map((w: string, i: number) => ({ text: w, font: ITALIC, px: 54, color: /^deep/.test(w) || (w === "the") ? GOLD : PALE, on: sat((t - en - i * 0.03) / 0.25) })) }, { runs: words(r.english2).map((w: string, i: number) => ({ text: w, font: ITALIC, px: 54, color: /^up$/.test(w) ? GOLD : PALE, on: sat((t - en - 0.18 - i * 0.03) / 0.25) })), gap: 18 }, mono(r.credit, "#b9a6d8", 24)], q4, wide(p4 + 1, 900, 26), win(p4 - 0.2, T("gr5", /^down$/) - 0.15), { gain: 1.45 });
         // light where there should be nothing, then it rises past us
         const go = T("gr5", /brought/), up = easeIO((t - go + 0.1) / 1.5), g0 = spot(T("gr5", /floor/), 540, 1560, 70), gy = lerp(g0[1], cam(go).y + 60, up);
         holo("tomb", T("gr5", /^down$/) - 0.2, T("gr5", /brought/) + 0.4, spot(T("gr5", /floor/) + 0.2, 540, 790, 27), wide(go, 1040, 27));
@@ -334,7 +334,6 @@ export const DeepShort: React.FC<{ timeline: Timeline }> = ({ timeline: tl }) =>
         // the climb
         const v1 = T("gr6", /anago/), v2 = T("gr6", /psalm/), v3 = T("gr6", /epanago/), rt = (slot: string, s: string, a: number, z: number) => { const tm = a + 0.4; sign(slot, [mono(s, PALE, 34)], ride(spot(tm, 540, 890, 25), tm, 0.97), wide(tm, 880, 25), win(a + 0.1, z, 0.3, 0.3), { gain: 1.4, rx: cam(tm).pitch * 0.8 }); };
         rt("v1", "ANAGO · TO BRING UP · ROMANS 10:7", v1 - 0.3, v2 - 0.5); rt("v2", "YOU BROUGHT ME UP · PSALM 71:20, SEPTUAGINT", v2 - 0.3, v3 - 0.4); rt("v3", "PUT OUT · LUKE 5:4", v3 - 0.3, T("gr6", /sends/));
-        const fz = v3 + 0.4; sign("fn6", [mono(footnote(tl, "gr6"), "#d9c9ff", 26)], ride(spot(fz, 540, 330, 25), fz, 0.97), wide(fz, 900, 25), win(v3, T("gr6", /sends/), 0.4, 0.3), { rx: cam(fz).pitch * 0.8 });
       }
       if (above && t > breach) {
         holo("feet", S("ev1") - 0.2, S("ev2") + 0.3, [0.2, 7.2, 14], wide(S("ev1"), 1000, 31));

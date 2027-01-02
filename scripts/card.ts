@@ -10,6 +10,9 @@
  *
  * The card art is © Micah Alexander Longmire, CC BY-NC-SA 4.0 (see LICENSE-CONTENT.md in the
  * Hypertext repo). It stays out of this repo (gitignored) and is fetched for each build.
+ *
+ * It also fetches the clean aleph-omega mark for the title card to brand/hypertext-mark.png, from the
+ * private site repo: a local checkout at HYPERTEXT_SITE_REPO, else GitHub with GITHUB_TOKEN.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -48,3 +51,13 @@ for (const [field, name] of [["face_image", "face.png"], ["back_image", "back.pn
   if (!isPng(dst)) throw new Error(`card: ${rel} did not come down as a PNG (is Git LFS pulled, or is the repo private without GITHUB_TOKEN?)`);
   console.log(`card: ${rel} → ${path.relative(ROOT, dst)}`);
 }
+
+const mark = path.join(ROOT, "brand", "hypertext-mark.png"), site = process.env.HYPERTEXT_SITE_REPO;
+fs.mkdirSync(path.dirname(mark), { recursive: true });
+if (site && isPng(path.resolve(ROOT, site, "brand/hypertext-mark.png"))) fs.copyFileSync(path.resolve(ROOT, site, "brand/hypertext-mark.png"), mark);
+else if (!isPng(mark)) {
+  const url = `https://api.github.com/repos/${process.env.HYPERTEXT_SITE_GITHUB ?? "bobbyhiddn/Hypertext-Site"}/contents/brand/hypertext-mark.png?ref=main`;
+  try { execFileSync("curl", ["-sSfL", "--retry", "2", "-H", "Accept: application/vnd.github.raw", ...(process.env.GITHUB_TOKEN ? ["-H", `Authorization: Bearer ${process.env.GITHUB_TOKEN}`] : []), "-o", mark, url], { stdio: ["ignore", "ignore", "inherit"] }); } catch { /* checked below */ }
+}
+if (!isPng(mark)) { fs.rmSync(mark, { force: true }); throw new Error("card: could not fetch the clean mark; set HYPERTEXT_SITE_REPO to a checkout of the site repo, or GITHUB_TOKEN"); }
+console.log("card: clean mark → brand/hypertext-mark.png");
